@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "recordId": "bdf15a07-6c1a-4b50-ac29-d478024b748e",
+  "files": [
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/static-check.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/static-report.json",
+      "sha256": "a041e9f259af72aca2af40bc0b4439e3aadca0a22c201a0fb02a21a9f6dd55b0"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/results.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/regression-report.json",
+      "sha256": "d660dd7fa6e45836c2e223642c8e2270295892102062e113457fea865a0769dd"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/evidence/smoke-report.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/runtime-report.json",
+      "sha256": "9d969595b7f05b5bc07a04083a13112c3e9f0ef42387e7211a9772d12415915d"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/app-hook-logs.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0000-app-hook-logs.txt",
+      "sha256": "e461d2fe3d6ed34aecb4eded4d24f09ea03e0774329ad012e7fa5621ee4da38d"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/installed-identities.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0001-installed-identities.json",
+      "sha256": "849121369c11c829517e898dec9e60b50fc0bb988048a77d8f9abd3a712ce8dd"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/logcat.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0002-logcat.txt",
+      "sha256": "f68fe2dd9b94276cf7f58ecd7e4834949512154c48cecced32fb7ddbd599986b"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-current-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0003-manager-current-activity.txt",
+      "sha256": "0a778ce35c3eb43810967390107a8326adb6dae0c8493c80b9cd055c78e6b78c"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-current-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0004-manager-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-current-ocr.tsv",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0005-manager-current-ocr.tsv",
+      "sha256": "525b6bd9bdc31f5fc5430a5be55d7c9b1690269df95feaf9aa277ba9960c7a2f"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-current.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0006-manager-current.png",
+      "sha256": "6981ba81ff1a43c9eda32b2404a64562fd7d05b91fa5505105554d54660d2f94"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-current.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0007-manager-current.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-enable-requested-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0008-manager-enable-requested-activity.txt",
+      "sha256": "488b0f4c0d1d2303f86e3d3ba14e76aff1784312278b1a02efe3eb8167b5e41f"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-enable-requested-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0009-manager-enable-requested-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-enable-requested.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0010-manager-enable-requested.png",
+      "sha256": "ff7873f0d8b73ef97bbf59346e0e66d2f4fe0d76378b360e8135f313c94cfa95"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-enable-requested.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0011-manager-enable-requested.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-module-state.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0012-manager-module-state.json",
+      "sha256": "501a11c33ad8759cbd2d539b4078deee8e930fff335dec7af5cd14066acf72a5"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-state-disabled.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0013-manager-state-disabled.json",
+      "sha256": "71a4f40c15a450c84c24bf0133ea184e142367122e4501927303c01e666aee49"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-state-enabled.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0014-manager-state-enabled.json",
+      "sha256": "82773df5e358052edaa201ce2e3e3b35e30c7580fbd412b6cbf6c5d5e3756534"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-state-final.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0015-manager-state-final.json",
+      "sha256": "82773df5e358052edaa201ce2e3e3b35e30c7580fbd412b6cbf6c5d5e3756534"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/manager-state-initial.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0016-manager-state-initial.json",
+      "sha256": "82773df5e358052edaa201ce2e3e3b35e30c7580fbd412b6cbf6c5d5e3756534"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0017-module-off-login-activity.txt",
+      "sha256": "e535f9b154b9c32e61c63ba05136d6fc3698c5d0cc15acfba282a85cd9ba02bc"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login-current-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0018-module-off-login-current-activity.txt",
+      "sha256": "4185b76ac77d19d517f689b3bf80a733729da727c9042a8c91cd223bfc42d350"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login-current-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0019-module-off-login-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login-current.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0020-module-off-login-current.png",
+      "sha256": "d286e9bc2a3b1a4db9af739a8796e4760154bfa45776a0e643d2fd0908cb1d4d"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login-current.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0021-module-off-login-current.xml",
+      "sha256": "cd77c6659afb94b4eca7f4b89b095f6cc4cf2f1b2b7ecc14194f5ceb8017dea5"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0022-module-off-login-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0023-module-off-login.png",
+      "sha256": "d286e9bc2a3b1a4db9af739a8796e4760154bfa45776a0e643d2fd0908cb1d4d"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-off-login.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0024-module-off-login.xml",
+      "sha256": "cd77c6659afb94b4eca7f4b89b095f6cc4cf2f1b2b7ecc14194f5ceb8017dea5"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0025-module-on-login-activity.txt",
+      "sha256": "09eacc649974e92ab98ad2bdc308f4b26086dff228f22cfcc4002188bdf71256"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login-current-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0026-module-on-login-current-activity.txt",
+      "sha256": "260dc42a24c2798eb053bf348c8ea8c1d799899b88be0152729e909d3e417b30"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login-current-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0027-module-on-login-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login-current.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0028-module-on-login-current.png",
+      "sha256": "6cb76fbb5025122f2a495542dd1fac7579b473f569cf233bab769d39baa69c1c"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login-current.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0029-module-on-login-current.xml",
+      "sha256": "ece5af3e99b489c906d7fc4f23034b2e70926afebad1946289e5da1ba9d286c1"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0030-module-on-login-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0031-module-on-login.png",
+      "sha256": "6cb76fbb5025122f2a495542dd1fac7579b473f569cf233bab769d39baa69c1c"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/module-on-login.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0032-module-on-login.xml",
+      "sha256": "ece5af3e99b489c906d7fc4f23034b2e70926afebad1946289e5da1ba9d286c1"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/processes.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0033-processes.txt",
+      "sha256": "8bab39a0fdebf59a61ab830cda21e42d05884de7446104a5cad581a9d044b059"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-confirmed-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0034-tablet-qr-confirmed-activity.txt",
+      "sha256": "0a14467930e4af202348afb275797925167ba9b52161480e61b27e0c9178f529"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-confirmed-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0035-tablet-qr-confirmed-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-confirmed.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0036-tablet-qr-confirmed.png",
+      "sha256": "12ec63151803e3dd619e7cad5f5d3b7290882db6d8523f46ad0687bbbf1487db"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-confirmed.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0037-tablet-qr-confirmed.xml",
+      "sha256": "28c37841df92b8c02396995e1e9d79c05dc798109ed14d498c76461adfcd1748"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-current-activity.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0038-tablet-qr-current-activity.txt",
+      "sha256": "ab38b3ede857670cecfb5534575164d12607964ea4aa9882d3925b937156d8a0"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-current-dump.txt",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0039-tablet-qr-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-current.png",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0040-tablet-qr-current.png",
+      "sha256": "12ec63151803e3dd619e7cad5f5d3b7290882db6d8523f46ad0687bbbf1487db"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wecom/tablet-qr-current.xml",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/raw-0041-tablet-qr-current.xml",
+      "sha256": "28c37841df92b8c02396995e1e9d79c05dc798109ed14d498c76461adfcd1748"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/c79ecf0a64c1032a5caefa0e3bf0f17f6d5cd4e8632244be7b8640861e74730a.json",
+      "path": "compatibility/wecom/acceptance-evidence/bdf15a07-6c1a-4b50-ac29-d478024b748e/raw/group-static-0000-c79ecf0a64c1032a5caefa0e3bf0f17f6d5cd4e8632244be7b8640861e74730a.json",
+      "sha256": "626724f6532eec4a074d20833ec1f3afe63c774f3b8dea3e0ad32b871afe46a2"
+    }
+  ]
+}

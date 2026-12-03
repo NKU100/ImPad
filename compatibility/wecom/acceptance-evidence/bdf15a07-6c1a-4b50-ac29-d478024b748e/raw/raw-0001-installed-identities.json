@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "packageName": "com.tencent.wework",
+    "baseApkPath": "/data/app/~~a05stNMzL0zbfZPYmOul5w==/com.tencent.wework-Fj-47HvhBRgOXDdUq1uj4Q==/base.apk",
+    "baseApkSha256": "6d61644b3d55ab20a825b4474e397917c5fb7c371adebc8757edd036cc0a71be"
+  },
+  "module": {
+    "packageName": "io.github.nku100.impad",
+    "baseApkPath": "/data/app/~~_X4lhV4aF0hCEEenHae7eA==/io.github.nku100.impad-ZNty84zn2iUsEg5U5Y4Kvg==/base.apk",
+    "baseApkSha256": "9369dafd25587e0c0c1dd59ab54be9fa27ad3f37d6aadbc3b387d41853c98b75"
+  }
+}
