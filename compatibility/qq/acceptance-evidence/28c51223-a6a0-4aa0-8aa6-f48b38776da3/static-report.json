@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 2,
+  "analysisScope": "APK_FILE_SNAPSHOT",
+  "appId": "qq",
+  "identity": {
+    "packageName": "com.tencent.mobileqq",
+    "versionName": "9.3.95",
+    "versionCode": 17260,
+    "abi": "arm64-v8a",
+    "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+    "signerSha256": "ea6e97ad6c34f7039a9c6daba732c97d0e098e83ede2b4d52c76eb0184ac7a38"
+  },
+  "inputHashes": [
+    {
+      "path": "apk-inputs/0-1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04.apk",
+      "sha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04"
+    }
+  ],
+  "ruleCatalog": {
+    "schemaVersion": 2,
+    "appId": "qq",
+    "ruleCatalogSha256": "69f24b9da20a1ac55ebb67da428943f92b6b9d5a664b4df2cab1bc1ca2ec409d",
+    "contractId": "qq_tablet_device_type",
+    "contractRevision": 1,
+    "requiredRoles": [
+      "device_type"
+    ],
+    "recognizerIds": [
+      "qq_cached_device_enum"
+    ],
+    "strategies": [
+      {
+        "id": "qq_tablet_enum",
+        "revision": 1,
+        "roles": [
+          {
+            "role": "device_type",
+            "phase": "AROUND",
+            "configuration": {
+              "enum": "TABLET"
+            }
+          }
+        ]
+      }
+    ],
+    "versionHints": []
+  },
+  "executionIdentity": {
+    "ruleCatalogSha256": "69f24b9da20a1ac55ebb67da428943f92b6b9d5a664b4df2cab1bc1ca2ec409d",
+    "ruleImplementationSha256": "b5b0df2c04fbc6558ebc0f260786ca9bf0656e902f8fe6d2b6f7d30a945b8201",
+    "sharedResolverImplementationSha256": "e356817a9ebd111fa0b284b83e8bd546f33cf7da644f0cf578b0d396739d77e0",
+    "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+    "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+    "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+    "dexkitNativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+    "dexkitPlatform": "linux-x86_64",
+    "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+    "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+    "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+    "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+    "strategyImplementationSha256": "b1babe44b395ca5d25a93da5c69b543cee43cfba420909962a99f3a9384b3183",
+    "cacheIdentitySha256": "4c9440b2a34cd3b958e4b0889a4cadf1a6b6e535bb6453c2ee0388814e133461",
+    "sourceTreeSha256": "62da52d0cea6a5d564799c5ef120df455238661b115599d2ff5aed72fc376d80",
+    "routeConfigurationSha256": "dd93428a80e753114672eb53996ead7db125d2758ec6756a0481570abf695dff",
+    "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+    "fingerprintFileSha256": "8c7b014fce7c8d6b2cb74c8215200903f4d292635d58463b179b5f16e7df5e99"
+  },
+  "snapshot": {
+    "protocolVersion": 1,
+    "readyLoaderId": "loader-0",
+    "loaders": [
+      {
+        "id": "loader-0",
+        "parentId": null,
+        "delegation": "PARENT_FIRST",
+        "dexSha256": [
+          "24c41b3200b935ea14ffc8ea1d5312d1b87fd2696f126b066e0fd39f48ea26fd",
+          "38ceed6896c32cbc41017eb59c7096c6ed251d9574aaa0dc474d18e1f30e1b1e",
+          "9386fb7c2625d86ff6460757b12885a24b0cdc436da9ff8266d1ddb676ac9199",
+          "53fe800fed3798fbcf7aafd41c482873f9726222ba565887fb5ced0648e8ae3b",
+          "9a05bb57e98e693fcd47262b2622cbf9d0519255a2d6a83f2afd3ee5cf8f08ab",
+          "d81be0c6255488318c4d23214b523668cf35d5f5224d639be194bd123dad78a1",
+          "814c58d842551fb07c9b20c4d2a4b9c7de710e98ac8c60bfcf9e4b3943d3cf74",
+          "d2eab18a5073d09f0598f5df677afd991501958f1f5931ab80347b513d327519",
+          "366b7bdf901bc11ac198461baea4da60d482df03fce11c40c46f45f0600bfbd5",
+          "c7f17a959405a518a3e183276dec824d896d90edf42b70d1d1e05a1c4c4d377d",
+          "0250f1d7a3870095f5385982e71329e2134fe7505b45d31370138cf319aaf6c0",
+          "ab0f73d4315efdbf0f0136a2e2fa8e321d6abd38be085aefeaca018d7a18bda3",
+          "2dc8c2f1d89e2948ead80229a3b40fa073acd38545eff72ae64b5e21ca8639b7",
+          "86be799149aef4304bbf54540b71c10004729b4ae0583459ed69b9f3f64bdefb",
+          "0a6a13e48b00d2d856491741b6274fbed666eab2495762f05d72edc0fb092460",
+          "f4403ef616d4222b1c1655512fe1e77306226f9571dc7bedaea80cffe0f65c9d",
+          "9d70337c6fe27ccd6d79a37650dfe9d9b5834c0c5247ca4717efcb0b5b0d784c",
+          "99be299a86b1f04998467b904c4a6785454cabf5333536235764b7770337bec9",
+          "f465b318431bdacb4911758111072718c4c7c41126b20f6d1056b22a3548c21e",
+          "18e5c753633e6864751d44c95978fe2836aceac3a334ec8609931b552af65add",
+          "d3341d4d51fc913c95a67903649347598b40ba9c1f71faac144fc9460e55424d",
+          "07add14e3c25576223ef1154d34b4420b7dfdd7e95ed2bd5db9b44e7cef4a798",
+          "0a035ad7328875273211f84714b9afde1b72486392d63dfcce40cd6ad24b9b31",
+          "3a183e5c68a54764b476dd62dfd4e245ef0d85c8528fc15c1ecb46a3bdabca69",
+          "778f6f258ccdf863d4c4cb8abcd9544f10cc7d87c003ae1b50ec76b03a12eee4",
+          "5504ea0c6ce2a79be49fe355c2537fd2ad97559ed18b567280eeba364f6d8a3f",
+          "fc1db3115cc20312e31a2d4e529cc2f1e576176f86631f338e316bea60a76094",
+          "933596692444af9228f9a33bccd8187d9d5ce7105251610698ef49423c57cea7",
+          "e0dd3b86225d354636e4fdaa719155573e183673c469530e271ab7735cf2879a",
+          "89166b3caf7bee3d6b72b8ef6b32a5e5cfca983ddde3e18e023e7a2e6a6f9ffa",
+          "f575f7e0b5b2470ec5c4fd9cfce833c435beaeb702a33f4c20b20744ad4caec9",
+          "c91d7fe7df946e5adea19dc0018fe3aaed2aff0f14f53e3929a81d7088dd09f8",
+          "bc836e1801bb6284fb0157f3ac42bf42459c9cba5388003b685bc0e4bf4a9be4",
+          "fca87885dd7c320c380a39aaec721ff5c090daba9bd99aec97940135d5d16e8e",
+          "3f8e6792204e9192f0c48fb1b69b350cfb3e2e8eb9d1becbcb8d53624eeab68a",
+          "dc2e4f2149102af65ac957db104247350c9cfc675df4bb88848004d2b647e2a2",
+          "b26c275ff4914ca050f403d47598b776dbee85c0f968c0c98ec5e5a03d86ccc6",
+          "bbcdb8ee1467abb8ea0f0ff8e2dd0dcae62b1fce817fdffbbac079ac39448237",
+          "3bcf2725128576f216033410737c45a837284f380dd2ac9ce2124572006296f8",
+          "6bc0b077e8f9fed3e5db2e57d093d8f56b87fbce809245889ea9ec934a832821",
+          "a61c28f55c3e3d990ef6718e1ed550781447c7a9ccc8cb92354cd08e4d570552",
+          "75bf10c13024142721a456af1e0ca98708c193bdd900a379e05c514ca10bb1d4",
+          "b73382d89d02a1deaffdbbea5bc176a7ca62a06126e823e28a9c3d40c513e489"
+        ]
+      }
+    ],
+    "archives": [
+      {
+        "loaderId": "loader-0",
+        "containerIndex": 0,
+        "kind": "ZIP",
+        "containerSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+        "dexSha256": [
+          "24c41b3200b935ea14ffc8ea1d5312d1b87fd2696f126b066e0fd39f48ea26fd",
+          "38ceed6896c32cbc41017eb59c7096c6ed251d9574aaa0dc474d18e1f30e1b1e",
+          "9386fb7c2625d86ff6460757b12885a24b0cdc436da9ff8266d1ddb676ac9199",
+          "53fe800fed3798fbcf7aafd41c482873f9726222ba565887fb5ced0648e8ae3b",
+          "9a05bb57e98e693fcd47262b2622cbf9d0519255a2d6a83f2afd3ee5cf8f08ab",
+          "d81be0c6255488318c4d23214b523668cf35d5f5224d639be194bd123dad78a1",
+          "814c58d842551fb07c9b20c4d2a4b9c7de710e98ac8c60bfcf9e4b3943d3cf74",
+          "d2eab18a5073d09f0598f5df677afd991501958f1f5931ab80347b513d327519",
+          "366b7bdf901bc11ac198461baea4da60d482df03fce11c40c46f45f0600bfbd5",
+          "c7f17a959405a518a3e183276dec824d896d90edf42b70d1d1e05a1c4c4d377d",
+          "0250f1d7a3870095f5385982e71329e2134fe7505b45d31370138cf319aaf6c0",
+          "ab0f73d4315efdbf0f0136a2e2fa8e321d6abd38be085aefeaca018d7a18bda3",
+          "2dc8c2f1d89e2948ead80229a3b40fa073acd38545eff72ae64b5e21ca8639b7",
+          "86be799149aef4304bbf54540b71c10004729b4ae0583459ed69b9f3f64bdefb",
+          "0a6a13e48b00d2d856491741b6274fbed666eab2495762f05d72edc0fb092460",
+          "f4403ef616d4222b1c1655512fe1e77306226f9571dc7bedaea80cffe0f65c9d",
+          "9d70337c6fe27ccd6d79a37650dfe9d9b5834c0c5247ca4717efcb0b5b0d784c",
+          "99be299a86b1f04998467b904c4a6785454cabf5333536235764b7770337bec9",
+          "f465b318431bdacb4911758111072718c4c7c41126b20f6d1056b22a3548c21e",
+          "18e5c753633e6864751d44c95978fe2836aceac3a334ec8609931b552af65add",
+          "d3341d4d51fc913c95a67903649347598b40ba9c1f71faac144fc9460e55424d",
+          "07add14e3c25576223ef1154d34b4420b7dfdd7e95ed2bd5db9b44e7cef4a798",
+          "0a035ad7328875273211f84714b9afde1b72486392d63dfcce40cd6ad24b9b31",
+          "3a183e5c68a54764b476dd62dfd4e245ef0d85c8528fc15c1ecb46a3bdabca69",
+          "778f6f258ccdf863d4c4cb8abcd9544f10cc7d87c003ae1b50ec76b03a12eee4",
+          "5504ea0c6ce2a79be49fe355c2537fd2ad97559ed18b567280eeba364f6d8a3f",
+          "fc1db3115cc20312e31a2d4e529cc2f1e576176f86631f338e316bea60a76094",
+          "933596692444af9228f9a33bccd8187d9d5ce7105251610698ef49423c57cea7",
+          "e0dd3b86225d354636e4fdaa719155573e183673c469530e271ab7735cf2879a",
+          "89166b3caf7bee3d6b72b8ef6b32a5e5cfca983ddde3e18e023e7a2e6a6f9ffa",
+          "f575f7e0b5b2470ec5c4fd9cfce833c435beaeb702a33f4c20b20744ad4caec9",
+          "c91d7fe7df946e5adea19dc0018fe3aaed2aff0f14f53e3929a81d7088dd09f8",
+          "bc836e1801bb6284fb0157f3ac42bf42459c9cba5388003b685bc0e4bf4a9be4",
+          "fca87885dd7c320c380a39aaec721ff5c090daba9bd99aec97940135d5d16e8e",
+          "3f8e6792204e9192f0c48fb1b69b350cfb3e2e8eb9d1becbcb8d53624eeab68a",
+          "dc2e4f2149102af65ac957db104247350c9cfc675df4bb88848004d2b647e2a2",
+          "b26c275ff4914ca050f403d47598b776dbee85c0f968c0c98ec5e5a03d86ccc6",
+          "bbcdb8ee1467abb8ea0f0ff8e2dd0dcae62b1fce817fdffbbac079ac39448237",
+          "3bcf2725128576f216033410737c45a837284f380dd2ac9ce2124572006296f8",
+          "6bc0b077e8f9fed3e5db2e57d093d8f56b87fbce809245889ea9ec934a832821",
+          "a61c28f55c3e3d990ef6718e1ed550781447c7a9ccc8cb92354cd08e4d570552",
+          "75bf10c13024142721a456af1e0ca98708c193bdd900a379e05c514ca10bb1d4",
+          "b73382d89d02a1deaffdbbea5bc176a7ca62a06126e823e28a9c3d40c513e489"
+        ]
+      }
+    ],
+    "contentSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506"
+  },
+  "evaluatedRecognizerIds": [
+    "qq_cached_device_enum"
+  ],
+  "recognizers": [
+    {
+      "recognizerId": "qq_cached_device_enum",
+      "status": "PLANS",
+      "plans": [
+        {
+          "plan": {
+            "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+            "contractId": "qq_tablet_device_type",
+            "contractRevision": 1,
+            "strategyId": "qq_tablet_enum",
+            "strategyRevision": 1,
+            "hooks": [
+              {
+                "role": "device_type",
+                "descriptor": "Lcom/tencent/common/config/pad/PadUtil;->a(Landroid/content/Context;)Lcom/tencent/common/config/pad/DeviceType;",
+                "shape": {
+                  "parameters": [
+                    "android.content.Context"
+                  ],
+                  "returnType": "com.tencent.common.config.pad.DeviceType",
+                  "isStatic": true
+                },
+                "source": {
+                  "loaderId": "loader-0",
+                  "dexIndex": 0,
+                  "dexSha256": "24c41b3200b935ea14ffc8ea1d5312d1b87fd2696f126b066e0fd39f48ea26fd"
+                },
+                "phase": "AROUND",
+                "configuration": {
+                  "enum": "TABLET"
+                }
+              }
+            ],
+            "schemaVersion": 1
+          },
+          "executionSha256": "4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9",
+          "evidence": [
+            "namespace=loader-0",
+            "device_type=loader-0:Lcom/tencent/common/config/pad/PadUtil;->a(Landroid/content/Context;)Lcom/tencent/common/config/pad/DeviceType;"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "reason": null
+    }
+  ],
+  "selection": {
+    "status": "SELECTED",
+    "plan": {
+      "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+      "contractId": "qq_tablet_device_type",
+      "contractRevision": 1,
+      "strategyId": "qq_tablet_enum",
+      "strategyRevision": 1,
+      "hooks": [
+        {
+          "role": "device_type",
+          "descriptor": "Lcom/tencent/common/config/pad/PadUtil;->a(Landroid/content/Context;)Lcom/tencent/common/config/pad/DeviceType;",
+          "shape": {
+            "parameters": [
+              "android.content.Context"
+            ],
+            "returnType": "com.tencent.common.config.pad.DeviceType",
+            "isStatic": true
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 0,
+            "dexSha256": "24c41b3200b935ea14ffc8ea1d5312d1b87fd2696f126b066e0fd39f48ea26fd"
+          },
+          "phase": "AROUND",
+          "configuration": {
+            "enum": "TABLET"
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "executionSha256": "4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9",
+    "evidenceByRecognizer": {
+      "qq_cached_device_enum": [
+        "device_type=loader-0:Lcom/tencent/common/config/pad/PadUtil;->a(Landroid/content/Context;)Lcom/tencent/common/config/pad/DeviceType;",
+        "namespace=loader-0"
+      ]
+    },
+    "alternatives": [],
+    "diagnostics": {},
+    "incompleteReasons": {},
+    "behaviorFeatures": {}
+  }
+}

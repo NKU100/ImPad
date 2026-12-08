@@ -1,0 +1,492 @@
+{
+  "appId": "qq",
+  "versionName": "9.3.95",
+  "status": "RUNTIME_SMOKE_VERIFIED",
+  "moduleApkSha256": "a7fd8d7c974f1b4b40aae2c46de5bc52db1b5fa7108001967f1cfb47cd43736b",
+  "noAccountAuthentication": true,
+  "requestIdentityExpectation": {
+    "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+    "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+    "phoneAppId": 537409636,
+    "tabletAppId": 537409675
+  },
+  "disabled": {
+    "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+    "captureKind": "KERNEL_SOCKET_REQUEST_IDENTITY_V1",
+    "frames": [
+      {
+        "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+        "packetAppId": 537409636,
+        "sequence": 15250,
+        "firstObservedMonotonicNs": 242039909663
+      },
+      {
+        "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+        "packetAppId": 537409636,
+        "sequence": 15251,
+        "firstObservedMonotonicNs": 242039909663
+      }
+    ],
+    "captureHealthy": true,
+    "errors": [],
+    "kernelDrops": 0,
+    "partialStreams": 0,
+    "ownershipVerified": true,
+    "owners": [
+      {
+        "pid": 1918,
+        "uid": 10089,
+        "started": 23969,
+        "inode": 85845
+      }
+    ],
+    "moduleEnabled": false,
+    "scopeVerified": true,
+    "observerSha256": "19c2d4e8607bbcd14a2d27bf5dc496e7917e0a481942d178372d6eb8f3c5ffa8",
+    "collectorBinarySha256": "c62d761352a0e9d57e96899e6fb50386c2c956edd56b173d2056abb828985898",
+    "ndkVersion": "29.0.14206865",
+    "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+    "appUid": 10089,
+    "moduleApkSha256": "a7fd8d7c974f1b4b40aae2c46de5bc52db1b5fa7108001967f1cfb47cd43736b",
+    "processName": "com.tencent.mobileqq:MSF"
+  },
+  "enabled": {
+    "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+    "captureKind": "KERNEL_SOCKET_REQUEST_IDENTITY_V1",
+    "frames": [
+      {
+        "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+        "packetAppId": 537409675,
+        "sequence": 54159,
+        "firstObservedMonotonicNs": 320101557782
+      },
+      {
+        "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+        "packetAppId": 537409675,
+        "sequence": 54160,
+        "firstObservedMonotonicNs": 320101557782
+      },
+      {
+        "command": "trpc.o3.ecdh_access.EcdhAccess.SsoSecureAccess",
+        "packetAppId": 537409675,
+        "sequence": 54164,
+        "firstObservedMonotonicNs": 320101557782
+      }
+    ],
+    "captureHealthy": true,
+    "errors": [],
+    "kernelDrops": 0,
+    "partialStreams": 0,
+    "ownershipVerified": true,
+    "owners": [
+      {
+        "pid": 1943,
+        "uid": 10089,
+        "started": 31483,
+        "inode": 112066
+      }
+    ],
+    "moduleEnabled": true,
+    "scopeVerified": true,
+    "observerSha256": "19c2d4e8607bbcd14a2d27bf5dc496e7917e0a481942d178372d6eb8f3c5ffa8",
+    "collectorBinarySha256": "c62d761352a0e9d57e96899e6fb50386c2c956edd56b173d2056abb828985898",
+    "ndkVersion": "29.0.14206865",
+    "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+    "appUid": 10089,
+    "moduleApkSha256": "a7fd8d7c974f1b4b40aae2c46de5bc52db1b5fa7108001967f1cfb47cd43736b",
+    "processName": "com.tencent.mobileqq:MSF"
+  },
+  "requestIdentityEvidence": {
+    "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+    "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+    "phoneAppId": 537409636,
+    "tabletAppId": 537409675,
+    "disabled": {
+      "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+      "captureKind": "KERNEL_SOCKET_REQUEST_IDENTITY_V1",
+      "frames": [
+        {
+          "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+          "packetAppId": 537409636,
+          "sequence": 15250,
+          "firstObservedMonotonicNs": 242039909663
+        },
+        {
+          "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+          "packetAppId": 537409636,
+          "sequence": 15251,
+          "firstObservedMonotonicNs": 242039909663
+        }
+      ],
+      "captureHealthy": true,
+      "errors": [],
+      "kernelDrops": 0,
+      "partialStreams": 0,
+      "ownershipVerified": true,
+      "owners": [
+        {
+          "pid": 1918,
+          "uid": 10089,
+          "started": 23969,
+          "inode": 85845
+        }
+      ],
+      "moduleEnabled": false,
+      "scopeVerified": true,
+      "observerSha256": "19c2d4e8607bbcd14a2d27bf5dc496e7917e0a481942d178372d6eb8f3c5ffa8",
+      "collectorBinarySha256": "c62d761352a0e9d57e96899e6fb50386c2c956edd56b173d2056abb828985898",
+      "ndkVersion": "29.0.14206865",
+      "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+      "appUid": 10089,
+      "moduleApkSha256": "a7fd8d7c974f1b4b40aae2c46de5bc52db1b5fa7108001967f1cfb47cd43736b",
+      "processName": "com.tencent.mobileqq:MSF"
+    },
+    "enabled": {
+      "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+      "captureKind": "KERNEL_SOCKET_REQUEST_IDENTITY_V1",
+      "frames": [
+        {
+          "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+          "packetAppId": 537409675,
+          "sequence": 54159,
+          "firstObservedMonotonicNs": 320101557782
+        },
+        {
+          "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+          "packetAppId": 537409675,
+          "sequence": 54160,
+          "firstObservedMonotonicNs": 320101557782
+        },
+        {
+          "command": "trpc.o3.ecdh_access.EcdhAccess.SsoSecureAccess",
+          "packetAppId": 537409675,
+          "sequence": 54164,
+          "firstObservedMonotonicNs": 320101557782
+        }
+      ],
+      "captureHealthy": true,
+      "errors": [],
+      "kernelDrops": 0,
+      "partialStreams": 0,
+      "ownershipVerified": true,
+      "owners": [
+        {
+          "pid": 1943,
+          "uid": 10089,
+          "started": 31483,
+          "inode": 112066
+        }
+      ],
+      "moduleEnabled": true,
+      "scopeVerified": true,
+      "observerSha256": "19c2d4e8607bbcd14a2d27bf5dc496e7917e0a481942d178372d6eb8f3c5ffa8",
+      "collectorBinarySha256": "c62d761352a0e9d57e96899e6fb50386c2c956edd56b173d2056abb828985898",
+      "ndkVersion": "29.0.14206865",
+      "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+      "appUid": 10089,
+      "moduleApkSha256": "a7fd8d7c974f1b4b40aae2c46de5bc52db1b5fa7108001967f1cfb47cd43736b",
+      "processName": "com.tencent.mobileqq:MSF"
+    }
+  },
+  "runtimeDiagnostics": {
+    "moduleLoaded": "OBSERVED",
+    "compatibility": "COMPATIBLE",
+    "hookInstallation": "INSTALLED_1",
+    "resolvedHooks": [],
+    "records": [
+      "12-08 22:07:37.941  1943  1943 I LSPosedFramework: (com.tencent.mobileqq:MSF)[io.github.nku100.impad,ImPad,797-1a257b2afd5-2-1,0,1] rule-runtime event=qfix_ready elapsedRealtimeNs=316869092649 contextPackage=com.tencent.mobileqq loaderClass=dalvik.system.PathClassLoader",
+      "12-08 22:07:37.970  1943  1943 I LSPosedFramework: (com.tencent.mobileqq:MSF)[io.github.nku100.impad,ImPad,797-1a257b2afd5-2-2,0,1] rule-runtime event=native_loaded elapsedRealtimeNs=316898456569 apiSha256=8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e nativeSha256=0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd nativeAbi=arm64-v8a packagingMode=APK_DIRECT sourceApkPath=/data/app/~~QtOhLHyVvQsRtUrRC-LtiA==/io.github.nku100.impad-Bzr29KXKIO0R-ADk8pBL8Q==/base.apk nativeLoadPath=/data/app/~~QtOhLHyVvQsRtUrRC-LtiA==/io.github.nku100.impad-Bzr29KXKIO0R-ADk8pBL8Q==/base.apk!/lib/arm64-v8a/libdexkit.so",
+      "12-08 22:07:40.832  1943  1943 I LSPosedFramework: (com.tencent.mobileqq:MSF)[io.github.nku100.impad,ImPad,797-1a257b2afd5-2-3,0,1] rule-runtime event=semantic_plan protocolVersion=2 elapsedRealtimeNs=319759833483 executionSha256=4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9 plan=eyJzbmFwc2hvdFNoYTI1NiI6Ijg2MWQ3MDJkNDJhYTM5MWIxMzlhMzkzODEwMTNmNDQzNDYzNjMzZWFlYWExYjA5YzU4MWM0NWUyNmFiZjU1MDYiLCJjb250cmFjdElkIjoicXFfdGFibGV0X2RldmljZV90eXBlIiwiY29udHJhY3RSZXZpc2lvbiI6MSwic3RyYXRlZ3lJZCI6InFxX3RhYmxldF9lbnVtIiwic3RyYXRlZ3lSZXZpc2lvbiI6MSwiaG9va3MiOlt7InJvbGUiOiJkZXZpY2VfdHlwZSIsImRlc2NyaXB0b3IiOiJMY29tL3RlbmNlbnQvY29tbW9uL2NvbmZpZy9wYWQvUGFkVXRpbDstPmEoTGFuZHJvaWQvY29udGVudC9Db250ZXh0OylMY29tL3RlbmNlbnQvY29tbW9uL2NvbmZpZy9wYWQvRGV2aWNlVHlwZTsiLCJzaGFwZSI6eyJwYXJhbWV0ZXJzIjpbImFuZHJvaWQuY29udGVudC5Db250ZXh0Il0sInJldHVyblR5cGUiOiJjb20udGVuY2VudC5jb21tb24uY29uZmlnLnBhZC5EZXZpY2VUeXBlIiwiaXNTdGF0aWMiOnRydWV9LCJzb3VyY2UiOnsibG9hZGVySWQiOiJsb2FkZXItMCIsImRleEluZGV4IjowLCJkZXhTaGEyNTYiOiIyNGM0MWIzMjAwYjkzNWVhMTRmZmM4ZWExZDUzMTJkMWI4N2ZkMjY5NmYxMjZiMDY2ZTBmZDM5ZjQ4ZWEyNmZkIn0sInBoYXNlIjoiQVJPVU5EIiwiY29uZmlndXJhdGlvbiI6eyJlbnVtIjoiVEFCTEVUIn19XSwic2NoZW1hVmVyc2lvbiI6MX0 cacheHit=true attempts=1",
+      "12-08 22:07:40.832  1943  1943 I LSPosedFramework: (com.tencent.mobileqq:MSF)[io.github.nku100.impad,ImPad,797-1a257b2afd5-2-4,0,1] installed 1 QQ hooks",
+      "12-08 22:07:40.832  1943  1943 I LSPosedFramework: (com.tencent.mobileqq:MSF)[io.github.nku100.impad,ImPad,797-1a257b2afd5-2-5,0,1] rule-runtime event=hook_installed protocolVersion=2 elapsedRealtimeNs=319760283161 contractId=qq_tablet_device_type contractRevision=1 strategyId=qq_tablet_enum strategyRevision=1 executionSha256=4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9 snapshotSha256=861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506 hookCount=1 processName=com.tencent.mobileqq:MSF"
+    ]
+  },
+  "runtimeLifecycleEvidence": {
+    "qfixEvidence": {
+      "status": "READY",
+      "contextPackage": "com.tencent.mobileqq",
+      "loaderClass": "dalvik.system.PathClassLoader",
+      "elapsedRealtimeNs": 316869092649
+    },
+    "nativeEvidence": {
+      "status": "LOADED",
+      "apiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+      "nativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+      "nativeAbi": "arm64-v8a",
+      "packagingMode": "APK_DIRECT",
+      "sourceApkPath": "/data/app/~~QtOhLHyVvQsRtUrRC-LtiA==/io.github.nku100.impad-Bzr29KXKIO0R-ADk8pBL8Q==/base.apk",
+      "nativeLoadPath": "/data/app/~~QtOhLHyVvQsRtUrRC-LtiA==/io.github.nku100.impad-Bzr29KXKIO0R-ADk8pBL8Q==/base.apk!/lib/arm64-v8a/libdexkit.so",
+      "elapsedRealtimeNs": 316898456569
+    },
+    "semanticPlanEvidence": {
+      "status": "RESOLVED",
+      "protocolVersion": 2,
+      "executionSha256": "4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9",
+      "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+      "cacheHit": true,
+      "attempts": 1,
+      "elapsedRealtimeNs": 319759833483
+    },
+    "hookEvidence": {
+      "status": "INSTALLED",
+      "protocolVersion": 2,
+      "contractId": "qq_tablet_device_type",
+      "contractRevision": 1,
+      "strategyId": "qq_tablet_enum",
+      "strategyRevision": 1,
+      "executionSha256": "4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9",
+      "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+      "completePlan": {
+        "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+        "contractId": "qq_tablet_device_type",
+        "contractRevision": 1,
+        "strategyId": "qq_tablet_enum",
+        "strategyRevision": 1,
+        "hooks": [
+          {
+            "role": "device_type",
+            "descriptor": "Lcom/tencent/common/config/pad/PadUtil;->a(Landroid/content/Context;)Lcom/tencent/common/config/pad/DeviceType;",
+            "shape": {
+              "parameters": [
+                "android.content.Context"
+              ],
+              "returnType": "com.tencent.common.config.pad.DeviceType",
+              "isStatic": true
+            },
+            "source": {
+              "loaderId": "loader-0",
+              "dexIndex": 0,
+              "dexSha256": "24c41b3200b935ea14ffc8ea1d5312d1b87fd2696f126b066e0fd39f48ea26fd"
+            },
+            "phase": "AROUND",
+            "configuration": {
+              "enum": "TABLET"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "hookCount": 1,
+      "processName": "com.tencent.mobileqq:MSF"
+    },
+    "hookCount": 1,
+    "timingEvidence": {
+      "readyBeforeNative": true,
+      "nativeBeforePlan": true,
+      "planBeforeHook": true,
+      "tinkerBeforeNative": false,
+      "qfixBeforeNative": true,
+      "nativeBeforeHook": true,
+      "compatibleBeforeHook": true,
+      "qfixReadyBeforeNative": true,
+      "hookInstalledBeforeRequest": true
+    }
+  },
+  "qfixEvidence": {
+    "status": "READY",
+    "contextPackage": "com.tencent.mobileqq",
+    "loaderClass": "dalvik.system.PathClassLoader",
+    "elapsedRealtimeNs": 316869092649
+  },
+  "nativeEvidence": {
+    "status": "LOADED",
+    "apiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+    "nativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+    "nativeAbi": "arm64-v8a",
+    "packagingMode": "APK_DIRECT",
+    "sourceApkPath": "/data/app/~~QtOhLHyVvQsRtUrRC-LtiA==/io.github.nku100.impad-Bzr29KXKIO0R-ADk8pBL8Q==/base.apk",
+    "nativeLoadPath": "/data/app/~~QtOhLHyVvQsRtUrRC-LtiA==/io.github.nku100.impad-Bzr29KXKIO0R-ADk8pBL8Q==/base.apk!/lib/arm64-v8a/libdexkit.so",
+    "elapsedRealtimeNs": 316898456569
+  },
+  "semanticPlanEvidence": {
+    "status": "RESOLVED",
+    "protocolVersion": 2,
+    "executionSha256": "4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9",
+    "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+    "cacheHit": true,
+    "attempts": 1,
+    "elapsedRealtimeNs": 319759833483
+  },
+  "hookEvidence": {
+    "status": "INSTALLED",
+    "protocolVersion": 2,
+    "contractId": "qq_tablet_device_type",
+    "contractRevision": 1,
+    "strategyId": "qq_tablet_enum",
+    "strategyRevision": 1,
+    "executionSha256": "4a3ff8a37765ef1ba256357834285c6870b874270eca3cb5564bdddb72dcc7e9",
+    "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+    "completePlan": {
+      "snapshotSha256": "861d702d42aa391b139a39381013f443463633eaeaa1b09c581c45e26abf5506",
+      "contractId": "qq_tablet_device_type",
+      "contractRevision": 1,
+      "strategyId": "qq_tablet_enum",
+      "strategyRevision": 1,
+      "hooks": [
+        {
+          "role": "device_type",
+          "descriptor": "Lcom/tencent/common/config/pad/PadUtil;->a(Landroid/content/Context;)Lcom/tencent/common/config/pad/DeviceType;",
+          "shape": {
+            "parameters": [
+              "android.content.Context"
+            ],
+            "returnType": "com.tencent.common.config.pad.DeviceType",
+            "isStatic": true
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 0,
+            "dexSha256": "24c41b3200b935ea14ffc8ea1d5312d1b87fd2696f126b066e0fd39f48ea26fd"
+          },
+          "phase": "AROUND",
+          "configuration": {
+            "enum": "TABLET"
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "hookCount": 1,
+    "processName": "com.tencent.mobileqq:MSF"
+  },
+  "hookCount": 1,
+  "timingEvidence": {
+    "readyBeforeNative": true,
+    "nativeBeforePlan": true,
+    "planBeforeHook": true,
+    "tinkerBeforeNative": false,
+    "qfixBeforeNative": true,
+    "nativeBeforeHook": true,
+    "compatibleBeforeHook": true,
+    "qfixReadyBeforeNative": true,
+    "hookInstalledBeforeRequest": true
+  },
+  "moduleSourceTreeSha256": "62da52d0cea6a5d564799c5ef120df455238661b115599d2ff5aed72fc376d80",
+  "ruleCatalogSha256": "69f24b9da20a1ac55ebb67da428943f92b6b9d5a664b4df2cab1bc1ca2ec409d",
+  "recognitionSha256": "900c748431ac579f0eb083e07dad6d0aa55701fac7257da7a3e9112b2a66d4e3",
+  "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+  "evidence": [
+    {
+      "path": "apps/qq/capture-disabled.json",
+      "sha256": "95cdaddaa3cbb858d8c3986bc74cb783515f1afe94e790656f41da5f7496b9ac"
+    },
+    {
+      "path": "apps/qq/capture-enabled.json",
+      "sha256": "b07baa263d6edeaa5a4d4a67760cd7e6947d3d52ad482798ded5920c68ca65f1"
+    },
+    {
+      "path": "apps/qq/collector-disabled.txt",
+      "sha256": "a5cf98a3067dcdb37c2040d22c556013c039eae81ffe5b08b4422cbf6843b082"
+    },
+    {
+      "path": "apps/qq/collector-enabled.txt",
+      "sha256": "56684651631d6df59cd04114ce8e3ddc4adc5a80dbc7e4fb95466b912f5d074f"
+    },
+    {
+      "path": "apps/qq/events-disabled.jsonl",
+      "sha256": "b4282deaa366519baa2f9a4e951d6ae70f1e0db223790aaf8784c29b9816137d"
+    },
+    {
+      "path": "apps/qq/events-enabled.jsonl",
+      "sha256": "2d3e77b3f822739bdc3c13cba6668f5ee1b4e51323f68260c25758f1da5c260b"
+    },
+    {
+      "path": "apps/qq/logcat-disabled.txt",
+      "sha256": "fad8de3f1304b2d3e5cc70a85a425a21350fb443ec1c09f51b155fdad156cf82"
+    },
+    {
+      "path": "apps/qq/logcat-enabled.txt",
+      "sha256": "889a3957373cea25aa7c186c616ac836931d8200982fa23129f3f81aff888c10"
+    },
+    {
+      "path": "apps/qq/login-click.txt",
+      "sha256": "d9a7dfd990cd5b9436a9934a81c69ba846fdb1a9d427d4ff9a973020659d5f68"
+    },
+    {
+      "path": "apps/qq/login-ready-activity.txt",
+      "sha256": "3adbce40a30c5c3e3045c10a891e9243730c069f6fcc86968152433eec9e4a5e"
+    },
+    {
+      "path": "apps/qq/login-ready-current-activity.txt",
+      "sha256": "61411cf09cea3b48169d28f22753be433bce4885227ddc251c41c9d5dc09e56a"
+    },
+    {
+      "path": "apps/qq/login-ready-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/qq/login-ready-current.png",
+      "sha256": "cb0af9b2447145f99dd8180c911efbfc80001559b3c48f179dda8e43d1986dad"
+    },
+    {
+      "path": "apps/qq/login-ready-current.xml",
+      "sha256": "68976bb990594904161ce70e48e819d879ab161163aa796c8368f08ae9e6d0c9"
+    },
+    {
+      "path": "apps/qq/login-ready-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/qq/login-ready.png",
+      "sha256": "cb0af9b2447145f99dd8180c911efbfc80001559b3c48f179dda8e43d1986dad"
+    },
+    {
+      "path": "apps/qq/login-ready.xml",
+      "sha256": "68976bb990594904161ce70e48e819d879ab161163aa796c8368f08ae9e6d0c9"
+    },
+    {
+      "path": "apps/qq/manager-current-activity.txt",
+      "sha256": "5142e4a8e09fddd44ab778b5f9252b8bb3a4beb1f90f322e560aec3d87c5df9a"
+    },
+    {
+      "path": "apps/qq/manager-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/qq/manager-current-ocr.tsv",
+      "sha256": "02e30ffd0a7a9f24264dbe876068a29ae10775d08508387db729b0feb6aad450"
+    },
+    {
+      "path": "apps/qq/manager-current.png",
+      "sha256": "6a09bb648ded3e7d40b90f437181d2e6a9c1539b65acc95039a1006432187a55"
+    },
+    {
+      "path": "apps/qq/manager-current.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "path": "apps/qq/manager-enable-requested-activity.txt",
+      "sha256": "d77d772e029d3af5ac33f75ef01cee1f9dd74afa1bed709dc74c35bfffa2b553"
+    },
+    {
+      "path": "apps/qq/manager-enable-requested-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/qq/manager-enable-requested.png",
+      "sha256": "2a6d23bd5e079e7caa32b3d187f3eeeebff98a7e9f4944c6971609b10c5ba509"
+    },
+    {
+      "path": "apps/qq/manager-enable-requested.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "path": "apps/qq/manager-module-state.json",
+      "sha256": "501a11c33ad8759cbd2d539b4078deee8e930fff335dec7af5cd14066acf72a5"
+    },
+    {
+      "path": "apps/qq/processes-enabled.txt",
+      "sha256": "cc9d0386db7fdabe48b5e8ee9f19335d9e6a8c5c82a81be9d4a6d776b78849f3"
+    }
+  ],
+  "runtimeValidationSha256": "0d603742cdd7968f6849237de1cc2cd61314e83f773bdf9cb4fe17b1ee0659b4",
+  "packageName": "com.tencent.mobileqq",
+  "abi": "arm64-v8a",
+  "apkSha256": "1354d94c4e6660feab21cb184035cb24d8aac368e9800ed4a7ace92aca676c04",
+  "baseline": "PHONE_REQUEST_APP_ID",
+  "hookIds": [
+    "device_type"
+  ],
+  "hooks": 1,
+  "acceptanceKind": "REQUEST_APP_ID_CONTRAST"
+}

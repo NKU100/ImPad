@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "groupingVersion": 1,
+  "appId": "qq",
+  "acceptanceSha256": "25c25e834e244c17411c2a41e77ea4093c6ef3170aa38e6c7c1d4b55fd8f7480",
+  "excludedGroupIds": [],
+  "groups": [
+    {
+      "groupId": "rg1-74aebb299523a6d6",
+      "candidateRecordIds": [
+        "3ba850e0-fec1-495e-ba13-f276ba7f9326",
+        "79517814-c46b-40ad-b862-9271a61d9a54",
+        "ad67d3de-5630-4e18-8812-124c24474d2d",
+        "8abe6dbc-ac0d-437c-95fb-eaa236eed4fe"
+      ],
+      "cacheMissRecordIds": [
+        "3ba850e0-fec1-495e-ba13-f276ba7f9326",
+        "79517814-c46b-40ad-b862-9271a61d9a54",
+        "ad67d3de-5630-4e18-8812-124c24474d2d",
+        "8abe6dbc-ac0d-437c-95fb-eaa236eed4fe"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "3ba850e0-fec1-495e-ba13-f276ba7f9326",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "533a7f686a12072db8b0ff3617d479b81a1d0659fc8f2d66389ef6667970ca27.json",
+        "sha256": "a238a34417f3bb827e7103ffbc2b07e376e1e423178ae84c12117f7ffdef008b"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+  "captureKind": "KERNEL_SOCKET_REQUEST_IDENTITY_V1",
+  "frames": [
+    {
+      "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+      "packetAppId": 537409675,
+      "sequence": 54159,
+      "firstObservedMonotonicNs": 320101557782
+    },
+    {
+      "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+      "packetAppId": 537409675,
+      "sequence": 54160,
+      "firstObservedMonotonicNs": 320101557782
+    },
+    {
+      "command": "trpc.o3.ecdh_access.EcdhAccess.SsoSecureAccess",
+      "packetAppId": 537409675,
+      "sequence": 54164,
+      "firstObservedMonotonicNs": 320101557782
+    }
+  ],
+  "captureHealthy": true,
+  "errors": [],
+  "kernelDrops": 0,
+  "partialStreams": 0,
+  "ownershipVerified": true,
+  "owners": [
+    {
+      "pid": 1943,
+      "uid": 10089,
+      "started": 31483,
+      "inode": 112066
+    }
+  ]
+}
