@@ -138,6 +138,9 @@ object WeChatTabletLoginRule004 : SemanticRuleQuery, RuleQuery {
                 ).filter { login -> isAlternateDeviceEntry(session, login, wrapper) }
                 for (login in logins) {
                     if (!visibleFromReady(login)) continue
+                    val alternateGates = login.invokes.filter { it.isAlternateGate(wrapper) }
+                        .map { RuleInstructionReference(it.className, it.name, it.parameterTypes, it.returnType) }
+                        .toSet()
                     val callers = session.findMethods(
                         MethodQuery(
                             declaredClass = MOBILE_INPUT_UI,
@@ -147,7 +150,9 @@ object WeChatTabletLoginRule004 : SemanticRuleQuery, RuleQuery {
                     ).filter { caller ->
                         caller.methodName() == ON_CREATE && visibleFromReady(caller) &&
                             session.resolvesInvocation(caller, login) &&
-                            isGuardedByTabletWrapper(session.readInstructions(caller), wrapperReference, login.invocationReference())
+                            isGuardedByTabletWrapper(
+                                session.readInstructions(caller), wrapperReference, alternateGates, login.invocationReference(),
+                            )
                     }
                     if (callers.isNotEmpty() && cache.decisionDescriptor == decision.descriptor) {
                         paths += WeChatCandidatePath(decision, wrapper, login)
@@ -165,10 +170,7 @@ object WeChatTabletLoginRule004 : SemanticRuleQuery, RuleQuery {
             !method.strings.containsAll(setOf(LOGIN_TRACE_OWNER, LOGIN_TRACE_METHOD))) return false
 
         val callsWrapper = method.invokes.count { it.matches(wrapper) } == 1
-        val usesAlternateGate = method.invokes.any {
-            it.className == wrapper.className && it.parameterTypes.isEmpty() &&
-                it.returnType == BOOLEAN && it.name != wrapper.methodName()
-        }
+        val usesAlternateGate = method.invokes.any { it.isAlternateGate(wrapper) }
         val viewVisibility = method.invokes.any {
             it.className == VIEW && it.name == SET_VISIBILITY &&
                 it.parameterTypes == listOf(INT) && it.returnType == VOID
@@ -183,23 +185,43 @@ object WeChatTabletLoginRule004 : SemanticRuleQuery, RuleQuery {
             WeChatLoginControlFlow.controlsVisibility(session.readInstructions(method), wrapper.invocationReference())
     }
 
+    private fun RuleMethodReference.isAlternateGate(wrapper: RuleMethod): Boolean =
+        className == wrapper.className && parameterTypes.isEmpty() &&
+            returnType == BOOLEAN && name != wrapper.methodName()
+
     private fun isGuardedByTabletWrapper(
         instructions: List<RuleInstruction>,
         wrapper: RuleInstructionReference,
+        alternateGates: Set<RuleInstructionReference>,
         login: RuleInstructionReference,
     ): Boolean {
         val byAddress = instructions.withIndex().associate { it.value.codeAddress to it.index }
-        for (index in instructions.indices) {
-            val call = instructions[index]
-            if (call.opcode != INVOKE_STATIC || call.methodReference != wrapper) continue
-            val result = instructions.getOrNull(index + 1)?.takeIf { it.opcode == MOVE_RESULT } ?: continue
-            val branch = instructions.getOrNull(index + 2) ?: continue
-            if (branch.opcode !in CONDITIONAL_BRANCHES || branch.registerA != result.registerA) continue
-            val target = branch.branchTarget?.let(byAddress::get) ?: continue
-            if (reachesCall(instructions, byAddress, target, login) ||
-                reachesCall(instructions, byAddress, index + 3, login)) return true
+        fun booleanBranch(index: Int): Pair<Int, Int>? {
+            val result = instructions.getOrNull(index + 1)?.takeIf { it.opcode == MOVE_RESULT } ?: return null
+            val branch = instructions.getOrNull(index + 2) ?: return null
+            if (result.registerA == null || branch.registerA != result.registerA) return null
+            val target = branch.branchTarget?.let(byAddress::get) ?: return null
+            val fallthrough = index + 3
+            return when (branch.opcode) {
+                "IF_NEZ" -> target to fallthrough
+                "IF_EQZ" -> fallthrough to target
+                else -> null
+            }
         }
-        return false
+        return instructions.indices.any { index ->
+            val call = instructions[index]
+            if (call.opcode != INVOKE_STATIC || call.methodReference != wrapper) return@any false
+            val (tablet, phone) = booleanBranch(index) ?: return@any false
+            if (reachesCall(instructions, byAddress, tablet, login) != true) return@any false
+            if (reachesCall(instructions, byAddress, phone, login) == false) return@any true
+
+            // In 3240 the phone branch can reach the entry through a second gate used by the login method.
+            val alternate = instructions.getOrNull(phone) ?: return@any false
+            if (alternate.opcode != INVOKE_STATIC || alternate.methodReference !in alternateGates) return@any false
+            val (alternateEnabled, bothDisabled) = booleanBranch(phone) ?: return@any false
+            tablet == alternateEnabled &&
+                reachesCall(instructions, byAddress, bothDisabled, login) == false
+        }
     }
 
     private fun reachesCall(
@@ -207,27 +229,32 @@ object WeChatTabletLoginRule004 : SemanticRuleQuery, RuleQuery {
         byAddress: Map<Int, Int>,
         start: Int,
         target: RuleInstructionReference,
-    ): Boolean {
+    ): Boolean? {
         val pending = ArrayDeque<Int>()
         val visited = mutableSetOf<Int>()
+        var incomplete = false
         pending.add(start)
         while (pending.isNotEmpty()) {
             val index = pending.removeFirst()
             if (!visited.add(index)) continue
-            val instruction = instructions.getOrNull(index) ?: continue
+            val instruction = instructions.getOrNull(index) ?: return null
             if (instruction.methodReference == target) return true
             when {
                 instruction.opcode.startsWith("RETURN") || instruction.opcode == THROW -> Unit
-                instruction.opcode.startsWith("GOTO") -> instruction.branchTarget?.let(byAddress::get)?.let(pending::add)
-                instruction.opcode.startsWith("IF_") -> {
-                    instruction.branchTarget?.let(byAddress::get)?.let(pending::add)
-                    if (index + 1 < instructions.size) pending.add(index + 1)
+                instruction.opcode.startsWith("GOTO") -> {
+                    val branch = instruction.branchTarget?.let(byAddress::get) ?: return null
+                    pending.add(branch)
                 }
-                instruction.opcode.contains("SWITCH") -> Unit
-                index + 1 < instructions.size -> pending.add(index + 1)
+                instruction.opcode.startsWith("IF_") -> {
+                    val branch = instruction.branchTarget?.let(byAddress::get) ?: return null
+                    pending.add(branch)
+                    pending.add(index + 1)
+                }
+                instruction.opcode.contains("SWITCH") -> incomplete = true
+                else -> pending.add(index + 1)
             }
         }
-        return false
+        return if (incomplete) null else false
     }
 
     private fun wrapperForwardsDecision(
@@ -301,6 +328,5 @@ object WeChatTabletLoginRule004 : SemanticRuleQuery, RuleQuery {
     private const val RETURN = "RETURN"
     private const val THROW = "THROW"
     private val PRIMITIVE_TYPES = setOf("boolean", "byte", "char", "short", "int", "long", "float", "double")
-    private val CONDITIONAL_BRANCHES = setOf("IF_EQZ", "IF_NEZ", "IF_EQ", "IF_NE")
     private val MOVE_OPCODES = setOf("MOVE", "MOVE_FROM16", "MOVE_16")
 }

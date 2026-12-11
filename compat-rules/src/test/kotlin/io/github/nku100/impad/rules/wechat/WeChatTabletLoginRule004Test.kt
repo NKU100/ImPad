@@ -13,6 +13,7 @@ import io.github.nku100.impad.rules.RuleSession
 import io.github.nku100.impad.rules.RuleSessionBackend
 import io.github.nku100.impad.rules.SemanticRuleResolver
 import io.github.nku100.impad.rules.StartupCodeSnapshot
+import io.github.nku100.impad.rules.wechat.WeChatTabletLoginRule004DexFixture.CallerGuard
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -97,11 +98,27 @@ class WeChatTabletLoginRule004Test {
         assertEquals(mapOf("tablet" to 0, "login" to 0), missing.candidateCounts)
     }
 
+    @Test
+    fun alternateGateCanEnableTheSameLoginEntry() = withCandidate(callerGuard = CallerGuard.TABLET_OR_ALTERNATE) { context ->
+        assertIs<RecognitionResult.Plans>(WeChatTabletLoginRule004.recognize(context))
+    }
+
+    @Test
+    fun callerBranchesThatDoNotGuardLoginAreRejected() {
+        for (guard in listOf(CallerGuard.RECONVERGED, CallerGuard.FALSE_ONLY, CallerGuard.ALTERNATE_ONLY)) {
+            withCandidate(callerGuard = guard) { context ->
+                assertIs<RecognitionResult.NoMatch>(WeChatTabletLoginRule004.recognize(context), guard.name)
+                assertIs<RuleResolution.Missing>(WeChatTabletLoginRule004.resolve(context.session), guard.name)
+            }
+        }
+    }
+
     private fun withCandidate(
         alternateLoginOwners: List<String> = listOf("Lfixture/AlternateLogin;"),
         alternateLoginCallsTabletWrapper: Boolean = true,
         alternateCallerPresent: Boolean = true,
         widthThreshold: Int = 600,
+        callerGuard: CallerGuard = CallerGuard.TABLET,
         block: (RecognitionContext) -> Unit,
     ) {
         val apk = WeChatTabletLoginRule004DexFixture.apk(WeChatTabletLoginRule004DexFixture.Options(
@@ -109,6 +126,7 @@ class WeChatTabletLoginRule004Test {
             loginCallsTabletWrapper = alternateLoginCallsTabletWrapper,
             callerPresent = alternateCallerPresent,
             widthThreshold = widthThreshold,
+            callerGuard = callerGuard,
         ))
         try {
             StartupCodeSnapshot().capture(

@@ -34,7 +34,10 @@ internal object WeChatTabletLoginRule004DexFixture {
         val callerCallsTabletWrapper: Boolean = true,
         val callerCallsAllLoginOwners: Boolean = true,
         val widthThreshold: Int = 600,
+        val callerGuard: CallerGuard = CallerGuard.TABLET,
     )
+
+    enum class CallerGuard { TABLET, TABLET_OR_ALTERNATE, RECONVERGED, FALSE_ONLY, ALTERNATE_ONLY }
 
     fun apk(options: Options = Options()): File {
         val base = WeChatForwardRuleDexFixture.apk(WeChatForwardRuleDexFixture.Options(
@@ -145,8 +148,27 @@ internal object WeChatTabletLoginRule004DexFixture {
         if (options.callerCallsTabletWrapper) body += listOf(
             Code(invokeStatic(TABLET_OWNER, "isTablet", emptyList(), "Z")),
             Code(ImmutableInstruction11x(Opcode.MOVE_RESULT, 4)),
-            Branch(Opcode.IF_EQZ, 4, "done"),
+            when (options.callerGuard) {
+                CallerGuard.TABLET -> Branch(Opcode.IF_EQZ, 4, "done")
+                CallerGuard.TABLET_OR_ALTERNATE -> Branch(Opcode.IF_NEZ, 4, "login")
+                CallerGuard.RECONVERGED -> Branch(Opcode.IF_EQZ, 4, "login")
+                CallerGuard.FALSE_ONLY -> Branch(Opcode.IF_NEZ, 4, "done")
+                CallerGuard.ALTERNATE_ONLY -> Branch(Opcode.IF_EQZ, 4, "alternate")
+            },
         )
+        if (options.callerGuard == CallerGuard.ALTERNATE_ONLY) {
+            body += Code(ImmutableInstruction10x(Opcode.NOP))
+            body += Label("alternate")
+        }
+        if (options.callerGuard in setOf(CallerGuard.TABLET_OR_ALTERNATE, CallerGuard.ALTERNATE_ONLY)) {
+            body += Code(invokeStatic(TABLET_OWNER, "secondaryGate", emptyList(), "Z"))
+            body += Code(ImmutableInstruction11x(Opcode.MOVE_RESULT, 4))
+            body += Branch(Opcode.IF_EQZ, 4, "done")
+        }
+        if (options.callerGuard == CallerGuard.RECONVERGED) {
+            body += Code(ImmutableInstruction10x(Opcode.NOP))
+        }
+        body += Label("login")
         body += Code(ImmutableInstruction11n(Opcode.CONST_4, 1, 0))
         body += Code(ImmutableInstruction11n(Opcode.CONST_4, 2, 0))
         body += Code(ImmutableInstruction11n(Opcode.CONST_4, 3, 0))
