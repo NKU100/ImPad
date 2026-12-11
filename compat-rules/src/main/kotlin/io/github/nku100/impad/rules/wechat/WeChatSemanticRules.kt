@@ -62,6 +62,18 @@ object WeChatSemanticRules : SemanticRuleQuery {
         } catch (incomplete: AnalysisIncompleteException) {
             return RecognitionResult.Incomplete(incomplete.message?.takeIf(String::isNotBlank) ?: "WeChat relationship analysis incomplete", plans)
         }
+        if (context.catalog.contractRevision >= 2) {
+            when (val additional = WeChatTabletLoginRule004.recognize(context)) {
+                is RecognitionResult.Plans -> plans += additional.plans
+                is RecognitionResult.Incomplete -> return RecognitionResult.Incomplete(
+                    additional.reason,
+                    plans + additional.discoveredPlans,
+                )
+                is RecognitionResult.EvaluationError -> return additional
+                is RecognitionResult.UnsupportedInput -> return additional
+                is RecognitionResult.NoMatch -> Unit
+            }
+        }
         return if (plans.isEmpty()) RecognitionResult.NoMatch(listOf("No complete WeChat decision-wrapper-login relationship"))
             else RecognitionResult.Plans(plans)
     }
