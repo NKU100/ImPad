@@ -11,6 +11,14 @@ on:
         description: Verify only or adapt an incompatible candidate
         type: string
         default: verify
+      model:
+        description: Optional Codex model override for adaptation
+        type: string
+        default: ''
+      effort:
+        description: Optional Codex reasoning effort override for adaptation
+        type: string
+        default: ''
       apk_url:
         description: Exact HTTPS APK or XAPK URL with trusted app signature; empty uses official discovery
         type: string
@@ -222,6 +230,8 @@ jobs:
       actions: write
     env:
       IMPAD_ADB_BINARY: /usr/bin/adb
+      IMPAD_CODEX_MODEL: ${{ inputs.model }}
+      IMPAD_CODEX_EFFORT: ${{ inputs.effort }}
       PYTHONDONTWRITEBYTECODE: '1'
       APP_ID: ${{ needs.prepare.outputs.app_id }}
       ARTIFACT_PREFIX: ${{ needs.prepare.outputs.artifact_prefix }}
@@ -281,6 +291,7 @@ jobs:
           path: compatibility-report
 
       - name: Freeze adaptation controller outside agent checkout
+        id: controller
         run: |
           CONTROLLER_ROOT="$RUNNER_TEMP/impad-trusted"
           CODEX_TASK_DIR="$RUNNER_TEMP/impad-adaptation"
@@ -293,6 +304,16 @@ jobs:
           cp -R scripts "$CONTROLLER_ROOT/scripts"
           cp "$ADAPTATION_PROMPT" "$CONTROLLER_ROOT/adapt-prompt.md"
           echo "ADAPTATION_PROMPT=$CONTROLLER_ROOT/adapt-prompt.md" >> "$GITHUB_ENV"
+          cd "$CONTROLLER_ROOT"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.ci.codex_adaptation import model_settings
+          from scripts.ci.discover_latest_wechat import append_github_output
+
+          model, effort = model_settings()
+          append_github_output(Path(os.environ['GITHUB_OUTPUT']), {'model': model, 'effort': effort})
+          PY
 
       - name: Match the latest APK to the unfinished adaptation
         id: candidate-checkpoint
@@ -649,10 +670,12 @@ jobs:
           CLAIMED: ${{ steps.claim.outputs.claimed }}
           ISSUE_NUMBER: ${{ steps.claim.outputs.issue }}
           CHECKPOINT_WARNING: ${{ steps.restore-checkpoint.outputs.checkpoint_download_warning }}
+          ADAPTATION_MODEL: ${{ steps.controller.outputs.model }}
+          ADAPTATION_EFFORT: ${{ steps.controller.outputs.effort }}
         run: |
           {
             echo '## Codex adaptation'
-            echo '- Model: gpt-6-luna; reasoning: xhigh; one goal; independent verification; no custom model timeout.'
+            [[ -z "$ADAPTATION_MODEL" ]] || echo "- Codex model $ADAPTATION_MODEL with $ADAPTATION_EFFORT reasoning"
             echo "- Status: ${PIPELINE_STATUS:-not started}"
             echo "- Claimed: ${CLAIMED:-false}; issue: ${ISSUE_NUMBER:-none}"
             [[ -z "$CHECKPOINT_WARNING" ]] || echo "- Checkpoint: $CHECKPOINT_WARNING"

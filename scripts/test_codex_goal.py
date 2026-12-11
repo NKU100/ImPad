@@ -324,6 +324,29 @@ class FakeClient:
 
 
 class GoalTest(unittest.TestCase):
+    def test_model_settings_apply_to_new_and_resumed_threads(self):
+        for native_thread in (None, 'thread-1'):
+            with self.subTest(native_thread=native_thread), tempfile.TemporaryDirectory() as root, \
+                    patch.dict(os.environ, {'IMPAD_CODEX_MODEL': 'gpt-6.2-sol', 'IMPAD_CODEX_EFFORT': 'high'}), \
+                    patch('scripts.ci.codex_goal.persist_turn'), patch('scripts.ci.codex_goal.verify'):
+                client = FakeClient('complete')
+                original = client.request
+
+                def request(method, params):
+                    if method == 'thread/resume':
+                        client.calls.append((method, params))
+                        return {'thread': {'id': native_thread}}
+                    return original(method, params)
+
+                client.request = request
+                self.assertEqual('verified', run_goal(client, Path(root), 'adapt', {'nativeThreadId': native_thread}))
+                calls = dict(client.calls)
+                thread = calls['thread/resume' if native_thread else 'thread/start']
+                self.assertEqual('gpt-6.2-sol', thread['model'])
+                self.assertEqual('high', thread['config']['model_reasoning_effort'])
+                self.assertEqual('gpt-6.2-sol', calls['turn/start']['model'])
+                self.assertEqual('high', calls['turn/start']['effort'])
+
     def exercise(self, statuses, failures=()):
         client = FakeClient()
         states = iter(statuses)

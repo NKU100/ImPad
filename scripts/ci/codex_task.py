@@ -10,7 +10,7 @@ from pathlib import Path
 
 from scripts.ci.adaptation_summary import read_summary, render_result
 from scripts.ci.app_policy import get_policy, policy_for_report
-from scripts.ci.codex_adaptation import candidate_key, eligible_candidate, patch_tree
+from scripts.ci.codex_adaptation import candidate_key, eligible_candidate, model_settings, patch_tree
 from scripts.ci.discover_latest_wechat import append_github_output
 
 
@@ -269,7 +269,9 @@ def issue_body(report, status, run_url, pr_url="", checkpoint_run_url="", checkp
              f"Source: {report['sourceUrl']}", f"Run: {run_url}"]
     if checkpoint_run_url and checkpoint_artifact:
         lines.extend([f"Checkpoint run: {checkpoint_run_url}", f"Checkpoint artifact: `{checkpoint_artifact}`"])
-    lines.extend(["", "Model: `gpt-6-luna`; reasoning: `xhigh`; blocked adaptation waits for new owner input or a new APK."])
+    model, effort = model_settings()
+    lines.extend(["", f"Codex model `{model}` with `{effort}` reasoning. "
+                  "Blocked adaptation waits for new owner input or a new APK."])
     for blocker in report.get("blockers", []):
         lines.append(f"Blocker: {blocker}")
     for blocker in previous_blockers:

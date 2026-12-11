@@ -336,11 +336,12 @@ def run_goal(client, directory, prompt, resume_context=None, *, verifier=None, c
             preflight['stderr'] = 'Dedicated ReDroid is inaccessible from the model sandbox: ' + preflight.get('stderr', '')
     if preflight.get('exitCode') != 0:
         raise RuntimeError('Sandbox preflight failed before model invocation: ' + str(preflight.get('stderr', ''))[:2000])
-    from scripts.ci.codex_adaptation import MODEL, REASONING
+    from scripts.ci.codex_adaptation import model_settings
+    model, effort = model_settings()
     native_thread = (resume_context or {}).get('nativeThreadId')
-    params = {'cwd': str(directory / 'checkout'), 'model': MODEL,
+    params = {'cwd': str(directory / 'checkout'), 'model': model,
               'approvalPolicy': 'never', 'sandbox': 'workspace-write',
-              'config': {'model_reasoning_effort': REASONING, 'features.multi_agent': False,
+              'config': {'model_reasoning_effort': effort, 'features.multi_agent': False,
                          'features.multi_agent_v2': False, 'features.goals': True}}
     if native_thread:
         params['threadId'] = native_thread
@@ -380,7 +381,7 @@ def run_goal(client, directory, prompt, resume_context=None, *, verifier=None, c
     try:
         write_diagnostics(directory, iterations, client, 'running')
         while True:
-            turn = client.request('turn/start', {'threadId': thread, 'model': MODEL, 'effort': REASONING,
+            turn = client.request('turn/start', {'threadId': thread, 'model': model, 'effort': effort,
                                   'input': [{'type': 'text', 'text': feedback}]})['turn']['id']
             client.input_delivered = True
             client.request('thread/goal/set', {'threadId': thread, 'status': 'active'})

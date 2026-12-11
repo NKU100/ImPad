@@ -29,6 +29,16 @@ MODEL = "gpt-6-luna"
 REASONING = "xhigh"
 
 
+def model_settings():
+    model = os.environ.get("IMPAD_CODEX_MODEL", "").strip() or MODEL
+    effort = os.environ.get("IMPAD_CODEX_EFFORT", "").strip() or REASONING
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:/-]*", model):
+        raise ValueError("Invalid Codex model ID")
+    if effort not in {"none", "minimal", "low", "medium", "high", "xhigh"}:
+        raise ValueError("Invalid Codex reasoning effort")
+    return model, effort
+
+
 def candidate_key(report):
     policy = policy_for_report(report)
     identity = report["identity"]

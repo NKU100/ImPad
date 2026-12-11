@@ -13,6 +13,21 @@ on:
         options:
           - verify
           - adapt
+      model:
+        description: Codex model for adaptation (empty uses gpt-6-luna)
+        type: string
+        default: ''
+      effort:
+        description: Codex reasoning effort for adaptation
+        type: choice
+        default: xhigh
+        options:
+          - 'none'
+          - minimal
+          - low
+          - medium
+          - high
+          - xhigh
       apk_url:
         description: Exact HTTPS APK or XAPK URL with trusted app signature; empty uses official discovery
         type: string
@@ -39,6 +54,8 @@ jobs:
     with:
       app_id: qq
       operation: ${{ github.event_name == 'schedule' && 'adapt' || inputs.operation || 'verify' }}
+      model: ${{ inputs.model || '' }}
+      effort: ${{ inputs.effort || '' }}
       apk_url: ${{ inputs.apk_url || '' }}
       module_run_id: ${{ inputs.module_run_id || '' }}
       module_artifact: ${{ inputs.module_artifact || '' }}
