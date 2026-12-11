@@ -228,6 +228,55 @@ class RuntimeAdaptationTest(unittest.TestCase):
                     runtime.verify_runtime(directory)
             adb.assert_not_called()
 
+    def test_runtime_writes_validation_evidence_without_internal_regression_pool(self):
+        with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary)
+            task, workspace, device = root / 'task', root / 'checkout', root / 'device'
+            task.mkdir()
+            device.mkdir()
+            module = workspace / 'app/build/outputs/apk/debug/app-debug.apk'
+            module.parent.mkdir(parents=True)
+            module.write_bytes(b'module')
+            runtime_apk = device / 'wechat.apk'
+            runtime_apk.write_bytes(b'candidate')
+            candidate_root = workspace / 'work/runtime-smoke'
+            candidate = self.checker_candidate(candidate_root, 'wechat', runtime_apk)
+            candidate['schemaVersion'] = 2
+            (candidate_root / 'candidate-report.json').write_text(json.dumps(candidate))
+            state = {'appId': 'wechat', 'worktree': str(workspace), 'report': candidate}
+
+            pool = object()
+            evidence = {'outcome': 'VERIFIED', 'diagnostics': [],
+                        'regressionBaseline': {'v2SnapshotSha256': 'a' * 64}}
+            validation = dict(evidence, _regressionBaselineObject=pool)
+            stack.enter_context(patch.object(runtime, 'configure', return_value=(state, device)))
+            stack.enter_context(patch.object(runtime, 'validate_prepared_candidate'))
+            stack.enter_context(patch.object(runtime, 'prepare_module', return_value={'sha256': sha256(module)}))
+            stack.enter_context(patch.object(runtime, 'load_verified_regression_pool', return_value=pool))
+            stack.enter_context(patch.object(runtime, 'badge_regression_rows', return_value=[]))
+            stack.enter_context(patch.object(runtime, 'regression_status', return_value='PASSED'))
+            stack.enter_context(patch.object(runtime.smoke, 'adb', return_value=SimpleNamespace(stdout=b'', stderr=b'')))
+            stack.enter_context(patch.object(runtime, 'verify_module_identity'))
+            stack.enter_context(patch.object(runtime, 'evaluate_validation', return_value=validation))
+
+            def run_regression(_pool, destination, *_args):
+                destination.mkdir()
+                (destination / 'results.json').write_text('{}')
+                return {}
+
+            def probe(_root, output, _candidate):
+                smoke = {'status': 'RUNTIME_SMOKE_VERIFIED', 'apkSha256': sha256(runtime_apk)}
+                (output / 'smoke-report.json').write_text(json.dumps(smoke))
+                return smoke
+
+            stack.enter_context(patch.object(runtime, 'run_grouped_regression', side_effect=run_regression))
+            stack.enter_context(patch.object(runtime, 'probe_candidate', side_effect=probe))
+
+            runtime.verify_runtime(task)
+
+            self.assertEqual(evidence, json.loads((task / 'validation-report.json').read_text()))
+            self.assertIs(pool, validation['_regressionBaselineObject'])
+
     def test_runtime_candidate_identity_must_match_refreshed_checker_report(self):
         profile = accepted_example('wechat')
         static = profile['staticReport']

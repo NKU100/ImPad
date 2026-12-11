@@ -844,6 +844,13 @@ def runtime_result(report, smoke, conclusion, app_id=None):
     return result
 
 
+def write_validation_report(report, output):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output_report = dict(report)
+    output_report.pop('_regressionBaselineObject', None)
+    output.write_text(json.dumps(output_report, indent=2) + '\n')
+
+
 def verify_cli(argv):
     parser = argparse.ArgumentParser(description='Revalidate Task5 evidence from raw stage artifacts')
     parser.add_argument('--app-id', required=True)
@@ -862,10 +869,7 @@ def verify_cli(argv):
                                      args.repository, args.acceptance)
     if report['candidate'].get('appId') != args.app_id:
         raise ValueError('Candidate appId does not match the explicit verifier appId')
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    output_report = dict(report)
-    output_report.pop('_regressionBaselineObject', None)
-    args.output.write_text(json.dumps(output_report, indent=2) + '\n')
+    write_validation_report(report, args.output)
     print(json.dumps({'schemaVersion': report['schemaVersion'], 'outcome': report['outcome'],
                       'failedStage': report['failedStage']}))
 

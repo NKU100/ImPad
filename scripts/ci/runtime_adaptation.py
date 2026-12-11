@@ -14,7 +14,7 @@ from scripts.ci.codex_adaptation import sha256
 from scripts.ci.redroid_environment_probe import Probe, SERIAL
 from scripts.ci.redroid_app_smoke import AppSmoke, query_target
 from scripts.ci.candidate_selection import prepare_module, verify_module_identity
-from scripts.ci.runtime_task import _resolve_child, evaluate_validation
+from scripts.ci.runtime_task import _resolve_child, evaluate_validation, write_validation_report
 from scripts.ci.grouped_static_regression import badge_regression_rows, run_grouped_regression
 from scripts.ci.semantic_regression_baseline import load_verified_regression_pool
 from scripts.ci.static_regression import regression_status
@@ -300,7 +300,7 @@ def verify_runtime(directory):
     report['evidenceReport'] = {'path': str(smoke_report_path), 'sha256': sha256(smoke_report_path)}
     validation = evaluate_validation(candidate, module_identity, static_report, regression, report,
                                      'success' if report.get('status') == 'RUNTIME_SMOKE_VERIFIED' else 'failure')
-    (directory / 'validation-report.json').write_text(json.dumps(validation, indent=2) + '\n')
+    write_validation_report(validation, directory / 'validation-report.json')
     if validation['outcome'] != 'VERIFIED':
         raise ValueError('Shared validation outcome ' + validation['outcome'] + ': '
                          + json.dumps(validation['diagnostics']))
