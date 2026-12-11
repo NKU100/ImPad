@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 2,
+  "analysisScope": "APK_FILE_SNAPSHOT",
+  "appId": "wechat",
+  "identity": {
+    "packageName": "com.tencent.mm",
+    "versionName": "8.0.81",
+    "versionCode": 3240,
+    "abi": "arm64-v8a",
+    "apkSha256": "60d653e1ab015a9f7a186771fcde6f9dfaccb20ef0de7f38bc7a917d157d83db",
+    "signerSha256": "0fe4ff85c215918396dadc7cd8ce6963339af33d37751a56e54c7206b63a3c7c"
+  },
+  "inputHashes": [
+    {
+      "path": "apk-inputs/0-60d653e1ab015a9f7a186771fcde6f9dfaccb20ef0de7f38bc7a917d157d83db.apk",
+      "sha256": "60d653e1ab015a9f7a186771fcde6f9dfaccb20ef0de7f38bc7a917d157d83db"
+    }
+  ],
+  "ruleCatalog": {
+    "schemaVersion": 2,
+    "appId": "wechat",
+    "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+    "contractId": "wechat_tablet_login",
+    "contractRevision": 2,
+    "requiredRoles": [
+      "inner",
+      "login",
+      "tablet"
+    ],
+    "recognizerIds": [
+      "wechat_tablet_login_structures"
+    ],
+    "strategies": [
+      {
+        "id": "wechat_tablet_login_callbacks",
+        "revision": 2,
+        "roles": [
+          {
+            "role": "inner",
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "cache_true_after"
+            }
+          },
+          {
+            "role": "tablet",
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "outside_chat_true"
+            }
+          },
+          {
+            "role": "login",
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "show_hidden_login_view"
+            }
+          }
+        ]
+      }
+    ],
+    "versionHints": []
+  },
+  "executionIdentity": {
+    "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+    "ruleImplementationSha256": "fb5f59b03ff373ff2eedea5f1e963cba00a92edbdbe4488308444488f6880381",
+    "sharedResolverImplementationSha256": "e356817a9ebd111fa0b284b83e8bd546f33cf7da644f0cf578b0d396739d77e0",
+    "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+    "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+    "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+    "dexkitNativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+    "dexkitPlatform": "linux-x86_64",
+    "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+    "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+    "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+    "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+    "strategyImplementationSha256": "8aaaf2fe78f5ff98e434fef1a4580d8e20ad03797ee5981498783af288fe4a3b",
+    "cacheIdentitySha256": "272c5bb8537c8ff87f07b4bba55569a7d6e851fc520a2c0ece19b474931b95e1",
+    "sourceTreeSha256": "d7c3304ae90c603f179a9208b6180bb142f1e8436a647aafe428e8f31683f8be",
+    "routeConfigurationSha256": "64bd5f43f545122d75af61668a02857d1fbf79b075d68a8bbfc36162d34db3df",
+    "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+    "fingerprintFileSha256": "2d7559219f103954348311ced5b8f4eba9e6de8aab60cb8977222a5077569c2f"
+  },
+  "snapshot": {
+    "protocolVersion": 1,
+    "readyLoaderId": "loader-0",
+    "loaders": [
+      {
+        "id": "loader-0",
+        "parentId": null,
+        "delegation": "PARENT_FIRST",
+        "dexSha256": [
+          "58dc8933afa0273033cb81e33aa1802fa8721da8d5edd657f68a2e2c479ce448",
+          "3d346d962b7d061a571a3842221a0c9392699c5f4d680ae2944c989b65f1cf64",
+          "391a7803a85db749b81140a344fe6d6b1cb163d6a1e9a9b4557f47f32df97ffd",
+          "7fef2be1dad6ef1e1bdd89971d71299becce1ce46980027d73c1be5c9e109a3e",
+          "f78563d57f50894ba2abd2ba065f9fc1d93aca609bfba80c844313a038a7fc54",
+          "6ffb106c96567ecb16616a571ca48894b3bdb8844f8340e67de1d94055e58bce",
+          "85e35788b31852f607bf707f90be82119b496fe3b77fb77ecc625b00651b564e",
+          "20fe600efb31de675bdcbb0adea4fe15a590dd4e7b7a05c5efb45bbbdcb5a9d7",
+          "7762add76edef32016445d5f59bc5c160770beaa9b90b033e1f299a0c82cc6e2",
+          "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904",
+          "eff1ccdd82f53ac7f880f203d1d200429630a49cc4ea6c32335dc25b476ea27d",
+          "3c93cb43805c6bdea749426eb3de797e3755732799a88e3563442daea96e8384",
+          "66f0d8b145200f507184b568e556cd49424e1c72203d63519c0cae914aaf0c0d",
+          "0e09b8b9638cba0217c23244edee4f7a2d908f324cbb8ec9c473477c5373d2df",
+          "018b72e99d88f94097ff9a70ab6d1b9ef93a18523020a78ff8f7ed7d5162edb6",
+          "431bcee4f3e2031284d836d52b6ec36381c0c896dbdc988daaab7979c4f1156f",
+          "e203ce2dd6a4a40059b461b211cd238999b3f8bccc9d9960054b7c274bf99d0f",
+          "016461d3a717cd6bf8b5d9e423ec2ee2039d6f92628a97d40661f36f92c3f35e"
+        ]
+      }
+    ],
+    "archives": [
+      {
+        "loaderId": "loader-0",
+        "containerIndex": 0,
+        "kind": "ZIP",
+        "containerSha256": "60d653e1ab015a9f7a186771fcde6f9dfaccb20ef0de7f38bc7a917d157d83db",
+        "dexSha256": [
+          "58dc8933afa0273033cb81e33aa1802fa8721da8d5edd657f68a2e2c479ce448",
+          "3d346d962b7d061a571a3842221a0c9392699c5f4d680ae2944c989b65f1cf64",
+          "391a7803a85db749b81140a344fe6d6b1cb163d6a1e9a9b4557f47f32df97ffd",
+          "7fef2be1dad6ef1e1bdd89971d71299becce1ce46980027d73c1be5c9e109a3e",
+          "f78563d57f50894ba2abd2ba065f9fc1d93aca609bfba80c844313a038a7fc54",
+          "6ffb106c96567ecb16616a571ca48894b3bdb8844f8340e67de1d94055e58bce",
+          "85e35788b31852f607bf707f90be82119b496fe3b77fb77ecc625b00651b564e",
+          "20fe600efb31de675bdcbb0adea4fe15a590dd4e7b7a05c5efb45bbbdcb5a9d7",
+          "7762add76edef32016445d5f59bc5c160770beaa9b90b033e1f299a0c82cc6e2",
+          "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904",
+          "eff1ccdd82f53ac7f880f203d1d200429630a49cc4ea6c32335dc25b476ea27d",
+          "3c93cb43805c6bdea749426eb3de797e3755732799a88e3563442daea96e8384",
+          "66f0d8b145200f507184b568e556cd49424e1c72203d63519c0cae914aaf0c0d",
+          "0e09b8b9638cba0217c23244edee4f7a2d908f324cbb8ec9c473477c5373d2df",
+          "018b72e99d88f94097ff9a70ab6d1b9ef93a18523020a78ff8f7ed7d5162edb6",
+          "431bcee4f3e2031284d836d52b6ec36381c0c896dbdc988daaab7979c4f1156f",
+          "e203ce2dd6a4a40059b461b211cd238999b3f8bccc9d9960054b7c274bf99d0f",
+          "016461d3a717cd6bf8b5d9e423ec2ee2039d6f92628a97d40661f36f92c3f35e"
+        ]
+      }
+    ],
+    "contentSha256": "b584def4573e281dcb331a9129c33c55c64f03a04b0bf59e47690b224fca1368"
+  },
+  "evaluatedRecognizerIds": [
+    "wechat_tablet_login_structures"
+  ],
+  "recognizers": [
+    {
+      "recognizerId": "wechat_tablet_login_structures",
+      "status": "PLANS",
+      "plans": [
+        {
+          "plan": {
+            "snapshotSha256": "b584def4573e281dcb331a9129c33c55c64f03a04b0bf59e47690b224fca1368",
+            "contractId": "wechat_tablet_login",
+            "contractRevision": 2,
+            "strategyId": "wechat_tablet_login_callbacks",
+            "strategyRevision": 2,
+            "hooks": [
+              {
+                "role": "inner",
+                "descriptor": "Lcom/tencent/mm/ui/vk;->b(Li06/w0;)Z",
+                "shape": {
+                  "parameters": [
+                    "i06.w0"
+                  ],
+                  "returnType": "boolean",
+                  "isStatic": true
+                },
+                "source": {
+                  "loaderId": "loader-0",
+                  "dexIndex": 12,
+                  "dexSha256": "66f0d8b145200f507184b568e556cd49424e1c72203d63519c0cae914aaf0c0d"
+                },
+                "phase": "AFTER",
+                "configuration": {
+                  "policy": "cache_true_after",
+                  "cacheField": "Lcom/tencent/mm/ui/vk;->g:Ljava/lang/Boolean;",
+                  "monitorField": "Lcom/tencent/mm/ui/vk;->f:Ljava/lang/Object;"
+                }
+              },
+              {
+                "role": "tablet",
+                "descriptor": "Lcom/tencent/mm/ui/vk;->C()Z",
+                "shape": {
+                  "parameters": [],
+                  "returnType": "boolean",
+                  "isStatic": true
+                },
+                "source": {
+                  "loaderId": "loader-0",
+                  "dexIndex": 12,
+                  "dexSha256": "66f0d8b145200f507184b568e556cd49424e1c72203d63519c0cae914aaf0c0d"
+                },
+                "phase": "AFTER",
+                "configuration": {
+                  "policy": "outside_chat_true"
+                }
+              },
+              {
+                "role": "login",
+                "descriptor": "Lid1/k0;->b(Landroid/view/View;Landroidx/lifecycle/y;Ljava/lang/Runnable;)V",
+                "shape": {
+                  "parameters": [
+                    "android.view.View",
+                    "androidx.lifecycle.y",
+                    "java.lang.Runnable"
+                  ],
+                  "returnType": "void",
+                  "isStatic": false
+                },
+                "source": {
+                  "loaderId": "loader-0",
+                  "dexIndex": 9,
+                  "dexSha256": "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904"
+                },
+                "phase": "AFTER",
+                "configuration": {
+                  "policy": "show_hidden_login_view"
+                }
+              }
+            ],
+            "schemaVersion": 1
+          },
+          "executionSha256": "de4ccb8b0ea29b18d303783181f579f5b7d07806c05c45e3ceea6d13965fff47",
+          "evidence": [
+            "Cached model and width decision reaches the alternate-device entry from MobileInputUI"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "reason": null
+    }
+  ],
+  "selection": {
+    "status": "SELECTED",
+    "plan": {
+      "snapshotSha256": "b584def4573e281dcb331a9129c33c55c64f03a04b0bf59e47690b224fca1368",
+      "contractId": "wechat_tablet_login",
+      "contractRevision": 2,
+      "strategyId": "wechat_tablet_login_callbacks",
+      "strategyRevision": 2,
+      "hooks": [
+        {
+          "role": "inner",
+          "descriptor": "Lcom/tencent/mm/ui/vk;->b(Li06/w0;)Z",
+          "shape": {
+            "parameters": [
+              "i06.w0"
+            ],
+            "returnType": "boolean",
+            "isStatic": true
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 12,
+            "dexSha256": "66f0d8b145200f507184b568e556cd49424e1c72203d63519c0cae914aaf0c0d"
+          },
+          "phase": "AFTER",
+          "configuration": {
+            "policy": "cache_true_after",
+            "cacheField": "Lcom/tencent/mm/ui/vk;->g:Ljava/lang/Boolean;",
+            "monitorField": "Lcom/tencent/mm/ui/vk;->f:Ljava/lang/Object;"
+          }
+        },
+        {
+          "role": "tablet",
+          "descriptor": "Lcom/tencent/mm/ui/vk;->C()Z",
+          "shape": {
+            "parameters": [],
+            "returnType": "boolean",
+            "isStatic": true
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 12,
+            "dexSha256": "66f0d8b145200f507184b568e556cd49424e1c72203d63519c0cae914aaf0c0d"
+          },
+          "phase": "AFTER",
+          "configuration": {
+            "policy": "outside_chat_true"
+          }
+        },
+        {
+          "role": "login",
+          "descriptor": "Lid1/k0;->b(Landroid/view/View;Landroidx/lifecycle/y;Ljava/lang/Runnable;)V",
+          "shape": {
+            "parameters": [
+              "android.view.View",
+              "androidx.lifecycle.y",
+              "java.lang.Runnable"
+            ],
+            "returnType": "void",
+            "isStatic": false
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 9,
+            "dexSha256": "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904"
+          },
+          "phase": "AFTER",
+          "configuration": {
+            "policy": "show_hidden_login_view"
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "executionSha256": "de4ccb8b0ea29b18d303783181f579f5b7d07806c05c45e3ceea6d13965fff47",
+    "evidenceByRecognizer": {
+      "wechat_tablet_login_structures": [
+        "Cached model and width decision reaches the alternate-device entry from MobileInputUI"
+      ]
+    },
+    "alternatives": [],
+    "diagnostics": {},
+    "incompleteReasons": {},
+    "behaviorFeatures": {
+      "wrapperMode": "aggregate"
+    }
+  }
+}
