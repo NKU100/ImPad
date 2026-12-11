@@ -468,6 +468,7 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
             if item.get('name') == 'Record verified acceptance or rejection')
         with tempfile.TemporaryDirectory() as temporary:
             workspace = Path(temporary)
+            (workspace / 'scripts').symlink_to(Path(__file__).resolve().parent, target_is_directory=True)
             tested = workspace / 'tested'
             tested.mkdir()
             preserved = tested / 'compatibility/wechat/protected-fixture.json'
@@ -607,11 +608,11 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
                        APP_ID='wechat', GITHUB_WORKSPACE=str(workspace),
                        GITHUB_OUTPUT=str(workspace / 'github-output'),
                        GITHUB_REPOSITORY='NKU100/ImPad',
-                       PYTHONPATH=str(Path(__file__).resolve().parents[1]),
                        GH_TOKEN='fixture-token', ADAPTATION_PR='https://github.com/NKU100/ImPad/pull/1',
                        TESTED_HEAD=tested_head, RUNTIME_CONCLUSION='success',
                        REGISTERED_TABLE_FIXTURE=str(table_fixture),
                        REGISTERED_RESULT_FIXTURE=str(registration_fixture))
+            env.pop('PYTHONPATH', None)
             result = subprocess.run(['bash', '-e', '-c', step['run']], cwd=workspace,
                                     env=env, capture_output=True, text=True)
             self.assertEqual(0, result.returncode, result.stderr)

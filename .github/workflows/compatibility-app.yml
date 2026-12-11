@@ -1024,10 +1024,10 @@ jobs:
           stage_manifest=runtime-result/registered-stage.json
           evidence_paths_nul=runtime-result/registered-evidence-paths.nul
           staged_paths_nul=runtime-result/staged-paths.nul
-          python3 runtime-result/validate-registered.py \
+          python3 - \
             --app-id "$APP_ID" --acceptance-path "$expected_acceptance_path" \
             --registered runtime-result/registered.json \
-            --stage-manifest "$stage_manifest" --paths-nul "$evidence_paths_nul"
+            --stage-manifest "$stage_manifest" --paths-nul "$evidence_paths_nul" < runtime-result/validate-registered.py
           git -C tested diff --quiet HEAD -- compatibility/ ":(exclude)$expected_acceptance_path"
           stage_paths=("$registered_acceptance_path")
           while IFS= read -r -d '' evidence_path; do
@@ -1039,11 +1039,11 @@ jobs:
             exit 1
           }
           git -C tested diff --cached --name-only -z > "$staged_paths_nul"
-          python3 runtime-result/validate-registered.py \
+          python3 - \
             --app-id "$APP_ID" --acceptance-path "$expected_acceptance_path" \
             --registered runtime-result/registered.json \
             --stage-manifest "$stage_manifest" --paths-nul "$evidence_paths_nul" \
-            --verify-index --staged-nul "$staged_paths_nul"
+            --verify-index --staged-nul "$staged_paths_nul" < runtime-result/validate-registered.py
           git -C tested config user.name 'github-actions[bot]'
           git -C tested config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git -C tested commit -m "Record ${APP_ID} runtime acceptance"
