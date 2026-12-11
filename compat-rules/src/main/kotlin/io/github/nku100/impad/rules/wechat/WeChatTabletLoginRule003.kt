@@ -2,7 +2,6 @@ package io.github.nku100.impad.rules.wechat
 
 import io.github.nku100.impad.compat.rules.RuleDefinition
 import io.github.nku100.impad.compat.rules.RuleResolution
-import io.github.nku100.impad.compat.rules.VersionBinding
 import io.github.nku100.impad.rules.RuleCatalog
 import io.github.nku100.impad.rules.RuleQuery
 import io.github.nku100.impad.rules.RuleSession
@@ -19,17 +18,5 @@ object WeChatTabletLoginRule003 : RuleQuery {
             else -> result
         }
 
-    val tinkerCatalog: RuleCatalog by lazy {
-        val base = WeChatTabletLoginRule.catalog
-        RuleCatalog(
-            appId = base.appId,
-            queries = base.queries,
-            bindings = base.bindings.map { binding ->
-                if (binding.ruleId == WeChatTabletLoginRule002.definition.ruleId) binding.copy(max = 3199)
-                else binding
-            } + VersionBinding(definition.ruleId, 3200, null),
-            strategyIds = base.strategyIds,
-            policy = base.policy,
-        )
-    }
+    val tinkerCatalog: RuleCatalog by lazy { WeChatTabletLoginRule004.tinkerCatalog }
 }

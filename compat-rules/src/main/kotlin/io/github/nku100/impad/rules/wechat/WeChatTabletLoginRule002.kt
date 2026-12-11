@@ -71,6 +71,16 @@ object WeChatTabletLoginRule002 : RuleQuery {
         )
     }
 
+    /** Reuse the established model/cache/width proof for newer login entry shapes. */
+    internal fun candidateDecisionMethods(session: RuleSession): List<RuleMethod> {
+        val modelGates = session.findMethods(
+            MethodQuery(requiredStrings = setOf(LENOVO_MODEL), staticOnly = true, returnType = "boolean"),
+        ).filter(::isModelGate)
+        return session.findMethods(
+            MethodQuery(requiredStrings = TABLET_MODEL_MARKERS, staticOnly = true, returnType = "boolean"),
+        ).filter { isTabletDecision(session, it, modelGates, reloadedCache = true, originalCacheAllowed = true) }
+    }
+
     internal fun forEachCompletePath(
         session: RuleSession,
         loginVisible: (RuleMethod) -> Boolean = { true },
