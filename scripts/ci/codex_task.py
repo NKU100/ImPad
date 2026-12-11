@@ -185,7 +185,8 @@ def candidate_records(app_id, repository=None):
 def select_candidate_report(current_report_path, checkpoint_directory, expected_key, destination):
     current_report_path = Path(current_report_path)
     checkpoint_report_path = Path(checkpoint_directory) / "candidate-report.json"
-    candidates = [checkpoint_report_path, current_report_path] if expected_key else [current_report_path]
+    # The current report binds the static evidence downloaded for this run.
+    candidates = [current_report_path, checkpoint_report_path] if expected_key else [current_report_path]
     for path in candidates:
         if not path.is_file():
             continue

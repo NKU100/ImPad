@@ -232,6 +232,25 @@ class CodexTaskTest(unittest.TestCase):
 
         self.assertEqual(8, pending_attempt([newer, complete, other_app, older], 'wecom')['number'])
 
+    def test_candidate_report_selection_keeps_current_static_evidence_for_pinned_apk(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            current = dict(candidate_report(), staticReportSha256='b' * 64)
+            checkpoint = dict(current, staticReportSha256='c' * 64)
+            current_path = directory / 'latest.json'
+            current_path.write_text(json.dumps(current))
+            checkpoint_directory = directory / 'checkpoint'
+            checkpoint_directory.mkdir()
+            checkpoint_path = checkpoint_directory / 'candidate-report.json'
+            checkpoint_path.write_text(json.dumps(checkpoint))
+
+            selected = select_candidate_report(current_path, checkpoint_directory,
+                                               candidate_key(checkpoint), current_path)
+
+            self.assertEqual(current, selected)
+            self.assertEqual(current, json.loads(current_path.read_text()))
+            self.assertEqual(checkpoint, json.loads(checkpoint_path.read_text()))
+
     def test_candidate_report_selection_uses_active_checkpoint_when_latest_changed(self):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
