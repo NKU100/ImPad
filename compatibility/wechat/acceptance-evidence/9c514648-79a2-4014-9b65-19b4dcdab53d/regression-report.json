@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "groupingVersion": 1,
+  "appId": "wechat",
+  "acceptanceSha256": "d89290fe903b0cbb43ee7393007995f7f0f8c571d8a020a4272b12b7cc1032b2",
+  "excludedGroupIds": [
+    "rg1-6289dae6d52df527"
+  ],
+  "groups": [
+    {
+      "groupId": "rg1-3952837cf3d6717a",
+      "candidateRecordIds": [
+        "5ed957b6-84f5-4001-a6a4-a33e2b0c5bb2"
+      ],
+      "cacheMissRecordIds": [
+        "5ed957b6-84f5-4001-a6a4-a33e2b0c5bb2"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "5ed957b6-84f5-4001-a6a4-a33e2b0c5bb2",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "80b68d79cc7a4f69bee523def738e81ed2c725c666e409d2ecf6c9c06d49d2f0.json",
+        "sha256": "6d4faf1fb1b1082b66d281b284281e5d3be791d2e60b66b95bedd110a57e3b8c"
+      }
+    },
+    {
+      "groupId": "rg1-720effea97eb6d7c",
+      "candidateRecordIds": [
+        "6996edcd-5c0b-44dd-86a3-7ee6c37bf86d"
+      ],
+      "cacheMissRecordIds": [
+        "6996edcd-5c0b-44dd-86a3-7ee6c37bf86d"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "6996edcd-5c0b-44dd-86a3-7ee6c37bf86d",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "6b685ef42e898a1936e299c0a6a76207880da8fe15d1157c05046c4ed08c7706.json",
+        "sha256": "a1735fdf5d9c3d6273ee51f348ccb066246468ca3e0a8d62009227cb67551e0a"
+      }
+    },
+    {
+      "groupId": "rg1-b98993d7299822bd",
+      "candidateRecordIds": [
+        "26bc2927-b3c4-4c5e-a7d2-30d0cad17a89"
+      ],
+      "cacheMissRecordIds": [
+        "26bc2927-b3c4-4c5e-a7d2-30d0cad17a89"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "26bc2927-b3c4-4c5e-a7d2-30d0cad17a89",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "0df159e8d4c5e91262389309876ea83d56cb41c2a0d8981be6a2b5073d8fd03a.json",
+        "sha256": "8061ace225cfd8cfec2cf0fa1469798e9f3ff43aac1f5104258fcfea7e5db142"
+      }
+    }
+  ]
+}

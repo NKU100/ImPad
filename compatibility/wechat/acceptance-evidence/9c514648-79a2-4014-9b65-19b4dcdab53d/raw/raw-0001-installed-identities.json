@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "packageName": "com.tencent.mm",
+    "baseApkPath": "/data/app/~~LRIA7-x3bOlzORrAbPelgQ==/com.tencent.mm-BpMvK8IqddaXzU8Yj3QyVQ==/base.apk",
+    "baseApkSha256": "60d653e1ab015a9f7a186771fcde6f9dfaccb20ef0de7f38bc7a917d157d83db"
+  },
+  "module": {
+    "packageName": "io.github.nku100.impad",
+    "baseApkPath": "/data/app/~~JGL5SKBfpVD0wh1O1Pqluw==/io.github.nku100.impad-dyp_cw0t30vkZkC46Zwk-w==/base.apk",
+    "baseApkSha256": "5f62ac718db98cb56db29c21219fc9382c33ec9d3f7092275da2617cde94c4a1"
+  }
+}
