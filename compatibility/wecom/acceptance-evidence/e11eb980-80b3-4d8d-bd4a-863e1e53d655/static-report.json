@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 2,
+  "analysisScope": "APK_FILE_SNAPSHOT",
+  "appId": "wecom",
+  "identity": {
+    "packageName": "com.tencent.wework",
+    "versionName": "5.0.16",
+    "versionCode": 87399,
+    "abi": "arm64-v8a",
+    "apkSha256": "6d61644b3d55ab20a825b4474e397917c5fb7c371adebc8757edd036cc0a71be",
+    "signerSha256": "66896ae0aae48b9e963a3e034fa2ca813ca2f661f53619a92263a8a5c2e3f388"
+  },
+  "inputHashes": [
+    {
+      "path": "apk-inputs/0-6d61644b3d55ab20a825b4474e397917c5fb7c371adebc8757edd036cc0a71be.apk",
+      "sha256": "6d61644b3d55ab20a825b4474e397917c5fb7c371adebc8757edd036cc0a71be"
+    }
+  ],
+  "ruleCatalog": {
+    "schemaVersion": 2,
+    "appId": "wecom",
+    "ruleCatalogSha256": "4679d12ae621a09fdb716f7bad6d2dab42b06da597c41bdedf299a6756474390",
+    "contractId": "wecom_local_tablet",
+    "contractRevision": 1,
+    "requiredRoles": [
+      "app_pad",
+      "device_type",
+      "service_pad"
+    ],
+    "recognizerIds": [
+      "wecom_local_features"
+    ],
+    "strategies": [
+      {
+        "id": "wecom_local_tablet_callbacks",
+        "revision": 1,
+        "roles": [
+          {
+            "role": "device_type",
+            "phase": "AROUND",
+            "configuration": {
+              "result": "131076"
+            }
+          },
+          {
+            "role": "app_pad",
+            "phase": "AROUND",
+            "configuration": {
+              "result": "true"
+            }
+          },
+          {
+            "role": "service_pad",
+            "phase": "AROUND",
+            "configuration": {
+              "result": "true"
+            }
+          }
+        ]
+      }
+    ],
+    "versionHints": []
+  },
+  "executionIdentity": {
+    "ruleCatalogSha256": "4679d12ae621a09fdb716f7bad6d2dab42b06da597c41bdedf299a6756474390",
+    "ruleImplementationSha256": "de539c895c99ba7370f76dc573b72f839ac92e2a369329b06a85c56543e569ab",
+    "sharedResolverImplementationSha256": "e356817a9ebd111fa0b284b83e8bd546f33cf7da644f0cf578b0d396739d77e0",
+    "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+    "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+    "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+    "dexkitNativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+    "dexkitPlatform": "linux-x86_64",
+    "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+    "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+    "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+    "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+    "strategyImplementationSha256": "8aaaf2fe78f5ff98e434fef1a4580d8e20ad03797ee5981498783af288fe4a3b",
+    "cacheIdentitySha256": "3eb587f9518715faf83fda75495185e387fa46db9c00dc40b03712c5fa7c1df3",
+    "sourceTreeSha256": "89c2c62d00d7ada753525b6a1d8e80c3aa3336ab468081b6dc4bf490266a7f51",
+    "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+    "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+    "fingerprintFileSha256": "998e34d8b1d869178e2fa9558c3cdb3357fb3070607e67346a52b1d9499042c6"
+  },
+  "snapshot": {
+    "protocolVersion": 1,
+    "readyLoaderId": "loader-0",
+    "loaders": [
+      {
+        "id": "loader-0",
+        "parentId": null,
+        "delegation": "PARENT_FIRST",
+        "dexSha256": [
+          "f63ca129fbefc305ce1b687b57c6fc55134fd901e4af3fb5f68cdcda84d8e693",
+          "f6cf9973fa8a45b2cc35bc879115da73d1f4c43e475a1a473d510ac30fb6f7d0",
+          "a5bab18353ce3ab4524194317fabb777250c179a6d26a730f89b84b738ebcee1",
+          "82e4aa11c982356c231f136c434dd9af14bcf9286fef74d58a821cedd6117ec9",
+          "523d24b435b18068058d6ad2d5b7e8bba81eb01946142278dfc035f03a09fda7",
+          "5ff3aa74094669886e3deab6cb16d98be4311611cec2ce0b6fd77528cf7227b0",
+          "357b08e772b3ef70e5e86d46bc70f19d95f0998a60fd9be1d8f429f859b8daa6",
+          "ceb604ee742a6a86347586e0a8f2699ef2cf355822d77d903e113edbfa11e022",
+          "e51c1a1e244514d1020a5acfa51a564be63bf925fb6cb0bf65e6ee7f6c01f261",
+          "f4ceaf23ef457bbe07076d9b464d81eabf9b6d40eb405693e71924b3ba1c3b25",
+          "452cc6b2d874f40e191f0caaa62b74b65d67461af50851180a48d2f72464b342",
+          "2b7ab5dd8669138e312cead87431256d75cd163daeaacc416c84696a1b75f4e0",
+          "9b69e3a459d4534f6c5d6d9f8633d3f7ce1e7ad48e146243bbce85690ac79ca5",
+          "b37de3a6ee4e394311f23c6cf693c6a87b1820ddfee3c1dab283a2c32e474f7a",
+          "582064956822f3292519aa6ea03852fb62646bb7f1e1dea8a9c84a0a39f24908",
+          "6df4705dd59e65b9312b0704a78733777ca8543b3b537c7055706c250ecfd5ab",
+          "f205299a5d9d6751317d29009935d321cf98331f618ba346864b8c2a2a53fa85",
+          "c2dccbfb73df2c9723a712ebd24a0f74fa038b18300649534a81b3e179065e26",
+          "8f94c16c189889efe0f1c54d0f136919af0e9872f0ac6bdfe84525fc19549003",
+          "c68fb743b7ac5beb93f3a5cd6502385d84642dc28ff78b57baa3d1cfaac454a8",
+          "46523dff47dd75d30c09f4ca54bd294f2f9e306fdbfb90d4de274b085bd1c1dc"
+        ]
+      }
+    ],
+    "archives": [
+      {
+        "loaderId": "loader-0",
+        "containerIndex": 0,
+        "kind": "ZIP",
+        "containerSha256": "6d61644b3d55ab20a825b4474e397917c5fb7c371adebc8757edd036cc0a71be",
+        "dexSha256": [
+          "f63ca129fbefc305ce1b687b57c6fc55134fd901e4af3fb5f68cdcda84d8e693",
+          "f6cf9973fa8a45b2cc35bc879115da73d1f4c43e475a1a473d510ac30fb6f7d0",
+          "a5bab18353ce3ab4524194317fabb777250c179a6d26a730f89b84b738ebcee1",
+          "82e4aa11c982356c231f136c434dd9af14bcf9286fef74d58a821cedd6117ec9",
+          "523d24b435b18068058d6ad2d5b7e8bba81eb01946142278dfc035f03a09fda7",
+          "5ff3aa74094669886e3deab6cb16d98be4311611cec2ce0b6fd77528cf7227b0",
+          "357b08e772b3ef70e5e86d46bc70f19d95f0998a60fd9be1d8f429f859b8daa6",
+          "ceb604ee742a6a86347586e0a8f2699ef2cf355822d77d903e113edbfa11e022",
+          "e51c1a1e244514d1020a5acfa51a564be63bf925fb6cb0bf65e6ee7f6c01f261",
+          "f4ceaf23ef457bbe07076d9b464d81eabf9b6d40eb405693e71924b3ba1c3b25",
+          "452cc6b2d874f40e191f0caaa62b74b65d67461af50851180a48d2f72464b342",
+          "2b7ab5dd8669138e312cead87431256d75cd163daeaacc416c84696a1b75f4e0",
+          "9b69e3a459d4534f6c5d6d9f8633d3f7ce1e7ad48e146243bbce85690ac79ca5",
+          "b37de3a6ee4e394311f23c6cf693c6a87b1820ddfee3c1dab283a2c32e474f7a",
+          "582064956822f3292519aa6ea03852fb62646bb7f1e1dea8a9c84a0a39f24908",
+          "6df4705dd59e65b9312b0704a78733777ca8543b3b537c7055706c250ecfd5ab",
+          "f205299a5d9d6751317d29009935d321cf98331f618ba346864b8c2a2a53fa85",
+          "c2dccbfb73df2c9723a712ebd24a0f74fa038b18300649534a81b3e179065e26",
+          "8f94c16c189889efe0f1c54d0f136919af0e9872f0ac6bdfe84525fc19549003",
+          "c68fb743b7ac5beb93f3a5cd6502385d84642dc28ff78b57baa3d1cfaac454a8",
+          "46523dff47dd75d30c09f4ca54bd294f2f9e306fdbfb90d4de274b085bd1c1dc"
+        ]
+      }
+    ],
+    "contentSha256": "6b8ed4bd623fbf730a8ec013292dbd0a1f9d886bfdf8c2670a922f59798e13dc"
+  },
+  "evaluatedRecognizerIds": [
+    "wecom_local_features"
+  ],
+  "recognizers": [
+    {
+      "recognizerId": "wecom_local_features",
+      "status": "PLANS",
+      "plans": [
+        {
+          "plan": {
+            "snapshotSha256": "6b8ed4bd623fbf730a8ec013292dbd0a1f9d886bfdf8c2670a922f59798e13dc",
+            "contractId": "wecom_local_tablet",
+            "contractRevision": 1,
+            "strategyId": "wecom_local_tablet_callbacks",
+            "strategyRevision": 1,
+            "hooks": [
+              {
+                "role": "device_type",
+                "descriptor": "Lcom/tencent/wework/foundation/logic/Application;->getDeviceTypeFromLocal()I",
+                "shape": {
+                  "parameters": [],
+                  "returnType": "int",
+                  "isStatic": false
+                },
+                "source": {
+                  "loaderId": "loader-0",
+                  "dexIndex": 5,
+                  "dexSha256": "5ff3aa74094669886e3deab6cb16d98be4311611cec2ce0b6fd77528cf7227b0"
+                },
+                "phase": "AROUND",
+                "configuration": {
+                  "result": "131076"
+                }
+              },
+              {
+                "role": "app_pad",
+                "descriptor": "Lcom/tencent/wework/foundation/logic/Application;->isAndroidPad()Z",
+                "shape": {
+                  "parameters": [],
+                  "returnType": "boolean",
+                  "isStatic": true
+                },
+                "source": {
+                  "loaderId": "loader-0",
+                  "dexIndex": 5,
+                  "dexSha256": "5ff3aa74094669886e3deab6cb16d98be4311611cec2ce0b6fd77528cf7227b0"
+                },
+                "phase": "AROUND",
+                "configuration": {
+                  "result": "true"
+                }
+              },
+              {
+                "role": "service_pad",
+                "descriptor": "Lcom/tencent/wework/foundation/impl/WeworkServiceImpl;->isAndroidPad()Z",
+                "shape": {
+                  "parameters": [],
+                  "returnType": "boolean",
+                  "isStatic": false
+                },
+                "source": {
+                  "loaderId": "loader-0",
+                  "dexIndex": 20,
+                  "dexSha256": "46523dff47dd75d30c09f4ca54bd294f2f9e306fdbfb90d4de274b085bd1c1dc"
+                },
+                "phase": "AROUND",
+                "configuration": {
+                  "result": "true"
+                }
+              }
+            ],
+            "schemaVersion": 1
+          },
+          "executionSha256": "7aad16466bd4d3045eaf295a3a0043b2be2fae009e4f9145787105836c68bc44",
+          "evidence": [
+            "namespace=loader-0",
+            "device_type=Lcom/tencent/wework/foundation/logic/Application;->getDeviceTypeFromLocal()I",
+            "app_pad=Lcom/tencent/wework/foundation/logic/Application;->isAndroidPad()Z",
+            "service_pad=Lcom/tencent/wework/foundation/impl/WeworkServiceImpl;->isAndroidPad()Z"
+          ]
+        }
+      ],
+      "diagnostics": [],
+      "reason": null
+    }
+  ],
+  "selection": {
+    "status": "SELECTED",
+    "plan": {
+      "snapshotSha256": "6b8ed4bd623fbf730a8ec013292dbd0a1f9d886bfdf8c2670a922f59798e13dc",
+      "contractId": "wecom_local_tablet",
+      "contractRevision": 1,
+      "strategyId": "wecom_local_tablet_callbacks",
+      "strategyRevision": 1,
+      "hooks": [
+        {
+          "role": "device_type",
+          "descriptor": "Lcom/tencent/wework/foundation/logic/Application;->getDeviceTypeFromLocal()I",
+          "shape": {
+            "parameters": [],
+            "returnType": "int",
+            "isStatic": false
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 5,
+            "dexSha256": "5ff3aa74094669886e3deab6cb16d98be4311611cec2ce0b6fd77528cf7227b0"
+          },
+          "phase": "AROUND",
+          "configuration": {
+            "result": "131076"
+          }
+        },
+        {
+          "role": "app_pad",
+          "descriptor": "Lcom/tencent/wework/foundation/logic/Application;->isAndroidPad()Z",
+          "shape": {
+            "parameters": [],
+            "returnType": "boolean",
+            "isStatic": true
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 5,
+            "dexSha256": "5ff3aa74094669886e3deab6cb16d98be4311611cec2ce0b6fd77528cf7227b0"
+          },
+          "phase": "AROUND",
+          "configuration": {
+            "result": "true"
+          }
+        },
+        {
+          "role": "service_pad",
+          "descriptor": "Lcom/tencent/wework/foundation/impl/WeworkServiceImpl;->isAndroidPad()Z",
+          "shape": {
+            "parameters": [],
+            "returnType": "boolean",
+            "isStatic": false
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 20,
+            "dexSha256": "46523dff47dd75d30c09f4ca54bd294f2f9e306fdbfb90d4de274b085bd1c1dc"
+          },
+          "phase": "AROUND",
+          "configuration": {
+            "result": "true"
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "executionSha256": "7aad16466bd4d3045eaf295a3a0043b2be2fae009e4f9145787105836c68bc44",
+    "evidenceByRecognizer": {
+      "wecom_local_features": [
+        "app_pad=Lcom/tencent/wework/foundation/logic/Application;->isAndroidPad()Z",
+        "device_type=Lcom/tencent/wework/foundation/logic/Application;->getDeviceTypeFromLocal()I",
+        "namespace=loader-0",
+        "service_pad=Lcom/tencent/wework/foundation/impl/WeworkServiceImpl;->isAndroidPad()Z"
+      ]
+    },
+    "alternatives": [],
+    "diagnostics": {},
+    "incompleteReasons": {},
+    "behaviorFeatures": {}
+  }
+}

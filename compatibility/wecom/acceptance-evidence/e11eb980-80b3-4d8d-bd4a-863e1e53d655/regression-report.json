@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "groupingVersion": 1,
+  "appId": "wecom",
+  "acceptanceSha256": "4cbc45c1c5389668e407d577952ba451da77c9d5ac893abe45b469f5d1974b54",
+  "excludedGroupIds": [],
+  "groups": [
+    {
+      "groupId": "rg1-2bbc0f5af7dad00d",
+      "candidateRecordIds": [
+        "bdf15a07-6c1a-4b50-ac29-d478024b748e",
+        "1059c31a-b6b6-4f82-8627-3981a4f1552b",
+        "fcc0bf21-aa96-4922-af28-c9dfb401e8c2",
+        "5c5639dc-34ee-44cd-8b6e-83f9e90206e4"
+      ],
+      "cacheMissRecordIds": [
+        "bdf15a07-6c1a-4b50-ac29-d478024b748e",
+        "1059c31a-b6b6-4f82-8627-3981a4f1552b",
+        "fcc0bf21-aa96-4922-af28-c9dfb401e8c2",
+        "5c5639dc-34ee-44cd-8b6e-83f9e90206e4"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "bdf15a07-6c1a-4b50-ac29-d478024b748e",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "2cc301bad412d9fa337e49da69525d5a5d90390a91620efe6f9404e225cd2a2c.json",
+        "sha256": "3ae486f5dba73f1ac627affc3d77356d0ca379de987c9d1558f7692403f6f055"
+      }
+    }
+  ]
+}
