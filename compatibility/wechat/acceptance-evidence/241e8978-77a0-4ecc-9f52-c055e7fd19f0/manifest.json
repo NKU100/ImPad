@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "recordId": "241e8978-77a0-4ecc-9f52-c055e7fd19f0",
+  "files": [
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/static-check.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/static-report.json",
+      "sha256": "e7b0ba9b94fa7c97215b4867e33bf70ed44c7fba6461670b8d4398faf7a174e5"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/results.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/regression-report.json",
+      "sha256": "f43fc77831c827c4e9a3c7f1746332c7c4e2df2fbdf12e916787bfa05a061a9c"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/evidence/smoke-report.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/runtime-report.json",
+      "sha256": "55c3c1526d795a6400e53eaf0740b8064c52e1b87bcf599c1c28678a99c15484"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/app-hook-logs.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0000-app-hook-logs.txt",
+      "sha256": "e11d572242007a2e064064b4c26f790981ef4f2b5dfa9013566c15bfbccefb2c"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/installed-identities.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0001-installed-identities.json",
+      "sha256": "655dbd31a0d8a9a42fdded7c39f5b2bba59a533d6f56bb54fa7859cba9c51123"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/logcat.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0002-logcat.txt",
+      "sha256": "8a3f7480b8737b5673457407ecbcb725e417f926d8f78db544720180e1045f3a"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-current-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0003-manager-current-activity.txt",
+      "sha256": "8b034935a1fb48b80630dc6e9af09ea525389000106a3e0d50c002cc0cd796d6"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-current-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0004-manager-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-current-ocr.tsv",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0005-manager-current-ocr.tsv",
+      "sha256": "ef4a85d2a748ebb33ceb4ec433ac14145a87f2d9bc339d2ef16670e667de465a"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-current.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0006-manager-current.png",
+      "sha256": "c434db4d756e44e68995caa144242dca5867b550b345136c203d87cee2fc3013"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-current.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0007-manager-current.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-enable-requested-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0008-manager-enable-requested-activity.txt",
+      "sha256": "5f141d813793c9e7c48eecd8bb17ca8608712d84da002b19409068c46cfc8384"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-enable-requested-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0009-manager-enable-requested-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-enable-requested.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0010-manager-enable-requested.png",
+      "sha256": "600da8b66398b206fef67d4ffa76e5199f693ab2f1c35976288c0655e01b2a4e"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-enable-requested.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0011-manager-enable-requested.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-module-state.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0012-manager-module-state.json",
+      "sha256": "501a11c33ad8759cbd2d539b4078deee8e930fff335dec7af5cd14066acf72a5"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-state-disabled.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0013-manager-state-disabled.json",
+      "sha256": "52c9aeb4578a08dbc615c40a267d5700eb5dc05fc3e164b2e475ee2f7f672d73"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-state-enabled.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0014-manager-state-enabled.json",
+      "sha256": "8a92c2eeb68315b2755735641e6ee149d2a0c8f9996184486ed10167472d61f9"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-state-final.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0015-manager-state-final.json",
+      "sha256": "8a92c2eeb68315b2755735641e6ee149d2a0c8f9996184486ed10167472d61f9"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/manager-state-initial.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0016-manager-state-initial.json",
+      "sha256": "8a92c2eeb68315b2755735641e6ee149d2a0c8f9996184486ed10167472d61f9"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0017-module-off-login-activity.txt",
+      "sha256": "ad9f0fc16a4594f15ca3e037f1d4ed198f2605219eda51b637074ddf69bc17aa"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login-current-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0018-module-off-login-current-activity.txt",
+      "sha256": "33f8563eab3156c22e23eb5bc2f699add6439d79f05c76a313f951b67292bff9"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login-current-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0019-module-off-login-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login-current.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0020-module-off-login-current.png",
+      "sha256": "d6493238ac0205318e891d7ab4f497c4512dea34e04ec864aeacdb4ae6cab300"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login-current.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0021-module-off-login-current.xml",
+      "sha256": "b484fe37d9ced519a8c54f672dde5707cb09ddef1ac9566310b1a8fa74401fe0"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0022-module-off-login-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0023-module-off-login.png",
+      "sha256": "fe2b16b56440b2834cf2f3f17117bf3003529da33805b7c8556d60a97eeb7681"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-off-login.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0024-module-off-login.xml",
+      "sha256": "b484fe37d9ced519a8c54f672dde5707cb09ddef1ac9566310b1a8fa74401fe0"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0025-module-on-login-activity.txt",
+      "sha256": "85d6928b204ffa3f44c1abf02903f9ee832ca72e5205e8dab14425395c6b1343"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login-current-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0026-module-on-login-current-activity.txt",
+      "sha256": "26a35c72f546625d378ecefd0a1599c4010772fec3976e074c0c425bc03d5b45"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login-current-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0027-module-on-login-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login-current.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0028-module-on-login-current.png",
+      "sha256": "374ef41f41fdcda20ec006243c7ef0d63da293c069dccabb5c71bf076c3ca897"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login-current.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0029-module-on-login-current.xml",
+      "sha256": "e58f3dfe666faf5adceae3e9373e1bc73219b5029c8cd13718995a18cde61321"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0030-module-on-login-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0031-module-on-login.png",
+      "sha256": "374ef41f41fdcda20ec006243c7ef0d63da293c069dccabb5c71bf076c3ca897"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/module-on-login.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0032-module-on-login.xml",
+      "sha256": "e58f3dfe666faf5adceae3e9373e1bc73219b5029c8cd13718995a18cde61321"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/processes.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0033-processes.txt",
+      "sha256": "6ee83379251cfd63a609ce2ad24394353adb7873654d12a992fc3c48a456bbe0"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-confirmed-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0034-tablet-qr-confirmed-activity.txt",
+      "sha256": "c872a53a6f913b1268b02024bd16dc043432dbbd5f1e5d493530d4a675f47a9f"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-confirmed-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0035-tablet-qr-confirmed-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-confirmed.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0036-tablet-qr-confirmed.png",
+      "sha256": "8faf8bf90ef583dfd4f0569ae14fd164808eb8833e8a19667510cb7c74d433f3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-confirmed.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0037-tablet-qr-confirmed.xml",
+      "sha256": "f868f9f574c87331acf3725062c43783d5086d7d914afb6a16c098306b809480"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-current-activity.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0038-tablet-qr-current-activity.txt",
+      "sha256": "58e2478a325a43251a1d82bdcd6fc7af03edfc522109dc7208024328eac716ed"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-current-dump.txt",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0039-tablet-qr-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-current.png",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0040-tablet-qr-current.png",
+      "sha256": "9d4d055285aaf2a1139c17796fb2a0c870b42a64ed7638482fafe45a745efef0"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/wechat/tablet-qr-current.xml",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/raw-0041-tablet-qr-current.xml",
+      "sha256": "f868f9f574c87331acf3725062c43783d5086d7d914afb6a16c098306b809480"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/5553ccd3e4bd4b3eb7bb8b1c8d7037fd8b492cb5867e2fbb46d8618af7ef203b.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/group-static-0000-5553ccd3e4bd4b3eb7bb8b1c8d7037fd8b492cb5867e2fbb46d8618af7ef203b.json",
+      "sha256": "6d4faf1fb1b1082b66d281b284281e5d3be791d2e60b66b95bedd110a57e3b8c"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/6b685ef42e898a1936e299c0a6a76207880da8fe15d1157c05046c4ed08c7706.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/group-static-0001-6b685ef42e898a1936e299c0a6a76207880da8fe15d1157c05046c4ed08c7706.json",
+      "sha256": "a1735fdf5d9c3d6273ee51f348ccb066246468ca3e0a8d62009227cb67551e0a"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/0df159e8d4c5e91262389309876ea83d56cb41c2a0d8981be6a2b5073d8fd03a.json",
+      "path": "compatibility/wechat/acceptance-evidence/241e8978-77a0-4ecc-9f52-c055e7fd19f0/raw/group-static-0002-0df159e8d4c5e91262389309876ea83d56cb41c2a0d8981be6a2b5073d8fd03a.json",
+      "sha256": "8061ace225cfd8cfec2cf0fa1469798e9f3ff43aac1f5104258fcfea7e5db142"
+    }
+  ]
+}
