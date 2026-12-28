@@ -8,7 +8,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertNull
+import kotlin.test.assertNotEquals
 import org.junit.jupiter.api.Test
 
 class InstalledBuildIdentityReaderTest {
@@ -41,61 +41,14 @@ class InstalledBuildIdentityReaderTest {
     }
 
     @Test
-    fun readsPackageAbiFilesAndAnInstallFingerprintWithoutHashing() = withFixture { directory, apk ->
-        val reader = InstalledBuildIdentityReader(supportedAbisProvider = { listOf("arm64-v8a") })
-
-        val build = reader.read(
-            InstalledPackageMetadata(
-                packageName = "com.tencent.mm",
-                uid = 10234,
-                apkFiles = listOf(apk),
-                dataDirectory = directory.resolve("data").toFile(),
-            ),
-        )
-
-        assertEquals("com.tencent.mm", build.identity.packageName)
-        assertEquals("arm64-v8a", build.identity.abi)
-        assertNull(build.identity.apkSha256)
-        assertEquals("", build.identity.signerSha256)
-        assertEquals(64, reader.sha256(apk).length)
-        assertEquals(64, build.installFingerprint.length)
-    }
-
-    @Test
-    fun changesTheFingerprintWhenTheInstalledApkPathChanges() = withFixture { directory, apk ->
-        val reader = InstalledBuildIdentityReader(supportedAbisProvider = { listOf("arm64-v8a") })
-        val first = reader.read(
-            InstalledPackageMetadata(
-                packageName = "com.tencent.mm",
-                uid = 10234,
-                apkFiles = listOf(apk),
-                dataDirectory = directory.resolve("data").toFile(),
-            ),
-        )
-        val replacement = directory.resolve("replacement.apk").toFile()
-        Files.copy(apk.toPath(), replacement.toPath())
-        val second = reader.read(
-            InstalledPackageMetadata(
-                packageName = "com.tencent.mm",
-                uid = 10234,
-                apkFiles = listOf(replacement),
-                dataDirectory = directory.resolve("data").toFile(),
-            ),
-        )
-
-        assertEquals(false, first.installFingerprint == second.installFingerprint)
-    }
-
-    @Test
-    fun changesTheFingerprintWhenApkBytesChangeWithoutChangingPathSizeOrMtime() = withFixture { directory, apk ->
-        val reader = InstalledBuildIdentityReader(supportedAbisProvider = { listOf("arm64-v8a") })
-        val metadata = InstalledPackageMetadata(
-            packageName = "com.tencent.mm",
-            uid = 10234,
-            apkFiles = listOf(apk),
-            dataDirectory = directory.resolve("data").toFile(),
-        )
-        val first = reader.read(metadata)
+    fun installedHashesChangeEvenWhenPathSizeAndModifiedTimeStayTheSame() = withFixture { directory, apk ->
+        val reader = InstalledBuildIdentityReader { listOf("arm64-v8a") }
+        val appInfo = applicationInfo(directory, apk, emptyList())
+        val metadata = object : InstalledApkMetadataReader {
+            override fun installed(packageName: String) = PackageApkIdentity(packageName, "9.3.1", 14378, "a".repeat(64))
+            override fun archive(apk: java.io.File) = installed(appInfo.packageName)
+        }
+        val first = reader.readForRules(appInfo, metadata)
         val modified = apk.lastModified()
         val secondApk = directory.resolve("replacement.apk").toFile()
         ZipOutputStream(Files.newOutputStream(secondApk.toPath())).use { zip ->
@@ -107,9 +60,10 @@ class InstalledBuildIdentityReaderTest {
         Files.copy(secondApk.toPath(), apk.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         Files.setLastModifiedTime(apk.toPath(), FileTime.fromMillis(modified))
 
-        val second = reader.read(metadata)
+        val second = reader.readForRules(appInfo, metadata)
 
-        assertEquals(false, first.installFingerprint == second.installFingerprint)
+        assertNotEquals(first.apkFileSha256, second.apkFileSha256)
+        assertNotEquals(first.identity.apkSha256, second.identity.apkSha256)
     }
 
     @Test
@@ -129,6 +83,8 @@ class InstalledBuildIdentityReaderTest {
         val build = InstalledBuildIdentityReader(supportedAbisProvider = { listOf("arm64-v8a") })
             .readForRules(appInfo, metadata)
 
+        assertEquals("arm64-v8a", build.identity.abi)
+        assertEquals("com.tencent.mobileqq", build.identity.packageName)
         assertEquals(14378L, build.identity.versionCode)
         assertEquals(signer, build.identity.signerSha256)
         assertEquals(2, build.apkFileSha256.size)

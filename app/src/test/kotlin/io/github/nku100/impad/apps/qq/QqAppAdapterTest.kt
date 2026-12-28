@@ -10,6 +10,14 @@ class QqAppAdapterTest {
     }
 
     @Test
+    fun acceptsOnlyTheMsfProcess() {
+        val adapter = QqAppAdapter()
+        assertTrue(adapter.acceptsProcess("com.tencent.mobileqq:MSF"))
+        assertFalse(adapter.acceptsProcess("com.tencent.mobileqq"))
+        assertFalse(adapter.acceptsProcess(null))
+    }
+
+    @Test
     fun ruleBridgeDeliversTheAttachContextAndItsLoaderOnlyAfterSuccess() {
         var callback: HookCallback? = null
         var attached = false
@@ -35,7 +43,7 @@ class QqAppAdapterTest {
 
         assertSame(context, readyContext)
         assertSame(context.classLoader, readyLoader)
-        callback!!.intercept(HookCall(null, arrayOf(context)) { "later" })
+        callback.intercept(HookCall(null, arrayOf(context)) { "later" })
         assertEquals(1, laterReadyCalls)
     }
 }

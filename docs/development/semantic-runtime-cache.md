@@ -1,34 +1,35 @@
-# Startup snapshot and semantic-plan cache
+# 启动快照和语义计划缓存
 
-## Startup flow
+## 启动流程
 
-`ImPadModule` delegates startup work to `SemanticRuntimeCoordinator`. Each app adapter determines its ready point. The coordinator verifies installed package identity and startup loader layout, observes code inputs, selects one complete plan, and installs its hooks as an atomic batch. A later attach invalidates the old batch and requires an app restart; the running process does not switch plans in place.
+`ImPadModule` 根据应用和进程选择入口。微信由 `WeChatEarlyRuntime` 在 Tinker 设置 loader 后提前安装，QQ 和企微在各自的 attach 回调后安装。三者都先读取安装包身份，再由 `SemanticRuntimeCoordinator` 选择完整计划、绑定方法并整批注册 Hook。后续启动代次变化会停用旧批次，目标进程需要重启。
 
-## Cache identity and validation
+## 内容校验与缓存命中
 
-`SemanticPlanCacheKey` binds the protocol, verified package/signature/ABI/version identity, all installed APK content hashes, loader topology, ordered container hashes, complete semantic catalog, and implementation/strategy/provider/dependency execution fingerprints. Paths and loader object addresses are not persistent identity, but they are checked against the current process.
+`SemanticPlanCacheKey` 绑定协议、包名、签名、ABI、版本、所有已安装 APK 的内容哈希、loader 拓扑和有序容器哈希、完整语义规则目录，以及实现、策略、解析器和依赖指纹。路径和 loader 实例只在当前进程内核对。
 
-An observed input is provisional until its bytes have been read and hashed. The implementation checks file identity, size, and time during reading, then rechecks content before use. The first scan copies and parses the observed bytes and records each loader/container position with ordered DEX hashes. The captured mapping must reconstruct the same snapshot and match the initial container identity. This protects the cache key from an input changing during capture, including an A→B→A change when B is what was captured. The guarantee covers observable standard startup file inputs.
+`StartupCodeInputObserver` 每轮合并已安装 APK 和活动 loader 中的文件，同一个绝对路径只读取一次。文件读取前后核对文件身份、大小和修改时间，计算完整 SHA-256 并复查 loader 布局。已安装文件必须与身份读取阶段的哈希一致。资源分包即使不在 loader 中也参与校验。构造代码指纹时仍保留各 loader 的原始位置和顺序，资源分包不会凭空成为代码输入。
 
-A cached plan records the loader layout, complete container mapping, and full plan. Reads validate positions, topology, container bytes, DEX order, snapshot digest, strategy revision, roles, stages, configuration, and target source scope. Missing or inconsistent entries become cache misses. A hit avoids native queries and a full DEX class scan; it still binds each method to its declared loader and verifies its shape. This is reuse of a validated app-private result, not tamper-proof storage against a privileged process.
+单 APK、一次命中、无需重试时，该 APK 共读取五次。第一次用于核验安装包身份，第二次观测启动代码，随后在绑定方法前、注册 Hook 前和全部注册后启用前分别复核内容。任何一轮都不会仅依赖路径、文件大小和时间戳。最后一轮检查失败时，批次保持禁用并撤销注册。输入变化最多重试一次，回滚失败则要求重启。
 
-## Lease lifecycle
+缓存命中时校验位置映射、拓扑、容器内容、DEX 顺序、快照摘要、策略版本、角色、阶段、配置与目标来源。命中可以跳过原生查询和全量 DEX 类扫描，仍须在声明的 loader 中重新绑定并核对方法形状。缓存缺失、损坏或绑定失败时重新解析。首次扫描会复制文件，按每个 loader 的容器位置记录有序 DEX 哈希，并核对捕获内容与初次观测值。即使输入从 A 变成 B 后又恢复为 A，复制到 B 也不能以 A 的身份写入缓存。
 
-Snapshot directories use an owned marker and a locked lease. The stable root file `.impad-code-lifecycle.lock` serializes snapshot publication, scavenging, and close cleanup. It must remain in place: deleting it while a process holds its inode could let another process lock a new inode and bypass mutual exclusion. Normal close removes the private snapshot tree and releases the lease. A later capture can reclaim an owned directory only after confirming its marker, lease, real-directory status, and symlink-free tree, and acquiring the lease. Unmarked or unsafe directories are retained.
+## 快照目录的清理
 
-The focused host lifecycle suite recorded 67 passing tests, and the earlier a1 local API 30/6 GiB QQ run recorded cache miss/hit, normal cleanup, and recovery of a dead-owned snapshot after controlled `SIGKILL`. These lifecycle records remain attributed to that earlier run. The a703 artifact audit confirms its DEX, native libraries, and app assets match a1; the new a703 local review covered WeChat UI evidence and corrected QQ/WeCom captures, not a new lease or 6 GiB run. See the `evidence/semantic-startup-1.1.2-20261028/index.json`.
+快照目录通过归属标记和租约锁识别。根目录下的 `.impad-code-lifecycle.lock` 串行化快照发布、遗留目录回收和关闭清理。请保留这个锁文件。持锁期间删除它，其他进程就可能锁住新建的 inode，导致互斥失效。
 
-## Limits
+正常关闭时移除私有快照目录并释放租约。下一次捕获只会回收有归属标记、租约有效且可取得锁、目录真实存在且整棵目录树无符号链接的遗留快照。缺少标记或无法确认安全的目录会保留。
 
-The cache does not guarantee atomicity against arbitrary concurrent writes, runtime code replacement, or injection, and it does not authenticate the origin of ART-resident methods. The complete original WeChat hot-update package replay and hot-update business acceptance remain unverified.
+## 适用范围
 
-Local artifact and evidence paths above refer to retained validation archives, which are not included in the source checkout. These observations describe the recorded build; the subsequent zlib dependency-lock update requires a new build and source-fingerprint check.
+内容复核覆盖可观测的标准启动文件。应用私有缓存无法抵御拥有更高权限的进程篡改，也无法保证任意并发写入、运行时代码替换或注入时的原子性，或证明 ART 内存中方法的来源。微信原始热更新包的完整回放和热更新业务行为仍待验证。
 
+历史归档 `evidence/semantic-startup-1.1.2-20261028/index.json` 记录了 67 项主机生命周期测试，以及 a1 在本地 API 30、6 GiB 环境下的 QQ 缓存未命中、命中、正常清理和受控 `SIGKILL` 后的快照回收。a703 的 DEX、原生库和应用资源与 a1 一致。a703 复查覆盖微信界面及修正后的 QQ、企微采集，未重跑租约或 6 GiB 场景。归档未随源码分发。后续 zlib 依赖锁更新需重新构建并核对源码指纹。
 
 ## 微信内层 After 启动
 
-微信完整计划为 inner/tablet/login 三个业务角色，inner 配置含 Boolean cache 与原 monitor 的字段描述符，来源与内层方法同声明类／DEX。直接转发的旧版本没有共享 monitor 时，配置使用声明类描述符同步修正。该结构进入执行摘要与完整计划缓存，所有三个 Hook 由同一个 binder、策略与 AtomicHookBatch 管理。
+微信完整计划依次包含 `inner`、`tablet`、`login` 三个业务角色。`inner` 配置含布尔缓存与原 monitor 的字段描述符，来源与内层方法同声明类、同 DEX。直接转发的旧版本没有共享 monitor 时，使用声明类描述符同步修正。该结构进入执行摘要与完整计划缓存，三个 Hook 由同一个绑定器、策略和 `AtomicHookBatch` 管理。
 
-createInlineFence Before 只在 Tinker 实际 loader 已设置且 inline fence 尚未创建的状态下安装；完整签名是 Application/int/String/boolean/long/long/Intent → Handler。它是内部接口，升级时仍需验证顺序。原 onBaseContextAttached 保留后续代次监控。首次扫描或缓存失效同步识别，正常命中重新绑定、最终内容复核后启用；不主动写平板或宽度缓存，不修改机型，不禁用热更。
+`createInlineFence` 的 Before 回调只在 Tinker 实际 loader 已设置且 inline fence 尚未创建时安装业务 Hook。该内部接口的签名为 `(Application, int, String, boolean, long, long, Intent) → Handler`，升级时需复核调用顺序。`onBaseContextAttached` 继续监控后续代次。首次扫描或缓存失效时同步识别，命中后重新绑定并在内容复核通过后启用。安装阶段不主动写平板或宽度缓存，不修改机型，不禁用热更新。
 
-内层原异常保持，After 修正不覆盖异常路径；原函数计算期间可能短暂写 false。unhook 只停止后续回调并解除注册，不撤销已产生的微信状态。代次变化退役旧批次并要求重启，不在同进程混装新旧计划。
+内层方法抛出异常时，After 回调保留原异常。原函数计算期间可能短暂写入 `false`。解除注册只停止后续回调，已经产生的微信状态会保留。

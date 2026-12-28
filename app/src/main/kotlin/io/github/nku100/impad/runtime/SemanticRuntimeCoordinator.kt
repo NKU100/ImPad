@@ -10,7 +10,6 @@ import io.github.nku100.impad.rules.SemanticRuleResolver
 import io.github.nku100.impad.rules.StartupCodeSnapshot
 import java.io.File
 import java.lang.reflect.Method
-import java.security.MessageDigest
 
 sealed interface SemanticFreshResolution {
     data class Selected(val cached: CachedSemanticPlan) : SemanticFreshResolution
@@ -31,11 +30,10 @@ class SemanticRuntimeCoordinator(
     private val executionIdentitySha256: String,
     private val registrar: HookRegistrar,
     private val prepareHooks: (CompletePlan, Map<String, Method>) -> List<HookSpec>,
-    private val observe: (ClassLoader) -> ObservedCodeInputs = StartupCodeInputObserver()::observe,
+    private val observe: (ClassLoader, InstalledBuild) -> ObservedCodeInputs = StartupCodeInputObserver()::observe,
     private val resolveFresh: (InstalledBuild, ObservedCodeInputs, File) -> SemanticFreshResolution = { build, inputs, storage ->
         resolveFreshSnapshot(build, inputs, storage, catalog)
     },
-    private val installedInputsStillCurrent: (InstalledBuild) -> Boolean = ::installedApksStillCurrent,
     private val onCacheFailure: (Exception) -> Unit = {},
 ) {
     private var activeStartup: ActiveStartup? = null
@@ -53,10 +51,9 @@ class SemanticRuntimeCoordinator(
         for (attempt in 1..2) {
             try {
                 catalog.policy.validateIdentity(build.identity)
-                val inputs = observe(readyLoader)
+                val inputs = observe(readyLoader, build)
                 val key = SemanticPlanCacheKey.create(build, catalog, inputs.fingerprint, executionIdentitySha256)
-                fun current() = inputs.inputsStillCurrent() && installedInputsStillCurrent(build)
-                if (!current()) continue
+                fun current() = inputs.inputsStillCurrent()
                 val cached = if (attempt == 1) cacheRead(key)?.let { CachedSemanticPlan.decode(it, inputs, catalog) } else null
                 val cacheHit = cached != null
                 val record = cached ?: when (val fresh = resolveFresh(build, inputs, storageDirectory)) {
@@ -146,18 +143,3 @@ private fun resolveFreshSnapshot(build: InstalledBuild, inputs: ObservedCodeInpu
         }
     }
 }
-
-private fun installedApksStillCurrent(build: InstalledBuild): Boolean = try {
-    build.apkFiles.size == build.apkFileSha256.size && build.apkFiles.zip(build.apkFileSha256).all { (file, expected) ->
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().buffered().use { input ->
-            val buffer = ByteArray(64 * 1024)
-            while (true) {
-                val count = input.read(buffer)
-                if (count < 0) break
-                digest.update(buffer, 0, count)
-            }
-        }
-        digest.digest().joinToString("") { "%02x".format(it) }.equals(expected, ignoreCase = true)
-    }
-} catch (_: Exception) { false }

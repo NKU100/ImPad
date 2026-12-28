@@ -31,26 +31,19 @@ def current_module_fingerprint(root):
     module_sources = candidate_selection.module_source_hashes(root)
 
     def kotlin_sources(directory):
-        return list((root / directory).rglob('*.kt'))
+        return [p for p in (root / directory).rglob('*.kt') if not p.name.startswith('._')]
 
-    resolver_sources = _source_rows(
-        root, kotlin_sources('compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules'))
-    android_resolver_paths = [root / path for path in (
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/RuleRuntimeResolver.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/RuleResolutionCache.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/RuleInstallCoordinator.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt',
-    )]
-    resolver_sources.extend(_source_rows(root, android_resolver_paths))
-    strategy_paths = (kotlin_sources('app/src/main/kotlin/io/github/nku100/impad/apps/qq')
-                      + kotlin_sources('app/src/main/kotlin/io/github/nku100/impad/apps/wecom')
-                      + [root / path for path in (
-                          'app/src/main/kotlin/io/github/nku100/impad/runtime/HookInstaller.kt',
-                          'app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt',
-                      )])
+    core = 'compat-core/src/main/kotlin/io/github/nku100/impad/compat'
+    app = 'app/src/main/kotlin/io/github/nku100/impad'
+    resolver_sources = _source_rows(root, kotlin_sources(f'{core}/rules'))
+    resolver_sources.extend(_source_rows(root, kotlin_sources(f'{core}/code')))
+    resolver_sources.extend(_source_rows(
+        root, kotlin_sources(f'{app}/runtime') + [root / app / 'ImPadModule.kt']))
+    strategy_paths = [
+        path for app_id in ('qq', 'wechat', 'wecom')
+        for path in kotlin_sources(f'{app}/apps/{app_id}')
+    ] + [root / app / 'runtime' / name for name in (
+        'AtomicHookBatch.kt', 'SemanticHookStrategies.kt', 'HookCall.kt')]
     lock_bytes = (root / 'gradle/dexkit-lock.json').read_bytes()
     lock = json.loads(lock_bytes)
     artifacts = lock['artifacts']

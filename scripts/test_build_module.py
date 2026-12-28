@@ -14,6 +14,22 @@ SIGNING_NAMES = ['WECHATPAD_KEYSTORE_BASE64', 'WECHATPAD_KEYSTORE_PASSWORD',
 
 
 class BuildModuleTest(unittest.TestCase):
+    def test_replay_fingerprint_covers_current_runtime_and_all_three_strategies(self):
+        from scripts.testdata.runtime_replay import current_module_fingerprint
+
+        root = Path(__file__).resolve().parents[1]
+        fingerprint = current_module_fingerprint(root)
+        resolvers = {row['path'] for row in fingerprint['resolverSources']}
+        strategies = {row['path'] for row in fingerprint['strategySources']}
+        app_root = 'app/src/main/kotlin/io/github/nku100/impad'
+        for path in (root / app_root / 'runtime').glob('*.kt'):
+            self.assertIn(path.relative_to(root).as_posix(), resolvers)
+        self.assertIn(f'{app_root}/runtime/AtomicHookBatch.kt', strategies)
+        for app in ('qq', 'wechat', 'wecom'):
+            for path in (root / app_root / 'apps' / app).rglob('*.kt'):
+                self.assertIn(path.relative_to(root).as_posix(), strategies)
+        self.assertTrue(any('/compat/code/' in path for path in resolvers))
+
     def test_module_build_never_generates_or_packages_historical_targets(self):
         build = (Path(__file__).parents[1] / 'app/build.gradle.kts').read_text()
         self.assertNotIn('GenerateCompatibilityTargets', build)

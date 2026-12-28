@@ -4,25 +4,14 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import io.github.nku100.impad.compat.BuildIdentity
 import java.io.File
-import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.util.zip.ZipFile
-
-data class InstalledPackageMetadata(
-    val packageName: String,
-    val uid: Int,
-    val apkFiles: List<File>,
-    val dataDirectory: File,
-)
 
 data class InstalledBuild(
     val identity: BuildIdentity,
     val apkFiles: List<File>,
-    val installFingerprint: String,
     val dataDirectory: File,
-    val apkFileSha256: List<String> = emptyList(),
-    val runtimeCodeFiles: List<File> = emptyList(),
-    val runtimeCodeSha256: List<String> = emptyList(),
+    val apkFileSha256: List<String>,
 )
 
 data class PackageApkIdentity(
@@ -85,19 +74,6 @@ class AndroidInstalledApkMetadataReader(private val packageManager: PackageManag
 class InstalledBuildIdentityReader(
     private val supportedAbisProvider: () -> List<String> = { android.os.Build.SUPPORTED_ABIS.toList() },
 ) {
-    fun read(applicationInfo: ApplicationInfo): InstalledBuild {
-        val baseApkPath = checkNotNull(applicationInfo.sourceDir) { "WeChat source APK path was null" }
-        val apkFiles = listOf(baseApkPath) + applicationInfo.splitSourceDirs.orEmpty()
-        return read(
-            InstalledPackageMetadata(
-                packageName = applicationInfo.packageName.orEmpty(),
-                uid = applicationInfo.uid,
-                apkFiles = apkFiles.map(::File),
-                dataDirectory = File(checkNotNull(applicationInfo.dataDir) { "WeChat data directory was null" }),
-            ),
-        )
-    }
-
     fun readForRules(
         applicationInfo: ApplicationInfo,
         packageMetadata: InstalledApkMetadataReader,
@@ -134,36 +110,15 @@ class InstalledBuildIdentityReader(
         return InstalledBuild(
             identity = identity,
             apkFiles = apkFiles,
-            installFingerprint = installFingerprint(packageName, installed, apkFiles, hashes),
             dataDirectory = File(checkNotNull(applicationInfo.dataDir) { "Installed data directory was missing" }),
             apkFileSha256 = hashes,
-        )
-    }
-
-    fun read(metadata: InstalledPackageMetadata): InstalledBuild {
-        require(metadata.apkFiles.isNotEmpty()) { "WeChat APK paths were empty" }
-        require(metadata.apkFiles.all(File::isFile)) { "An installed WeChat APK path was missing" }
-
-        val identity = BuildIdentity(
-            packageName = metadata.packageName,
-            versionName = "",
-            versionCode = 0,
-            abi = readAbi(metadata.apkFiles),
-            apkSha256 = null,
-            signerSha256 = "",
-        )
-        return InstalledBuild(
-            identity = identity,
-            apkFiles = metadata.apkFiles,
-            installFingerprint = installFingerprint(metadata),
-            dataDirectory = metadata.dataDirectory,
         )
     }
 
     fun sha256(apk: File): String {
         val digest = MessageDigest.getInstance("SHA-256")
         apk.inputStream().buffered().use { input ->
-            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+            val buffer = ByteArray(64 * 1024)
             while (true) {
                 val count = input.read(buffer)
                 if (count < 0) break
@@ -189,37 +144,6 @@ class InstalledBuildIdentityReader(
             ?: availableAbis.singleOrNull()
             ?: "unknown"
     }
-
-    private fun installFingerprint(metadata: InstalledPackageMetadata): String {
-        val details = buildString {
-            append(metadata.packageName)
-            append('|')
-            append(metadata.uid)
-            for (apk in metadata.apkFiles) {
-                append('|')
-                append(apk.absolutePath)
-                append(':').append(sha256(apk))
-            }
-        }
-        return MessageDigest.getInstance("SHA-256")
-            .digest(details.toByteArray(StandardCharsets.UTF_8))
-            .toHexString()
-    }
-
-    private fun installFingerprint(
-        packageName: String,
-        identity: PackageApkIdentity,
-        apkFiles: List<File>,
-        hashes: List<String>,
-    ): String {
-        val details = buildString {
-            append(packageName).append('|').append(identity.versionCode).append('|').append(identity.signerSha256)
-            apkFiles.zip(hashes).forEach { (apk, hash) -> append('|').append(apk.canonicalPath).append(':').append(hash) }
-        }
-        return MessageDigest.getInstance("SHA-256").digest(details.toByteArray(StandardCharsets.UTF_8)).toHexString()
-    }
-
-    private fun ByteArray.toHexString(): String = joinToString("") { "%02x".format(it) }
 
     private companion object {
         val HEX_SHA256 = Regex("[a-fA-F0-9]{64}")
