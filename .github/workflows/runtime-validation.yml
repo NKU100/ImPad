@@ -15,9 +15,15 @@ on:
         type: string
         default: ''
       candidate_mode:
-        description: Use the latest official APK or recheck the exact candidate artifact produced by an earlier stage.
+        description: Use the latest APK, a pinned checkpoint, or the exact candidate artifact from an earlier stage.
         type: string
         required: true
+      checkpoint_key:
+        type: string
+        default: ''
+      checkpoint_run_id:
+        type: string
+        default: ''
       module_run_id:
         type: string
         default: ''
@@ -103,6 +109,8 @@ jobs:
           MODULE_RUN_ID: ${{ inputs.module_run_id || '' }}
           MODULE_ARTIFACT: ${{ inputs.module_artifact || '' }}
           CANDIDATE_ARTIFACT: ${{ inputs.candidate_artifact || '' }}
+          CHECKPOINT_KEY: ${{ inputs.checkpoint_key }}
+          CHECKPOINT_RUN_ID: ${{ inputs.checkpoint_run_id }}
           SOURCE_HEAD: ${{ inputs.source_head || '' }}
         run: |
           case "$OPERATION" in
@@ -115,6 +123,14 @@ jobs:
                 echo 'candidate_artifact requires candidate_mode=artifact' >&2
                 exit 2
               fi
+              ;;
+            checkpoint)
+              [[ "$OPERATION" == adapt && "$CHECKPOINT_RUN_ID" =~ ^[1-9][0-9]*$ &&
+                 -n "$CHECKPOINT_KEY" && -n "$CANDIDATE_ARTIFACT" && -z "$APK_URL" &&
+                 -z "$MODULE_RUN_ID" && -z "$SOURCE_HEAD" ]] || {
+                echo 'Checkpoint recovery requires the pinned adaptation run, artifact and candidate key' >&2
+                exit 2
+              }
               ;;
             artifact)
               [[ "$MODULE_RUN_ID" =~ ^[0-9]+$ && -n "$CANDIDATE_ARTIFACT" ]] || {
@@ -215,6 +231,39 @@ jobs:
         with:
           packages: ''
       - run: sdkmanager 'cmdline-tools;latest' 'platforms;android-37.2' 'build-tools;37.0.0' 'ndk;29.0.14206865'
+      - name: Download pinned adaptation inputs
+        if: inputs.candidate_mode == 'checkpoint'
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.candidate_artifact }}
+          path: ${{ runner.temp }}/pinned-adaptation
+          run-id: ${{ inputs.checkpoint_run_id }}
+          github-token: ${{ github.token }}
+      - name: Resolve pinned APK cache
+        id: pinned
+        if: inputs.candidate_mode == 'checkpoint'
+        env:
+          CHECKPOINT_KEY: ${{ inputs.checkpoint_key }}
+        run: |
+          python3 -m scripts.ci.codex_task select-report --app-id "$APP_ID" \
+            --report "$RUNNER_TEMP/pinned-adaptation/candidate-report.json" \
+            --candidate-key "$CHECKPOINT_KEY" --directory "$RUNNER_TEMP/pinned-adaptation" \
+            --output-report "$RUNNER_TEMP/pinned-report.json"
+      - name: Restore the pinned candidate APK cache
+        if: inputs.candidate_mode == 'checkpoint'
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ steps.pinned.outputs.cache_dir }}
+          key: ${{ steps.pinned.outputs.cache_key }}
+          restore-keys: ${{ steps.pinned.outputs.legacy_cache_key }}
+      - name: Recheck pinned candidate with the shared checker
+        if: inputs.candidate_mode == 'checkpoint'
+        env:
+          CHECKPOINT_KEY: ${{ inputs.checkpoint_key }}
+        run: |
+          python3 -m scripts.ci.candidate_selection --app-id "$APP_ID" \
+            --checkpoint-report "$RUNNER_TEMP/pinned-report.json" --checkpoint-key "$CHECKPOINT_KEY" \
+            --directory work/runtime-smoke
       - name: Discover official candidate URL
         id: official
         if: inputs.apk_url == '' && inputs.candidate_artifact == '' && inputs.candidate_mode != 'artifact'

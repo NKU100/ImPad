@@ -30,6 +30,30 @@ def empty_graphql_issues():
 
 
 class CodexTaskTest(unittest.TestCase):
+    def test_issue_branch_and_orphan_matching_bind_ordered_apk_inputs(self):
+        from scripts.ci.codex_task import orphan_checkpoint
+        base = candidate_report()
+        files = [{'role': 'base', 'sha256': 'a' * 64},
+                 {'role': 'split', 'sha256': 'b' * 64},
+                 {'role': 'split', 'sha256': 'c' * 64}]
+        report = dict(base, apkFiles=files)
+        self.assertEqual(candidate_key(base), candidate_key(dict(base, apkFiles=files[:1])))
+        self.assertEqual(candidate_key(report), candidate_key(dict(base, apkFiles=[
+            dict(item, path=f'{i}.apk', sha256=item['sha256'].upper()) for i, item in enumerate(files)])))
+        for changed in (files[:1], files[:2], [files[0], files[2], files[1]],
+                        [*files[:2], dict(files[2], sha256='d' * 64)]):
+            self.assertNotEqual(candidate_key(report), candidate_key(dict(base, apkFiles=changed)))
+        for invalid in ([], [files[1]], [files[0], files[0]], [dict(files[0], sha256='e' * 64)],
+                        [files[0], dict(files[1], sha256='bad')]):
+            with self.assertRaises(ValueError):
+                candidate_key(dict(base, apkFiles=invalid))
+        def artifact(digest, number):
+            return {'id': number, 'name': f'impad-wechat-codex-adaptation-live-1-2-{digest}-blocked',
+                    'workflow_run': {'head_branch': 'main'}}
+        artifacts = [artifact(candidate_key(report).split('-')[-1], 1), artifact('a' * 64, 2)]
+        with patch('scripts.ci.codex_task.gh', return_value=json.dumps([{'artifacts': artifacts}])):
+            self.assertEqual(1, orphan_checkpoint('NKU100/ImPad', report)['id'])
+
     def test_checkpoint_is_reused_only_when_the_latest_candidate_is_the_same(self):
         with tempfile.TemporaryDirectory() as root:
             report_path = Path(root) / 'candidate-report.json'
@@ -279,6 +303,23 @@ class CodexTaskTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'matches the active adaptation checkpoint'):
                 select_candidate_report(current_path, directory / 'missing', 'wecom-other-candidate',
                                         directory / 'selected.json')
+
+    def test_select_report_never_borrows_stale_evidence_from_the_task_directory(self):
+        from scripts.ci.codex_task import main
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            old = candidate_report()
+            (directory / 'candidate-report.json').write_text(json.dumps(old))
+            latest = directory / 'latest.json'
+            latest.write_text(json.dumps(dict(old, identity=dict(old['identity'], apkSha256='b' * 64))))
+            args = ['codex_task', 'select-report', '--directory', root, '--report', str(latest),
+                    '--candidate-key', candidate_key(old), '--output-report', str(latest)]
+            env = {'GITHUB_REPOSITORY': 'NKU100/ImPad', 'GITHUB_RUN_ID': '123',
+                   'GITHUB_OUTPUT': str(directory / 'output')}
+            with patch('sys.argv', args), patch.dict(os.environ, env), \
+                    self.assertRaisesRegex(ValueError, 'matches the active adaptation checkpoint'):
+                main()
+            self.assertEqual('b' * 64, json.loads(latest.read_text())['identity']['apkSha256'])
 
     def test_checkpoint_record_persists_current_run_pr_and_validation_stage(self):
         report = dict(candidate_report(), status='STATIC_VERIFIED_PENDING_RUNTIME')

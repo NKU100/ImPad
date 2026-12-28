@@ -139,7 +139,10 @@ jobs:
       app_id: ${{ needs.prepare.outputs.app_id }}
       operation: adapt
       apk_url: ${{ inputs.apk_url || '' }}
-      candidate_mode: latest
+      candidate_mode: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_checkpoint_run_id != '' && 'checkpoint' || 'latest' }}
+      checkpoint_key: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_candidate_key || '' }}
+      checkpoint_run_id: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_checkpoint_run_id || '' }}
+      candidate_artifact: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_checkpoint_artifact || '' }}
       allow_acceptance_reuse: ${{ needs.prepare.outputs.pending_adaptation != 'true' }}
 
   register-official-acceptance:
@@ -201,10 +204,9 @@ jobs:
     if: >-
       always() && !cancelled() && github.ref == 'refs/heads/main' &&
       inputs.operation == 'adapt' && needs.prepare.result == 'success' &&
-      ((needs.rules-analysis.result == 'success' &&
-        (needs.rules-analysis.outputs.candidate_status == 'INCOMPATIBLE' ||
-         needs.rules-analysis.outputs.validation_outcome == 'RUNTIME_INCOMPATIBLE')) ||
-       needs.prepare.outputs.pending_adaptation == 'true')
+      needs.rules-analysis.result == 'success' &&
+      (needs.rules-analysis.outputs.candidate_status == 'INCOMPATIBLE' ||
+       needs.rules-analysis.outputs.validation_outcome == 'RUNTIME_INCOMPATIBLE')
     runs-on: ubuntu-24.04-arm
     environment: codex-managed-auth
     outputs:
@@ -308,11 +310,13 @@ jobs:
           python3 - <<'PY'
           import os
           from pathlib import Path
-          from scripts.ci.codex_adaptation import model_settings
+          from scripts.ci.codex_adaptation import codex_cli_version, model_settings
           from scripts.ci.discover_latest_wechat import append_github_output
 
           model, effort = model_settings()
-          append_github_output(Path(os.environ['GITHUB_OUTPUT']), {'model': model, 'effort': effort})
+          append_github_output(Path(os.environ['GITHUB_OUTPUT']), {
+              'model': model, 'effort': effort, 'cli_version': codex_cli_version(model),
+          })
           PY
 
       - name: Match the latest APK to the unfinished adaptation
@@ -336,19 +340,6 @@ jobs:
               output.write(f"same_candidate={str(matches).lower()}\n")
           PY
 
-      - name: Download the active candidate checkpoint
-        if: >-
-          needs.prepare.outputs.pending_checkpoint_run_id != '' &&
-          ((needs.prepare.outputs.pending_adaptation == 'true') ||
-           (steps.candidate-checkpoint.outputs.same_candidate == 'true'))
-        uses: actions/download-artifact@v8
-        continue-on-error: true
-        with:
-          name: ${{ needs.prepare.outputs.pending_checkpoint_artifact }}
-          path: ${{ runner.temp }}/impad-checkpoint
-          run-id: ${{ needs.prepare.outputs.pending_checkpoint_run_id }}
-          github-token: ${{ github.token }}
-
       - name: Select the report pinned by the unfinished adaptation
         id: selected-candidate
         env:
@@ -361,7 +352,6 @@ jobs:
           if [[ "$PENDING_ADAPTATION" == 'true' || "$SAME_CANDIDATE" == 'true' ]]; then candidate_key="$PENDING_CANDIDATE_KEY"; fi
           python3 -m scripts.ci.codex_task select-report --app-id "$APP_ID" \
             --report "$GITHUB_WORKSPACE/compatibility-report/candidate-report.json" \
-            --checkpoint-directory "$RUNNER_TEMP/impad-checkpoint" \
             --candidate-key "$candidate_key" \
             --output-report "$GITHUB_WORKSPACE/compatibility-report/candidate-report.json" \
             --directory "$CODEX_TASK_DIR"
@@ -376,6 +366,15 @@ jobs:
             --report "$GITHUB_WORKSPACE/compatibility-report/candidate-report.json" \
             --repository "$GITHUB_WORKSPACE" \
             --directory "$CODEX_TASK_DIR"
+
+      - name: Download the active candidate checkpoint
+        if: steps.claim.outputs.claimed == 'true' && steps.claim.outputs.checkpoint_run_id != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.claim.outputs.checkpoint_artifact }}
+          path: ${{ runner.temp }}/impad-checkpoint
+          run-id: ${{ steps.claim.outputs.checkpoint_run_id }}
+          github-token: ${{ github.token }}
 
       - name: Set up JDK 21
         if: steps.claim.outputs.claimed == 'true'
@@ -423,9 +422,12 @@ jobs:
 
       - name: Install pinned Codex CLI, JADX and DexSQL
         if: steps.claim.outputs.claimed == 'true'
+        env:
+          CODEX_CLI_VERSION: ${{ steps.controller.outputs.cli_version }}
         run: |
           set -euo pipefail
-          npm install --global @openai/codex@0.162.0-alpha.17.2
+          npm install --global "@openai/codex@${CODEX_CLI_VERSION:?}"
+          codex --version
           npm install --prefix "$CONTROLLER_ROOT" --ignore-scripts @actions/artifact@6.3.1
           sudo apt-get update
           sudo apt-get install --yes age
@@ -448,12 +450,14 @@ jobs:
             --sql 'SELECT method, value FROM method_strings LIMIT 1' \
             --sql 'SELECT method, callee FROM method_calls LIMIT 1' --timing
 
-      - name: Restore verified candidate cache
+      - name: Check for an existing cache of this exact APK set
+        id: candidate-cache
         if: steps.claim.outputs.claimed == 'true'
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: ${{ steps.selected-candidate.outputs.cache_dir }}
           key: ${{ steps.selected-candidate.outputs.cache_key }}
+          lookup-only: true
 
       - name: Restore regression APK cache
         if: steps.claim.outputs.claimed == 'true'
@@ -463,27 +467,35 @@ jobs:
           key: impad-${{ needs.prepare.outputs.app_id }}-regression-${{ hashFiles(format('compatibility/{0}/acceptance-v2.json', needs.prepare.outputs.app_id), 'compat-rules/src/main/**') }}
           restore-keys: impad-${{ needs.prepare.outputs.app_id }}-regression-
 
-      - name: Revalidate candidate cache and prepare isolated checkout
+      - name: Verify candidate artifact inputs and prepare isolated checkout
         id: prepare-checkout
         if: steps.claim.outputs.claimed == 'true'
         env:
-          WECHAT_APK_CACHE_DIR: ${{ steps.selected-candidate.outputs.cache_dir }}
+          CANDIDATE_APK_CACHE_DIR: ${{ steps.selected-candidate.outputs.cache_dir }}
         run: |
           set -euo pipefail
           expected_sha256="$(jq -r .identity.apkSha256 compatibility-report/candidate-report.json)"
-          python3 - <<'PYDOWNLOAD'
+          python3 - <<'PYCACHE'
           import json, os
           from pathlib import Path
-          from scripts.ci.candidate_selection import revalidate_candidate_download
-          report = json.loads(Path('compatibility-report/candidate-report.json').read_text())
-          revalidate_candidate_download(report, Path(os.environ['WECHAT_APK_CACHE_DIR']))
-          PYDOWNLOAD
+          from scripts.ci.candidate_selection import cache_candidate_inputs
+          root = Path('compatibility-report')
+          report = json.loads((root / 'candidate-report.json').read_text())
+          cache_candidate_inputs(report, root, Path(os.environ['CANDIDATE_APK_CACHE_DIR']))
+          PYCACHE
           cd "$CONTROLLER_ROOT"
           python3 -m scripts.ci.codex_adaptation --app-id "$APP_ID" prepare \
             --repository "$GITHUB_WORKSPACE" \
             --report "$GITHUB_WORKSPACE/compatibility-report/candidate-report.json" \
-            --apk "$GITHUB_WORKSPACE/$WECHAT_APK_CACHE_DIR/$expected_sha256.apk" \
+            --apk "$GITHUB_WORKSPACE/$CANDIDATE_APK_CACHE_DIR/$expected_sha256.apk" \
             --directory "$CODEX_TASK_DIR"
+
+      - name: Preserve exact candidate APKs before model execution
+        if: steps.claim.outputs.claimed == 'true' && steps.candidate-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ steps.selected-candidate.outputs.cache_dir }}
+          key: ${{ steps.selected-candidate.outputs.cache_key }}
 
       - name: Restore candidate checkpoint and session handoff
         id: restore-checkpoint

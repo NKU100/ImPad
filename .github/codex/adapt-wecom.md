@@ -6,24 +6,24 @@ grouped regression is rerun after adaptation.
 
 When the candidate report contains `runtimeFailure`, inspect its referenced raw
 captures under `work/analysis/`. Static matching succeeded, but independent
-replay proved the resolved behavior wrong; static success alone cannot close
-this task.
+replay proved a behavior mismatch. Explain why the selected plan failed in
+the running app before changing it.
 
-Inspect the candidate's actual tablet and local login behavior, including caller
-paths and callbacks. Add a new immutable WeCom rule and strategy only when the
-shared catalog cannot resolve the behavior. Register it additively through
-`RuleCatalog`; do not change existing WeCom rule IDs, queries, required targets,
-strategies, or runtime behavior. Keep WeCom acceptance records unchanged. Do not
-recreate deprecated profile or `targets.json` files; those files are absent from
-the current tree.
+Inspect the candidate's tablet and local login behavior, including caller
+paths and callbacks. Follow `WeComSemanticRules.catalog` through the shared
+resolver, loader binding, and strategy. Preserve the complete ordered plan
+for `device_type`, `app_pad`, and `service_pad` and the accepted WeCom
+behaviors. Add a distinct recognizer or strategy only when the evidence
+requires it. Never select by version, APK hash, or obfuscated names.
 
-Use `acceptance.propose_forward_binding` with the validated acceptance snapshot.
-If the candidate is not newer than all accepted records, stop for routing
-review. Keep every selected historical behavior group passing the shared checker.
-Add focused DEX and behavior tests; preserve all existing regression tests.
+Add focused DEX and behavior tests for correct and misleading matches.
+Preserve all existing tests. Run `impad-build` without arguments and, when a
+ReDroid task is attached, check the local login entry and stable QR page
+on that device. Never log in or scan a QR code. Keep every selected historical
+group passing the shared checker.
 
 Do not create profiles, edit checkers/workflows, force a selected result, change
 runtime acceptance, or write acceptance records. The outer controller rechecks
-candidate identity, forward routing, regression, module fingerprint, and runtime
+candidate identity, complete plan, regression, module fingerprint, and runtime
 evidence. Leave changes uncommitted and summarize the observed APK behavior and
 exact changed files in the task adaptation summary.

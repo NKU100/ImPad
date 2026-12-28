@@ -8,6 +8,18 @@ from scripts.ci.codex_adaptation import validate_paths
 
 
 class AppPolicyTest(unittest.TestCase):
+    def test_adaptation_prompts_target_the_active_semantic_catalogs_and_complete_plans(self):
+        for app_id, catalog, roles in (
+                ('wechat', 'WeChatSemanticRules.catalog', ('inner', 'tablet', 'login')),
+                ('wecom', 'WeComSemanticRules.catalog', ('device_type', 'app_pad', 'service_pad')),
+                ('qq', 'QqSemanticRules.catalog', ('device_type',))):
+            with self.subTest(app_id=app_id):
+                prompt = Path(get_policy(app_id).adaptation_prompt).read_text()
+                self.assertIn(catalog, prompt)
+                for role in roles:
+                    self.assertIn(f'`{role}`', prompt)
+                self.assertNotIn('acceptance.propose_forward_binding', prompt)
+
     def test_registered_app_policies_have_no_legacy_mode_or_targets_path(self):
         self.assertEqual(set(POLICIES), {"wechat", "qq", "wecom"})
         for app_id in ("wechat", "qq", "wecom"):

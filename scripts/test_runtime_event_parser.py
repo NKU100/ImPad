@@ -12,7 +12,7 @@ from unittest.mock import patch
 from scripts.ci.apps.qq import packet_capture, request_protocol
 from scripts.ci import redroid_app_smoke
 from scripts.ci import candidate_selection, runtime_task
-from scripts.testdata.runtime_replay import (prepare_candidate_bundle, qq_packet,
+from scripts.testdata.runtime_replay import (prepare_candidate_bundle, qq_packet, replay_rejection_handoff,
     synthetic_qq_lifecycle_lines)
 
 
@@ -179,6 +179,8 @@ class RuntimeEventParserTest(unittest.TestCase):
             with patch.object(packet_capture, 'observer_source_digest', return_value=observer):
                 files = runtime_task.verify_runtime_rejection(report, output, candidate, module)
                 self.assertIn('apps/qq/events-enabled.jsonl', files)
+                selected = replay_rejection_handoff(Path(candidate['_root']) / 'candidate-report.json', output, report)
+                self.assertEqual(candidate['expectedExecutionSha256'], selected['selection']['executionSha256'])
                 invalid_baseline = json.loads(json.dumps(report['requestIdentityEvidence']))
                 invalid_baseline['disabled']['frames'][0]['packetAppId'] = 20
                 self.assertFalse(runtime_policy.validate_request_evidence(

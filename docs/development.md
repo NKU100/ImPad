@@ -1,16 +1,18 @@
 # 开发与兼容性维护
 
-本地构建使用项目 Gradle Wrapper、JDK 21 和 Android SDK。提交审查前可运行与本轮交付相同的 Kotlin 检查及 Python 流水线测试：
+本地构建使用项目 Gradle Wrapper、JDK 21 和 Android SDK。提交审查前运行 Kotlin 检查及 Python 流水线测试。
 
 ```sh
-./gradlew --no-daemon :compat-core:test :compat-rules:test :compat-checker:test :app:testDebugUnitTest :app:assembleDebug :app:verifyModuleMetadata
+./gradlew --no-daemon :compat-core:test :compat-rules:test :compat-checker:test :app:testDebugUnitTest :app:testReleaseUnitTest :app:assembleDebug :app:verifyModuleMetadata
 python3 -m unittest discover -s scripts -p 'test_*.py'
 actionlint .github/workflows/*.yml
 ```
 
-macOS 不提供仓库锁定的 Linux QQ DexKit native fixture。macOS 上因此无法完成的 QQ native fixture 测试必须记为未验证，不能通过伪造操作系统、改 skip 或把失败算作通过；Linux fixture 结果应由 Linux runner 单独记录。
+完整的 `:compat-rules:test` 依赖项目锁定的 Linux DexKit 原生库。macOS 可以运行其余 Gradle 任务，原生规则用例需在已准备依赖的 Linux 环境单独执行并记录。Python 测试也有平台相关用例，报告结果时应区分通过和跳过。
 
-## 当前三应用验收身份
+## 三应用历史基线验收
+
+当前归档以[微信](../compatibility/wechat/acceptance-v2.json)、[QQ](../compatibility/qq/acceptance-v2.json)和[企业微信](../compatibility/wecom/acceptance-v2.json)各自的验收表为准。以下记录仅对应所列历史构建。
 
 微信 8.0.69 / 3040、QQ 9.3.1 / 14378、企业微信 5.0.8 / 70675 已使用同一份 GitHub 构建 APK 完成独立 ARM64 ReDroid 验收。完整行为、候选 APK 身份、tooling 与限制见[已验证版本与范围](support.md)和[三应用运行验证记录](validation/runtime-feature-matching-final.md)。
 
@@ -60,7 +62,14 @@ Gradle 构建失败分类要求失败 task 与已知编译、签名或 APK 创�
 
 ## 指定 APK 的候选检查
 
-完整 `verify` 或 `adapt` 使用 GitHub Actions 中的 **Check WeChat compatibility**、**Check QQ compatibility** 或 **Check WeCom compatibility** 对应应用入口，再选择 `operation`。可填写精确 HTTPS APK 或 XAPK 下载直链 `apk_url`；留空时由该应用策略发现候选。手动 URL 允许第三方公共 HTTPS 下载源及查询参数；每次重定向都检查 HTTPS 和公共目标地址。自动发现仍限定官方来源。下载及 XAPK 解包均有 1.5 GB 上限；分包不合并、不重签，所有 APK 由共享检查器核对官方证书、包名、版本及 ABI。候选保存外层下载哈希与每个 APK 的哈希，独立验收整体安装并复核已安装分包哈希，不回退到自动发现的最新版本。可选的 `module_run_id` 和 `module_artifact` 仅用于 `verify`，留空时使用默认构建。`verify` 执行共享静态检查、固定代表回归和独立运行 gate，不启动模型、不创建 PR、不写正式验收表。`adapt` 仅在需要新规则时进入隔离适配；新规则使用新的不可变 ID 和临时路由，之后回到同一验证入口及完整 gate。GitHub Actions workflow dispatch 是生产级运行验收入口，本地候选检查不能代替它。
+在 GitHub Actions 中选择 **Check WeChat compatibility**、**Check QQ compatibility** 或 **Check WeCom compatibility**，再选择 `operation`。
+
+- `verify` 执行共享静态检查、分组回归和独立运行验收。它不启动模型、创建 PR 或写正式验收表。可用 `module_run_id` 和 `module_artifact` 指定模块，留空时使用默认构建。
+- `adapt` 仅对尚未登记的精确 APK 输入启动隔离适配。静态检查必须给出结构化不兼容报告。若静态结果为 `SELECTED`，则必须有独立运行验收的 `RUNTIME_INCOMPATIBLE` 结论，并在模型启动前根据原始证据复核。下载失败、运行环境异常、超时或证据缺失不能触发运行失败适配。修改后重新走静态检查、分组回归和独立运行验收。恢复细节见[自动适配的 Goal 与检查点](ci/goal-checkpoints.md)。
+
+`apk_url` 可以填写精确 APK 或 XAPK 的公共 HTTPS 直链，支持第三方来源和查询参数。每次重定向都检查 HTTPS 和公共目标地址。留空时，自动发现仅使用官方来源。有所有者新反馈和可用检查点时，适配任务优先复查检查点指定的输入。
+
+下载和 XAPK 解包各有 1.5 GB 上限。所有分包保持原始签名，由共享检查器核对官方证书、包名、版本和 ABI。候选保存外层下载哈希与每个 APK 的哈希。独立验收整体安装并复核已安装分包哈希，不会换成最新版本。GitHub Actions 的完整运行验收与本地静态检查分别记录。
 
 本地可用共享候选准备器检查指定 URL 并生成候选报告：
 
@@ -72,13 +81,13 @@ python3 -m scripts.ci.candidate_selection \
   --directory work/candidates/qq
 ```
 
-将 `qq` 换成 `wecom` 或 `wechat` 时，使用对应应用的官方 URL。此命令按显式候选调用共享准备/规则检查路径并保存产物；它不执行固定代表回归、Android 模块构建、独立运行验收或登记。不得把候选报告单独当作兼容性通过。
+将 `qq` 换成 `wecom` 或 `wechat` 时，使用对应应用的下载 URL。此命令生成候选报告，不执行分组回归、Android 模块构建、独立运行验收或登记。
 
 ## 有界回归与身份
 
 `python3 -m scripts.ci.static_regression --app-id qq`、`--app-id wecom` 和 `--app-id wechat` 分别从对应的 `acceptance-v2.json` 选取最多三个历史行为组。`--all-apps` 为三款应用执行同样的检查。选样按完整 APK 输入去重，组内先用哈希匹配的缓存包，缓存缺失时依次尝试原始下载。每组用实际取得的第一份原包及其验收记录执行一次静态检查。原包全部不可用时记录该组跳过。检查器、规则或验收归档出错时回归失败。详情见输出目录下的 `results.json`。
 
-三个应用的运行规则、路由和策略随模块源码构建。运行时不加载 acceptance 表，也不使用其作为按 APK SHA 或历史 descriptor 准入的清单。Acceptance 只供固定静态回归和证据索引使用；所有应用的正式运行均使用共享规则解析、身份验证和策略绑定。
+三个应用通过 `SemanticAppCatalogs.forApp` 选择各自的语义规则目录。规则和策略随模块源码构建。运行时依据当前启动代码解析完整计划，校验包身份并绑定策略。验收表用于 CI 回归、验收复用和证据索引，模块启动时不加载它。
 
 ## 构建签名
 
@@ -92,10 +101,12 @@ python3 -m scripts.ci.candidate_selection \
 
 ## 运行日志
 
-- `NO_COMPATIBLE_RULE`、目标缺失或多解：检查精确 APK 身份、路由结果、规则目录和完整目标唯一性诊断。
-- `CODE_INPUT_UNAVAILABLE`：必需 APK/split 代码输入不可读时模块失败关闭，不安装业务 Hook。
-- 微信在 Tinker ready 后读取活动 ClassLoader 的 DEX 路径。当前支持包私有目录 `tinker/patch-*/dex/tinker_classN.apk` 的单个合并代码归档；存在多个活动归档或必需输入不可读时失败关闭，不按磁盘上最新的补丁目录猜测。
-- 活动合并归档替代原 APK/split 作为微信规则的 DEX 搜索输入，已安装包的官方签名和身份仍独立校验。补丁内容哈希参与解析缓存和安装前后的一致性检查，避免补丁更新后复用旧描述符。
-- 缓存命中只复用绑定了 APK/split、活动代码、规则、路由、策略和解析器版本的解析结果；完整成功仍须检查 Hook 安装日志及实际登录入口。
+按同一进程、同一启动顺序核对以下事件。
+
+1. 微信和企业微信记录 `tinker_ready`，QQ 在 `:MSF` 进程记录 `qfix_ready`。微信在 Tinker 设置实际 loader 后、执行 `createInlineFence` 前安装 `inner`、`tablet`、`login` 三个 Hook，后续通过 `onBaseContextAttached` 监视启动代次。
+2. `rule-runtime event=semantic_plan protocolVersion=2` 给出完整计划、`executionSha256`、`cacheHit` 和 `attempts`。检查[启动快照和计划缓存](development/semantic-runtime-cache.md)时要同时核对已安装 APK、分包和活动 loader 的有序代码输入。
+3. `rule-runtime event=hook_installed protocolVersion=2` 给出进程、Hook 数量、策略、快照和执行摘要。执行摘要应与计划事件相同。安装成功后还需验证微信、企微的登录入口和二维码页面，或 QQ 的自然请求对照。
+
+QQ 和企微的 `semantic plan rejected` 表示解析器未选出唯一完整计划。`semantic installation failed` 后的原因可用于区分输入、方法绑定和注册错误。看到 `startup inputs changed repeatedly` 表示两次尝试后仍未完成安装。微信早期入口会记录 `wechat-early-after installation rejected` 或 `wechat-early-after phase=failed`。出现 `RESTART_REQUIRED` 时要重启目标进程，不在原进程内切换计划。
 
 无账号运行验收不证明真实账号登录、服务端接受或双设备会话共存。Tinker readiness 观测不等于完整热补丁还原与匹配；QQ socket FD handoff 也未覆盖。

@@ -324,10 +324,22 @@ class FakeClient:
 
 
 class GoalTest(unittest.TestCase):
+    def test_astra_uses_the_compatible_cli_without_changing_default_adaptation(self):
+        from scripts.ci.codex_adaptation import codex_cli_version, model_settings
+
+        with patch.dict(os.environ, {'IMPAD_CODEX_MODEL': '', 'IMPAD_CODEX_EFFORT': ''}):
+            self.assertEqual(('gpt-6-luna', 'xhigh'), model_settings())
+        self.assertEqual('0.162.0-alpha.17.2', codex_cli_version('gpt-6-luna'))
+        self.assertEqual('0.162.0-alpha.17.2', codex_cli_version('gpt-6.2-sol'))
+        self.assertEqual('0.180.0-alpha.5.1', codex_cli_version('gpt-6.3-astra'))
+
     def test_model_settings_apply_to_new_and_resumed_threads(self):
-        for native_thread in (None, 'thread-1'):
-            with self.subTest(native_thread=native_thread), tempfile.TemporaryDirectory() as root, \
-                    patch.dict(os.environ, {'IMPAD_CODEX_MODEL': 'gpt-6.2-sol', 'IMPAD_CODEX_EFFORT': 'high'}), \
+        for model, effort, native_thread in (
+            ('gpt-6.2-sol', 'high', None), ('gpt-6.2-sol', 'high', 'thread-1'),
+            ('gpt-6.3-astra', 'xhigh', None), ('gpt-6.3-astra', 'xhigh', 'thread-1'),
+        ):
+            with self.subTest(model=model, native_thread=native_thread), tempfile.TemporaryDirectory() as root, \
+                    patch.dict(os.environ, {'IMPAD_CODEX_MODEL': model, 'IMPAD_CODEX_EFFORT': effort}), \
                     patch('scripts.ci.codex_goal.persist_turn'), patch('scripts.ci.codex_goal.verify'):
                 client = FakeClient('complete')
                 original = client.request
@@ -342,10 +354,10 @@ class GoalTest(unittest.TestCase):
                 self.assertEqual('verified', run_goal(client, Path(root), 'adapt', {'nativeThreadId': native_thread}))
                 calls = dict(client.calls)
                 thread = calls['thread/resume' if native_thread else 'thread/start']
-                self.assertEqual('gpt-6.2-sol', thread['model'])
-                self.assertEqual('high', thread['config']['model_reasoning_effort'])
-                self.assertEqual('gpt-6.2-sol', calls['turn/start']['model'])
-                self.assertEqual('high', calls['turn/start']['effort'])
+                self.assertEqual(model, thread['model'])
+                self.assertEqual(effort, thread['config']['model_reasoning_effort'])
+                self.assertEqual(model, calls['turn/start']['model'])
+                self.assertEqual(effort, calls['turn/start']['effort'])
 
     def exercise(self, statuses, failures=()):
         client = FakeClient()
