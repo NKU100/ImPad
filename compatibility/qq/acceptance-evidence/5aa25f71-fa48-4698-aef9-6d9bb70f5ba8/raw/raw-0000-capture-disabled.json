@@ -1,0 +1,25 @@
+{
+  "contract": "QQ_SSO_REQUEST_IDENTITY_V1",
+  "captureKind": "KERNEL_SOCKET_REQUEST_IDENTITY_V1",
+  "frames": [
+    {
+      "command": "trpc.o3.ecdh_access.EcdhAccess.SsoEstablishShareKey",
+      "packetAppId": 537413087,
+      "sequence": 28439,
+      "firstObservedMonotonicNs": 256049496955
+    }
+  ],
+  "captureHealthy": true,
+  "errors": [],
+  "kernelDrops": 0,
+  "partialStreams": 0,
+  "ownershipVerified": true,
+  "owners": [
+    {
+      "pid": 1942,
+      "uid": 10089,
+      "started": 25318,
+      "inode": 91707
+    }
+  ]
+}

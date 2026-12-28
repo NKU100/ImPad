@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "recordId": "5aa25f71-fa48-4698-aef9-6d9bb70f5ba8",
+  "files": [
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/static-check.json",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/static-report.json",
+      "sha256": "cf385064ca9e0e31937b9c8c1ec80716bf61b6251eb144ea621207748a2b3acf"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/results.json",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/regression-report.json",
+      "sha256": "f00cbe4731b12de7239970b0b478c0c013438bf0c049f71154ee8a96950191d2"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/evidence/smoke-report.json",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/runtime-report.json",
+      "sha256": "b91f2f1c787585efb24a6ac4b3213405514e8a8c9aa3d887843b19dc44fe4e65"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/capture-disabled.json",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0000-capture-disabled.json",
+      "sha256": "5f2d30a0d0a5ab9b06671ffaf976f7ab5fe70c2a801fca1b473db63c421a3321"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/capture-enabled.json",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0001-capture-enabled.json",
+      "sha256": "c43a409c16eb2173a5feb00e38407776cf80c705ab06daff2f0d70b4e37ebf98"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/collector-disabled.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0002-collector-disabled.txt",
+      "sha256": "e0f1dce9b5553a0366e88534a35ca31b0d6ad10da5656e63984a454e666f8570"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/collector-enabled.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0003-collector-enabled.txt",
+      "sha256": "ae88553a91de7d2f151ee6dbe01ad783bb47fb0cda48704922a139c1bcbd68b5"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/events-disabled.jsonl",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0004-events-disabled.jsonl",
+      "sha256": "1cd46e18e35469b533f187aea806627dc2e2c17ead760f089b65344ef9021541"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/events-enabled.jsonl",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0005-events-enabled.jsonl",
+      "sha256": "7fc87306d71ac0832c45c457f400347bb28237908af8dc37f4eadfc42d307775"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/logcat-disabled.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0006-logcat-disabled.txt",
+      "sha256": "a31ffc108fdbef9dacd2ea39724e7b62034f63ed5bdaa3eee964f56142d02ee3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/logcat-enabled.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0007-logcat-enabled.txt",
+      "sha256": "3de839a064588d15643bf56d1603f20ff7786c4476723eeab602dac439898446"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-click.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0008-login-click.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready-activity.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0009-login-ready-activity.txt",
+      "sha256": "10bff4d2342cb78bbbc9e880ec4fa502e17cce4f5e8cb21b85cf1eb712cd5751"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready-current-activity.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0010-login-ready-current-activity.txt",
+      "sha256": "cb8013a02b57543bc99712b7210db090872634817bfecef9d49a2fc6ad5760ca"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready-current-dump.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0011-login-ready-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready-current.png",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0012-login-ready-current.png",
+      "sha256": "c53b01f77e0c558c00282c3d9f8f2ec70ec90344acb5c1a1439bf5bbe9f9d0ef"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready-current.xml",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0013-login-ready-current.xml",
+      "sha256": "1dd17f6ef707afb8e597fac20badd2aaed0d5f3db28008a67a3da142f79a6178"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready-dump.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0014-login-ready-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready.png",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0015-login-ready.png",
+      "sha256": "c53b01f77e0c558c00282c3d9f8f2ec70ec90344acb5c1a1439bf5bbe9f9d0ef"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/login-ready.xml",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0016-login-ready.xml",
+      "sha256": "1dd17f6ef707afb8e597fac20badd2aaed0d5f3db28008a67a3da142f79a6178"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-current-activity.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0017-manager-current-activity.txt",
+      "sha256": "df152a5d68d94e4cf773c263ed9f5f7368bacb696f90f78970741df1ed4a18c7"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-current-dump.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0018-manager-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-current-ocr.tsv",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0019-manager-current-ocr.tsv",
+      "sha256": "5709a01cd9e7d219ba5c56ce1fd6290e571bf4326fb5b32897e7a9a7772965c3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-current.png",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0020-manager-current.png",
+      "sha256": "a1e330c97d7ddc3bb060ff7e1ab1f0b04d6a851ae6b35eb7ea229295fca3752e"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-current.xml",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0021-manager-current.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-enable-requested-activity.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0022-manager-enable-requested-activity.txt",
+      "sha256": "568fb1cd04f1d9e3ac5e4e647db87fc9ef54dad0893749f7dcdd1c89598f3505"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-enable-requested-dump.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0023-manager-enable-requested-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-enable-requested.png",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0024-manager-enable-requested.png",
+      "sha256": "c6d993c0948e0f80afa9bdac5de79e1e6a181e8d2021e1d46d381b71da871ab0"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-enable-requested.xml",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0025-manager-enable-requested.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/manager-module-state.json",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0026-manager-module-state.json",
+      "sha256": "501a11c33ad8759cbd2d539b4078deee8e930fff335dec7af5cd14066acf72a5"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/evidence/runtime-smoke/apps/qq/processes-enabled.txt",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/raw-0027-processes-enabled.txt",
+      "sha256": "3ea2f120b42ae688b6144b49768e26a7bf308d32c6624c15f704dab993e8d1e6"
+    },
+    {
+      "sourcePath": "/home/runner/work/ImPad/ImPad/runtime-result/inputs/regression/97a41db1a09165297a779e6b71de43465f52344df0aa174ba616f197762943b8.json",
+      "path": "compatibility/qq/acceptance-evidence/5aa25f71-fa48-4698-aef9-6d9bb70f5ba8/raw/group-static-0000-97a41db1a09165297a779e6b71de43465f52344df0aa174ba616f197762943b8.json",
+      "sha256": "56f614dedae9b86ecec728d34aacdf1b3c9803e8c218e8481b27734885930397"
+    }
+  ]
+}
