@@ -310,13 +310,11 @@ jobs:
           python3 - <<'PY'
           import os
           from pathlib import Path
-          from scripts.ci.codex_adaptation import codex_cli_version, model_settings
+          from scripts.ci.codex_adaptation import model_settings
           from scripts.ci.discover_latest_wechat import append_github_output
 
           model, effort = model_settings()
-          append_github_output(Path(os.environ['GITHUB_OUTPUT']), {
-              'model': model, 'effort': effort, 'cli_version': codex_cli_version(model),
-          })
+          append_github_output(Path(os.environ['GITHUB_OUTPUT']), {'model': model, 'effort': effort})
           PY
 
       - name: Match the latest APK to the unfinished adaptation
@@ -422,11 +420,9 @@ jobs:
 
       - name: Install pinned Codex CLI, JADX and DexSQL
         if: steps.claim.outputs.claimed == 'true'
-        env:
-          CODEX_CLI_VERSION: ${{ steps.controller.outputs.cli_version }}
         run: |
           set -euo pipefail
-          npm install --global "@openai/codex@${CODEX_CLI_VERSION:?}"
+          npm install --global --ignore-scripts @openai/codex@0.180.0-alpha.5.1
           codex --version
           npm install --prefix "$CONTROLLER_ROOT" --ignore-scripts @actions/artifact@6.3.1
           sudo apt-get update

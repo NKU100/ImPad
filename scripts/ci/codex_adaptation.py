@@ -25,13 +25,8 @@ from scripts.ci.semantic_regression_baseline import load_verified_regression_poo
 from scripts.ci.apk_inputs import resolve_apk_inputs
 
 
-MODEL = "gpt-6-luna"
+MODEL = "gpt-6.3-astra"
 REASONING = "xhigh"
-
-
-def codex_cli_version(model):
-    # The older CLI lists Astra but its first turn can fail with model_not_found.
-    return "0.180.0-alpha.5.1" if model == "gpt-6.3-astra" else "0.162.0-alpha.17.2"
 
 
 def model_settings():

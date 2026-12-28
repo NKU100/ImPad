@@ -14,7 +14,7 @@ on:
           - verify
           - adapt
       model:
-        description: Codex model for adaptation (empty uses gpt-6-luna)
+        description: Codex model for adaptation (empty uses gpt-6.3-astra)
         type: string
         default: ''
       effort:
