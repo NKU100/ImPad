@@ -1,0 +1,3952 @@
+{
+  "appId": "wechat",
+  "status": "RUNTIME_SMOKE_VERIFIED",
+  "evidenceDirectory": "/home/runner/work/ImPad/ImPad/work/runtime-smoke/apps/wechat",
+  "input": {
+    "schemaVersion": 2,
+    "appId": "wechat",
+    "status": "PREPARED",
+    "identity": {
+      "packageName": "com.tencent.mm",
+      "versionName": "8.0.81",
+      "versionCode": 3240,
+      "abi": "arm64-v8a",
+      "apkSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+      "signerSha256": "0fe4ff85c215918396dadc7cd8ce6963339af33d37751a56e54c7206b63a3c7c"
+    },
+    "sourceUrl": "https://dldir1v6.qq.com/weixin/android/weixin8081android3240_0x28005131_arm64_1.apk",
+    "apkFiles": [
+      {
+        "path": "apk-inputs/0-9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef.apk",
+        "role": "base",
+        "sha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef"
+      }
+    ],
+    "ruleCatalog": {
+      "schemaVersion": 2,
+      "appId": "wechat",
+      "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+      "contractId": "wechat_tablet_login",
+      "contractRevision": 2,
+      "requiredRoles": [
+        "inner",
+        "login",
+        "tablet"
+      ],
+      "recognizerIds": [
+        "wechat_tablet_login_structures"
+      ],
+      "strategies": [
+        {
+          "id": "wechat_tablet_login_callbacks",
+          "revision": 2,
+          "roles": [
+            {
+              "role": "inner",
+              "phase": "AFTER",
+              "configuration": {
+                "policy": "cache_true_after"
+              }
+            },
+            {
+              "role": "tablet",
+              "phase": "AFTER",
+              "configuration": {
+                "policy": "outside_chat_true"
+              }
+            },
+            {
+              "role": "login",
+              "phase": "AFTER",
+              "configuration": {
+                "policy": "show_hidden_login_view"
+              }
+            }
+          ]
+        }
+      ],
+      "versionHints": []
+    },
+    "snapshot": {
+      "protocolVersion": 1,
+      "readyLoaderId": "loader-0",
+      "loaders": [
+        {
+          "id": "loader-0",
+          "parentId": null,
+          "delegation": "PARENT_FIRST",
+          "dexSha256": [
+            "27edb72991ef44047c2ac0bb66023eef7f7e1d936b37e9aafc88fef2b7debcd8",
+            "3d346d962b7d061a571a3842221a0c9392699c5f4d680ae2944c989b65f1cf64",
+            "f7b727c842d76668aaf682934135161b646aa2b3435b74e006d38c225bf24459",
+            "c218899310c53e0549838edd439c4215de911183803120602375c04dcbc46dc8",
+            "f78563d57f50894ba2abd2ba065f9fc1d93aca609bfba80c844313a038a7fc54",
+            "cca89d3dd1b9ad01a2101237da13f92db79a52ef890a0238025aa6d18777f41c",
+            "f62d7ed7d4a840b588d7529fd2f599ba17380e6a5ea5a6d1ae3632bfcecd834e",
+            "20fe600efb31de675bdcbb0adea4fe15a590dd4e7b7a05c5efb45bbbdcb5a9d7",
+            "7762add76edef32016445d5f59bc5c160770beaa9b90b033e1f299a0c82cc6e2",
+            "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904",
+            "eff1ccdd82f53ac7f880f203d1d200429630a49cc4ea6c32335dc25b476ea27d",
+            "f8bb03ddba9d2ae5fb2ec5160ec08a2c29a7c3f5248844a601bd742060449d5c",
+            "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f",
+            "3a285ea9c0ae934a849de8b9efb7ab4a4e797b9bf63d58c5336720dff0fa64d7",
+            "405a57f0ee3323861e456afc03444cf9dfff321b8bc0ad67058ea670ed4a9361",
+            "447b768c7e00ffbb406c34fd9acb65e42ece50e7e12fe6395be36b334b56fd41",
+            "4a5fcad8a3501ca1e677612a18e7c89462ae5ce52d1c9ac3028228603a91fdef",
+            "5f57649516c227cb8ead6c005f749c51b6046b5fd614eb44d7a7c942fa314328"
+          ]
+        }
+      ],
+      "archives": [
+        {
+          "loaderId": "loader-0",
+          "containerIndex": 0,
+          "kind": "ZIP",
+          "containerSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+          "dexSha256": [
+            "27edb72991ef44047c2ac0bb66023eef7f7e1d936b37e9aafc88fef2b7debcd8",
+            "3d346d962b7d061a571a3842221a0c9392699c5f4d680ae2944c989b65f1cf64",
+            "f7b727c842d76668aaf682934135161b646aa2b3435b74e006d38c225bf24459",
+            "c218899310c53e0549838edd439c4215de911183803120602375c04dcbc46dc8",
+            "f78563d57f50894ba2abd2ba065f9fc1d93aca609bfba80c844313a038a7fc54",
+            "cca89d3dd1b9ad01a2101237da13f92db79a52ef890a0238025aa6d18777f41c",
+            "f62d7ed7d4a840b588d7529fd2f599ba17380e6a5ea5a6d1ae3632bfcecd834e",
+            "20fe600efb31de675bdcbb0adea4fe15a590dd4e7b7a05c5efb45bbbdcb5a9d7",
+            "7762add76edef32016445d5f59bc5c160770beaa9b90b033e1f299a0c82cc6e2",
+            "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904",
+            "eff1ccdd82f53ac7f880f203d1d200429630a49cc4ea6c32335dc25b476ea27d",
+            "f8bb03ddba9d2ae5fb2ec5160ec08a2c29a7c3f5248844a601bd742060449d5c",
+            "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f",
+            "3a285ea9c0ae934a849de8b9efb7ab4a4e797b9bf63d58c5336720dff0fa64d7",
+            "405a57f0ee3323861e456afc03444cf9dfff321b8bc0ad67058ea670ed4a9361",
+            "447b768c7e00ffbb406c34fd9acb65e42ece50e7e12fe6395be36b334b56fd41",
+            "4a5fcad8a3501ca1e677612a18e7c89462ae5ce52d1c9ac3028228603a91fdef",
+            "5f57649516c227cb8ead6c005f749c51b6046b5fd614eb44d7a7c942fa314328"
+          ]
+        }
+      ],
+      "contentSha256": "f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7"
+    },
+    "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+    "recognition": {
+      "appId": "wechat",
+      "evaluatedRecognizerIds": [
+        "wechat_tablet_login_structures"
+      ],
+      "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622"
+    },
+    "recognitionSha256": "925951e940e64164fa15c66dc0cb89a95dab6d8a58c908ebb6d8322a8ca76953",
+    "staticReport": "static-check.json",
+    "staticReportSha256": "a4c31c824f9ce67eb1032e4b13a1e87efef619d12d985ff5de47a71c2f743866",
+    "expectedPlan": {
+      "snapshotSha256": "f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7",
+      "contractId": "wechat_tablet_login",
+      "contractRevision": 2,
+      "strategyId": "wechat_tablet_login_callbacks",
+      "strategyRevision": 2,
+      "hooks": [
+        {
+          "role": "inner",
+          "descriptor": "Lcom/tencent/mm/ui/vk;->b(Li06/w0;)Z",
+          "shape": {
+            "parameters": [
+              "i06.w0"
+            ],
+            "returnType": "boolean",
+            "isStatic": true
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 12,
+            "dexSha256": "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f"
+          },
+          "phase": "AFTER",
+          "configuration": {
+            "policy": "cache_true_after",
+            "cacheField": "Lcom/tencent/mm/ui/vk;->g:Ljava/lang/Boolean;",
+            "monitorField": "Lcom/tencent/mm/ui/vk;->f:Ljava/lang/Object;"
+          }
+        },
+        {
+          "role": "tablet",
+          "descriptor": "Lcom/tencent/mm/ui/vk;->C()Z",
+          "shape": {
+            "parameters": [],
+            "returnType": "boolean",
+            "isStatic": true
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 12,
+            "dexSha256": "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f"
+          },
+          "phase": "AFTER",
+          "configuration": {
+            "policy": "outside_chat_true"
+          }
+        },
+        {
+          "role": "login",
+          "descriptor": "Lid1/k0;->b(Landroid/view/View;Landroidx/lifecycle/y;Ljava/lang/Runnable;)V",
+          "shape": {
+            "parameters": [
+              "android.view.View",
+              "androidx.lifecycle.y",
+              "java.lang.Runnable"
+            ],
+            "returnType": "void",
+            "isStatic": false
+          },
+          "source": {
+            "loaderId": "loader-0",
+            "dexIndex": 9,
+            "dexSha256": "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904"
+          },
+          "phase": "AFTER",
+          "configuration": {
+            "policy": "show_hidden_login_view"
+          }
+        }
+      ],
+      "schemaVersion": 1
+    },
+    "expectedExecutionSha256": "e66a3b5065b45c2fd3cdbb30dd8d441f775c465a947a5a370ccb40062b484a17",
+    "sourceArchiveSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+    "module": {
+      "schemaVersion": 2,
+      "apkPath": "/home/runner/work/ImPad/ImPad/work/runtime-smoke/module/app-debug.apk",
+      "sha256": "f0c301cc409dc5bb0f7aefc7c768f81867dc160bf61e5700eb7752b72bb4d936",
+      "sourceCommit": "f1d8166bac527dbd646f53c4b080f1cd06ba44d3",
+      "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+      "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+      "recognition": {
+        "appId": "wechat",
+        "evaluatedRecognizerIds": [
+          "wechat_tablet_login_structures"
+        ],
+        "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622"
+      },
+      "recognitionSha256": "925951e940e64164fa15c66dc0cb89a95dab6d8a58c908ebb6d8322a8ca76953",
+      "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+      "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+      "fingerprintFileSha256": "b3f1ddf9613cf946512c90f138b0988633b5162c5feafdc552c17c6e3bc50c49",
+      "fingerprint": {
+        "schemaVersion": 1,
+        "ruleSources": [
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/DexKitRuntimeLoader.kt",
+            "sha256": "29611159aa4afdf8b088e81a539878c4df0244aaeb82291d503f0a3815a8860f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/EffectiveCodeRuleSession.kt",
+            "sha256": "45ab580ae80f018a855d4a8102c12f79f276a319b42adc39eecd8ba40e68fc76"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt",
+            "sha256": "39b0580823460b834029c6114754ed7584625783f21996f5f97368b865644c3a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleExecutionFingerprint.kt",
+            "sha256": "60efc3061c933f64a844af26d91ca36129d1cbf85fe586e34b6c7ed9a749a3cc"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleSession.kt",
+            "sha256": "81f7212732ebde1bbfa00a09ca0388668159082245ac075a1ed19ba9a5aabb99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticAppCatalogs.kt",
+            "sha256": "500ab51f7c55494c6d6334043099bac76d64cef8fd7ce2daab0e0b1ff53d8bdd"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticRuleResolver.kt",
+            "sha256": "9b5f512d77eacfb73d6c8804de86f9e1a613df054561b641645fa706db454b71"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SharedRuleResolver.kt",
+            "sha256": "b055c8f2587e166236b60a1f19674cbb0bfb1c1d94a555fec66281cd96057746"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/StartupCodeSnapshot.kt",
+            "sha256": "09cf9c8eef9a83e75241fe50450e3f2a51a8820b76792a1f4ec95659cfbeae5d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqDeviceTypeRule.kt",
+            "sha256": "9b22591173e2667ccbe0b014f56cd18c0819e2458cbb3678eac9e8e8ae7d0ce5"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqSemanticRules.kt",
+            "sha256": "8ebb83c05db7aa02028c5698a16f1b2e8078e66dc6952651dd40fd73ea597a99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatCachedBooleanReturn.kt",
+            "sha256": "f40617a9b2f20aba4807e42c7c26cf2781a01235c9764d7d08a6dbcee9c8ba03"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatInnerContract.kt",
+            "sha256": "555095258b18a570cbbccd7f3641043920b019efdc531fe505e33d8d04d6f76a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatLoginControlFlow.kt",
+            "sha256": "10715bb86e411f74eb0b1394df8dd47a8a43a949adbddf3c0747e2f698fb20ff"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatSemanticRules.kt",
+            "sha256": "33bc1d9077bf134847640a464da3eb6accc5d7693256749961d657a7ce21958d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletCacheField.kt",
+            "sha256": "7f5d4d0ae7c531a302b528a80051262af7580b2b35966afa16b337bf9c00fa6c"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule.kt",
+            "sha256": "47a69a881aac201b2a71f51758e8fbc11c6647c3f0752776243d3d15d1a2048f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule002.kt",
+            "sha256": "dc2787bfa8a72cd443cf4e242ea212555e4f690bdcfcdc8e5a8b1876d16c4220"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule003.kt",
+            "sha256": "11c95f701a2e36252b88414de4edfa6d080c131a7f896c083c8abd1ea6db794e"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule004.kt",
+            "sha256": "5fd2079eba8daaa1d071fbb1115973ac5f3044e56f3dec22eb708c74920d1b65"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletMonitor.kt",
+            "sha256": "4781d219ae2ce52d19a306e84557e37f21f1609388a888a8ab1a1e1e59d54d8f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComLocalRule.kt",
+            "sha256": "288b39ea735651c23d5b2a6be1069f52760ae5b83aa215fb8f65dce67dc36892"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComSemanticRules.kt",
+            "sha256": "7ab5745a9c7a5ee0695d39bb9287e20f618f0d175e4d72c2d98ce7d291521c37"
+          }
+        ],
+        "resolverSources": [
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlan.kt",
+            "sha256": "96d58d839de876ff6065719198db637685434e66346b5090c3439242b6053bb9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlanSelector.kt",
+            "sha256": "37b04dc695c0e043d48878cd9d363b1537463264d5ed5ac29df81623969a8802"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleModels.kt",
+            "sha256": "4d2246c41bb4e16f3ec67105f62e59e27e344ea98950aae86b788eae49019ea9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleSelector.kt",
+            "sha256": "8b258f7caa22e06a9fd9752b10fa1b8a257a3a33c0ab98f5569761907ab2ae00"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/VersionRouter.kt",
+            "sha256": "c430fcb23f4498324cc6b34f822f7c4429aa718a017a5512ce33eae72db726d5"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeArchiveManifest.kt",
+            "sha256": "731e8a09e5c72fb8c6177cc89eb3c8fdbb773f387d261b0eca881f39a20709a2"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeSnapshot.kt",
+            "sha256": "a14a609555b2122f2debcfccc1e1c38cc3a13bbc20bd00a2498d422bcc0be551"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+            "sha256": "0d38555ca3ca0fbc0290ca9f8e316d0f5f1011b1939813a2ef5b3239124f4169"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt",
+            "sha256": "b034e88ea243fee02a6726a5fc2a3a5c372866d4cb3017d736c015bf91d21ef8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+            "sha256": "fa4d4887c826b7cd746dd3e29e1602c486bfa7aedf408d149233fe5470339a19"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+            "sha256": "4bc4d0473c414cecce9f4d8056bc08563e04af5b5bd9d34056bf7d3434b14ad6"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+            "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/CachedSemanticPlan.kt",
+            "sha256": "dcaa94442a546a6b6806409dca85b19c3cbadd540e4f6f9e4731e34130e655be"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/DexKitNativeLibraryVerifier.kt",
+            "sha256": "cb6379dc5d6bdc35d57c5b33da12886d7795f20390bd010b3aa17893a291641b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/FilePlanCache.kt",
+            "sha256": "f3d147bccbd011a4a83838fea3ba588311cc27664aa744447c7d0a0a9c24ed23"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+            "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt",
+            "sha256": "f51c10c35e5a4388f0246699d16084d9e87082fec4648bfb4ba0495fd623ca9c"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/LibXposedHookRegistrar.kt",
+            "sha256": "5247072027379b1a0f6b16792c3d131b0bee61cf53e5f6f3cb256cbca2168c28"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/PostAttachClassLoaderBridge.kt",
+            "sha256": "6c0d3110b6d5a915353cb903812157c56b791a02807217d0728f38aae8769cf2"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+            "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanBinder.kt",
+            "sha256": "4a7d61d4287a9ab1a8a1acb65cd605d0d0763bd95c9d773533ed0495c1f60526"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanCacheKey.kt",
+            "sha256": "c4c4910e9e8509db28cd39e52fc2b6a835503ae845eea0fce48cf5008db76a17"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeCoordinator.kt",
+            "sha256": "b6e32c228fc26fcfbd114e9d6a33261cc192157bef0b0a4ce72e2af69d916d7f"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeLog.kt",
+            "sha256": "ee29716a79aeb24393b5c09a3097beb169b78c6ce2c23c2eab3c14e80fe1ca7b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupCodeInputObserver.kt",
+            "sha256": "9d42ebd30a5781318190e912b672c14025b8bb1fa2df29bb52236ae66c3e19f1"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupLoaderLayoutReader.kt",
+            "sha256": "b96cc5ff041e47d09dab530bdfdc5c9cea1e9193b82b7a06fdeda4817c8883f7"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt",
+            "sha256": "a15a3ccc10f12c1f37c5b7bd70a52bd8f2b17adc82d43a45fb0451ae3205493e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TinkerClassLoaderBridge.kt",
+            "sha256": "97f4df7d151652c918fcf9b5512046e041012e8b103d87a2ad86ebfe27d10ddb"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyClassLoaderBridge.kt",
+            "sha256": "fb6a73b741290927ebafaa3c67fbaf7b89c7d8e0d7eb7f7a04e51e0076bb4b5d"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyRuntime.kt",
+            "sha256": "1e7a54c4489a77311c8433309b6e4c6f685ed3bd9a39392e2b457d33c9b3efe3"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatInnerAfter.kt",
+            "sha256": "ad031426e7dbffe9f99c80aa5edb2179bf7a9754fa3b85ce2fc064048e1c0d0c"
+          }
+        ],
+        "strategySources": [
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqAppAdapter.kt",
+            "sha256": "77625cbe144aab4304d1ed6b5d852a61833fb644d38e52a4aa76cdf786ca9aef"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqHookInstaller.kt",
+            "sha256": "03f5db2b105226c4e26b8582844d95b75ba6899fabd7f68aeb3b5ce691face6e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatAppAdapter.kt",
+            "sha256": "874eef77efbda6ab9fd108b7347a598aa2ff120bc7b281e47fed4a79193ab05b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookCallbacks.kt",
+            "sha256": "5ba227b1016d585df75201dc63ab8a2d326d6615d1b670307942bfeea0d13e58"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookInstaller.kt",
+            "sha256": "a30e23af3657f23552aa44d4a21bf57d565eec217698cb6c3d0464dbdcec9ccf"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComAppAdapter.kt",
+            "sha256": "a29efd92f537f785d697cbef30fda9e2f4860ba5d9dadcc496912539fdc63378"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookCallbacks.kt",
+            "sha256": "d990af74f58372cab1ef8c792a4ebc0d2007730d4c9f9401055db01905c9b948"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookInstaller.kt",
+            "sha256": "83527930250bafd6fdaa5c4c14212d3bf2643e8115daa50af96675340e24d149"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+            "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+            "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+            "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+          }
+        ],
+        "moduleSources": [
+          {
+            "path": ".github/actions/prepare-dexkit-system-deps/action.yml",
+            "sha256": "00a601597742af6d0ea2c07eb4e3af57cc5583f8000a01074bc7a4b9a41ddffe"
+          },
+          {
+            "path": ".github/workflows/runtime-validation.yml",
+            "sha256": "9afef8e8c207fe8db42dd17e3d5e67a41a8ff6185518371f0f62520a5b90c8d6"
+          },
+          {
+            "path": "app/build.gradle.kts",
+            "sha256": "53e56daa12265ecaaf841d55f7c313943ac41a5f9d2e191a4ad51fc7f0512070"
+          },
+          {
+            "path": "app/src/main/AndroidManifest.xml",
+            "sha256": "30eb31c5c6d8c287db17c068d5c6a7b891e7cb460b0f5063ddc11aeb6ac5530d"
+          },
+          {
+            "path": "app/src/main/assets/licenses/Apache-2.0.txt",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "path": "app/src/main/assets/licenses/DexKit-LGPL-3.0.txt",
+            "sha256": "ccf8a822bf4d4cbec96787bcf810b9d150afe858a2d407111df23d8f0fa2b65c"
+          },
+          {
+            "path": "app/src/main/assets/licenses/GPL-3.0.txt",
+            "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+          },
+          {
+            "path": "app/src/main/assets/licenses/ImPad-NOTICE.txt",
+            "sha256": "83f7c5f035def01b60233121f21286d45ca424fa66221b44283d85708de3418f"
+          },
+          {
+            "path": "app/src/main/assets/licenses/THIRD_PARTY_NOTICES.txt",
+            "sha256": "7e98e708e2c5a91bcb81020190fbc1462bdaf411ee7f7f6281671672e5b1648d"
+          },
+          {
+            "path": "app/src/main/assets/licenses/checker-qual-LICENSE.txt",
+            "sha256": "e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5"
+          },
+          {
+            "path": "app/src/main/assets/licenses/smali-dexlib2-LICENSE.txt",
+            "sha256": "29da1aadc6709dd25462efa679a659c74ca397ed69acb2d6094078eaa6d33c9e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+            "sha256": "0d38555ca3ca0fbc0290ca9f8e316d0f5f1011b1939813a2ef5b3239124f4169"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqAppAdapter.kt",
+            "sha256": "77625cbe144aab4304d1ed6b5d852a61833fb644d38e52a4aa76cdf786ca9aef"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqHookInstaller.kt",
+            "sha256": "03f5db2b105226c4e26b8582844d95b75ba6899fabd7f68aeb3b5ce691face6e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatAppAdapter.kt",
+            "sha256": "874eef77efbda6ab9fd108b7347a598aa2ff120bc7b281e47fed4a79193ab05b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookCallbacks.kt",
+            "sha256": "5ba227b1016d585df75201dc63ab8a2d326d6615d1b670307942bfeea0d13e58"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookInstaller.kt",
+            "sha256": "a30e23af3657f23552aa44d4a21bf57d565eec217698cb6c3d0464dbdcec9ccf"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComAppAdapter.kt",
+            "sha256": "a29efd92f537f785d697cbef30fda9e2f4860ba5d9dadcc496912539fdc63378"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookCallbacks.kt",
+            "sha256": "d990af74f58372cab1ef8c792a4ebc0d2007730d4c9f9401055db01905c9b948"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookInstaller.kt",
+            "sha256": "83527930250bafd6fdaa5c4c14212d3bf2643e8115daa50af96675340e24d149"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt",
+            "sha256": "b034e88ea243fee02a6726a5fc2a3a5c372866d4cb3017d736c015bf91d21ef8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+            "sha256": "fa4d4887c826b7cd746dd3e29e1602c486bfa7aedf408d149233fe5470339a19"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+            "sha256": "4bc4d0473c414cecce9f4d8056bc08563e04af5b5bd9d34056bf7d3434b14ad6"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+            "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/CachedSemanticPlan.kt",
+            "sha256": "dcaa94442a546a6b6806409dca85b19c3cbadd540e4f6f9e4731e34130e655be"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/DexKitNativeLibraryVerifier.kt",
+            "sha256": "cb6379dc5d6bdc35d57c5b33da12886d7795f20390bd010b3aa17893a291641b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/FilePlanCache.kt",
+            "sha256": "f3d147bccbd011a4a83838fea3ba588311cc27664aa744447c7d0a0a9c24ed23"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+            "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt",
+            "sha256": "f51c10c35e5a4388f0246699d16084d9e87082fec4648bfb4ba0495fd623ca9c"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/LibXposedHookRegistrar.kt",
+            "sha256": "5247072027379b1a0f6b16792c3d131b0bee61cf53e5f6f3cb256cbca2168c28"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/PostAttachClassLoaderBridge.kt",
+            "sha256": "6c0d3110b6d5a915353cb903812157c56b791a02807217d0728f38aae8769cf2"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+            "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanBinder.kt",
+            "sha256": "4a7d61d4287a9ab1a8a1acb65cd605d0d0763bd95c9d773533ed0495c1f60526"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanCacheKey.kt",
+            "sha256": "c4c4910e9e8509db28cd39e52fc2b6a835503ae845eea0fce48cf5008db76a17"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeCoordinator.kt",
+            "sha256": "b6e32c228fc26fcfbd114e9d6a33261cc192157bef0b0a4ce72e2af69d916d7f"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeLog.kt",
+            "sha256": "ee29716a79aeb24393b5c09a3097beb169b78c6ce2c23c2eab3c14e80fe1ca7b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupCodeInputObserver.kt",
+            "sha256": "9d42ebd30a5781318190e912b672c14025b8bb1fa2df29bb52236ae66c3e19f1"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupLoaderLayoutReader.kt",
+            "sha256": "b96cc5ff041e47d09dab530bdfdc5c9cea1e9193b82b7a06fdeda4817c8883f7"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt",
+            "sha256": "a15a3ccc10f12c1f37c5b7bd70a52bd8f2b17adc82d43a45fb0451ae3205493e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TinkerClassLoaderBridge.kt",
+            "sha256": "97f4df7d151652c918fcf9b5512046e041012e8b103d87a2ad86ebfe27d10ddb"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyClassLoaderBridge.kt",
+            "sha256": "fb6a73b741290927ebafaa3c67fbaf7b89c7d8e0d7eb7f7a04e51e0076bb4b5d"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyRuntime.kt",
+            "sha256": "1e7a54c4489a77311c8433309b6e4c6f685ed3bd9a39392e2b457d33c9b3efe3"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatInnerAfter.kt",
+            "sha256": "ad031426e7dbffe9f99c80aa5edb2179bf7a9754fa3b85ce2fc064048e1c0d0c"
+          },
+          {
+            "path": "app/src/main/res/values/strings.xml",
+            "sha256": "dc3363b6a1e1d7f4735c4335ced85158d2d15267c437eb2a2b5ebc3b2278d8fb"
+          },
+          {
+            "path": "app/src/main/resources/META-INF/xposed/java_init.list",
+            "sha256": "72bc500a62426d787dd5bcca3197d0eeab950f25a615d12cb26d0b8af0b70e55"
+          },
+          {
+            "path": "app/src/main/resources/META-INF/xposed/module.prop",
+            "sha256": "5edf6ee0bc30d6a16858937fe797c1f44a9b3cfceb2adb878d11f3675358d7aa"
+          },
+          {
+            "path": "app/src/main/resources/META-INF/xposed/scope.list",
+            "sha256": "27e870456f22a510ffa4394f3f4d7eb0762ee805481d7c6c15ea2a0cb2dd2d90"
+          },
+          {
+            "path": "app/src/release/keepRules/impad-module-entry.keep",
+            "sha256": "8c9f0c6d45df8798fad1dcf661b8f3c52fb6b763ea929ac2d855898f8fa604ff"
+          },
+          {
+            "path": "build.gradle.kts",
+            "sha256": "4613f9514b687ba856c751b86b46a770ead41cf92ccaa65c93e24ca893934058"
+          },
+          {
+            "path": "ci/__init__.py",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "ci/adapter.py",
+            "sha256": "91c11b4f117a69e6dac8c2a46a053352d473dd2fbada9e3c2497c98f3c2d18bf"
+          },
+          {
+            "path": "ci/apps/qq.json",
+            "sha256": "9d308e57742e24eab88eaad0fe0502919e5d865bcea2e37fabb3124d0cfbfe90"
+          },
+          {
+            "path": "ci/apps/wechat.json",
+            "sha256": "8a326a0c0867b6c4f223de01e42601ece834f7dea5d0266a232549f6a5227695"
+          },
+          {
+            "path": "ci/apps/wecom.json",
+            "sha256": "deeec7aef53b4c65f604532c8ac05b0d311116232f270c3281131791dfc5880d"
+          },
+          {
+            "path": "ci/impad.py",
+            "sha256": "80d41243ca236a940dfcd7d488dab4eeab4cf2f7cee0b28d00870fcd9f72a2a8"
+          },
+          {
+            "path": "ci/repair.py",
+            "sha256": "a340c9d6e6dd0fa9047519e4028087a6d0c163043f4f5063366c1b24714657a3"
+          },
+          {
+            "path": "compat-checker/build.gradle.kts",
+            "sha256": "1de8f45ff446cf4f15834312f5b1ed6c26c70c2b8be25afb4b69656f72b0b493"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/ApkIdentityInspector.kt",
+            "sha256": "35feb2586bc8141c5b2c17a19e3bcb424a8e24288ffbdc99172b9ea5d2de3628"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/Main.kt",
+            "sha256": "a862f0e39e9e900eca25411e399593f01e1c970a5bac87158b2d6424b4a8225e"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/RuleCheck.kt",
+            "sha256": "e969d339a8faf5003ef24865d00cbaf89a5403e78cda4108ce82f405fb388b4b"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/SemanticRuleCheck.kt",
+            "sha256": "3f4d2f51adefdc90ebd1128ac5adde7d0e965daa81f363426c4f1cad12f10185"
+          },
+          {
+            "path": "compat-core/build.gradle.kts",
+            "sha256": "aded3494d69e8c059974d7736f0151b7246898674ae170fd21bfa229c10c51ed"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/AppCompatibilityPolicy.kt",
+            "sha256": "909f120fe414c97416584b873c9b06fe034c0d497a92e2681f7565f690c47635"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/BuildIdentity.kt",
+            "sha256": "21c0d8a730a9bbd8a2805200075c81d77f99b7d0553508d47fdb1dcaa1bc74a7"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/qq/QqCompatibilityPolicy.kt",
+            "sha256": "d260477894319b2749171abae15902f523fa82cecc1c3a5a4801320ffc5b299f"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/wechat/WeChatCompatibilityPolicy.kt",
+            "sha256": "980d6645079cf3d772299b7f4cc70657cbc845d66573e0d9abb45a5ec523afa2"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/wecom/WeComCompatibilityPolicy.kt",
+            "sha256": "e6f811b3f356576998cb49f7e057f47852d46c6716cf62c19badef37a9456d5e"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeArchiveManifest.kt",
+            "sha256": "731e8a09e5c72fb8c6177cc89eb3c8fdbb773f387d261b0eca881f39a20709a2"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeSnapshot.kt",
+            "sha256": "a14a609555b2122f2debcfccc1e1c38cc3a13bbc20bd00a2498d422bcc0be551"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlan.kt",
+            "sha256": "96d58d839de876ff6065719198db637685434e66346b5090c3439242b6053bb9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlanSelector.kt",
+            "sha256": "37b04dc695c0e043d48878cd9d363b1537463264d5ed5ac29df81623969a8802"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleModels.kt",
+            "sha256": "4d2246c41bb4e16f3ec67105f62e59e27e344ea98950aae86b788eae49019ea9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleSelector.kt",
+            "sha256": "8b258f7caa22e06a9fd9752b10fa1b8a257a3a33c0ab98f5569761907ab2ae00"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/VersionRouter.kt",
+            "sha256": "c430fcb23f4498324cc6b34f822f7c4429aa718a017a5512ce33eae72db726d5"
+          },
+          {
+            "path": "compat-rules/build.gradle.kts",
+            "sha256": "c5928e22b425b54f3664d5fdc3073a19c52d23c7ea80829656086f9fbd9a02b5"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/DexKitRuntimeLoader.kt",
+            "sha256": "29611159aa4afdf8b088e81a539878c4df0244aaeb82291d503f0a3815a8860f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/EffectiveCodeRuleSession.kt",
+            "sha256": "45ab580ae80f018a855d4a8102c12f79f276a319b42adc39eecd8ba40e68fc76"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt",
+            "sha256": "39b0580823460b834029c6114754ed7584625783f21996f5f97368b865644c3a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleExecutionFingerprint.kt",
+            "sha256": "60efc3061c933f64a844af26d91ca36129d1cbf85fe586e34b6c7ed9a749a3cc"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleSession.kt",
+            "sha256": "81f7212732ebde1bbfa00a09ca0388668159082245ac075a1ed19ba9a5aabb99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticAppCatalogs.kt",
+            "sha256": "500ab51f7c55494c6d6334043099bac76d64cef8fd7ce2daab0e0b1ff53d8bdd"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticRuleResolver.kt",
+            "sha256": "9b5f512d77eacfb73d6c8804de86f9e1a613df054561b641645fa706db454b71"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SharedRuleResolver.kt",
+            "sha256": "b055c8f2587e166236b60a1f19674cbb0bfb1c1d94a555fec66281cd96057746"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/StartupCodeSnapshot.kt",
+            "sha256": "09cf9c8eef9a83e75241fe50450e3f2a51a8820b76792a1f4ec95659cfbeae5d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqDeviceTypeRule.kt",
+            "sha256": "9b22591173e2667ccbe0b014f56cd18c0819e2458cbb3678eac9e8e8ae7d0ce5"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqSemanticRules.kt",
+            "sha256": "8ebb83c05db7aa02028c5698a16f1b2e8078e66dc6952651dd40fd73ea597a99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatCachedBooleanReturn.kt",
+            "sha256": "f40617a9b2f20aba4807e42c7c26cf2781a01235c9764d7d08a6dbcee9c8ba03"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatInnerContract.kt",
+            "sha256": "555095258b18a570cbbccd7f3641043920b019efdc531fe505e33d8d04d6f76a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatLoginControlFlow.kt",
+            "sha256": "10715bb86e411f74eb0b1394df8dd47a8a43a949adbddf3c0747e2f698fb20ff"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatSemanticRules.kt",
+            "sha256": "33bc1d9077bf134847640a464da3eb6accc5d7693256749961d657a7ce21958d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletCacheField.kt",
+            "sha256": "7f5d4d0ae7c531a302b528a80051262af7580b2b35966afa16b337bf9c00fa6c"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule.kt",
+            "sha256": "47a69a881aac201b2a71f51758e8fbc11c6647c3f0752776243d3d15d1a2048f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule002.kt",
+            "sha256": "dc2787bfa8a72cd443cf4e242ea212555e4f690bdcfcdc8e5a8b1876d16c4220"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule003.kt",
+            "sha256": "11c95f701a2e36252b88414de4edfa6d080c131a7f896c083c8abd1ea6db794e"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule004.kt",
+            "sha256": "5fd2079eba8daaa1d071fbb1115973ac5f3044e56f3dec22eb708c74920d1b65"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletMonitor.kt",
+            "sha256": "4781d219ae2ce52d19a306e84557e37f21f1609388a888a8ab1a1e1e59d54d8f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComLocalRule.kt",
+            "sha256": "288b39ea735651c23d5b2a6be1069f52760ae5b83aa215fb8f65dce67dc36892"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComSemanticRules.kt",
+            "sha256": "7ab5745a9c7a5ee0695d39bb9287e20f618f0d175e4d72c2d98ce7d291521c37"
+          },
+          {
+            "path": "gradle.properties",
+            "sha256": "4d6836d882d47b13a95255251968e4c977479d218f0dd064b6127b53788750fa"
+          },
+          {
+            "path": "gradle/dexkit-lock.json",
+            "sha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac"
+          },
+          {
+            "path": "gradle/libs.versions.toml",
+            "sha256": "3e1782e868c9c4776f4cb480053c4dad6381f4bb5f32bb621ad28234199419ba"
+          },
+          {
+            "path": "gradle/wrapper/gradle-wrapper.properties",
+            "sha256": "6b01eb188212a3949043b3cf292e0709eb22e9316536873637f5dca2dec689a3"
+          },
+          {
+            "path": "scripts/ci/acceptance.py",
+            "sha256": "3a15087d5e43a8ae4d3d917e15bb49321fa771ce05a16b412dd35644f14829cb"
+          },
+          {
+            "path": "scripts/ci/acceptance_reuse.py",
+            "sha256": "177ba6b35569e5a2bd2cb544180a1c916b2388e624314514a2d767be68e0888e"
+          },
+          {
+            "path": "scripts/ci/adaptation_checkpoint.py",
+            "sha256": "4d104313e1cd4be2b981615fdcf442788375cb3fa614cae2b0027f8089b366fe"
+          },
+          {
+            "path": "scripts/ci/adaptation_summary.py",
+            "sha256": "9f78ab408ae4ad0843b7a95e75e2dc847929163cc185adad482a29bab856d96e"
+          },
+          {
+            "path": "scripts/ci/adb-device.sh",
+            "sha256": "a5f5538bccc8d847301a17bcfe6346491b8d42886247c9353991d3c66e0ea1f8"
+          },
+          {
+            "path": "scripts/ci/adb_relay.py",
+            "sha256": "c92f9741fd02852f93270bd0115cfa2c3185114e6c3972b58ab72e3dab41b652"
+          },
+          {
+            "path": "scripts/ci/adb_relay_client.py",
+            "sha256": "9ad2a8fa140024df41551199f0145487269ae3781091c4c04369bb63ebf156e5"
+          },
+          {
+            "path": "scripts/ci/apk_inputs.py",
+            "sha256": "1e9ea4e81192bcb18d21317a2c28a80194263177dd9f4b982ae7a3c994663b0d"
+          },
+          {
+            "path": "scripts/ci/app_policy.py",
+            "sha256": "56bcc83eff0333c1d9f4bedb5bf85c9e2d6f1695d9192267bd65b8a2d196d87e"
+          },
+          {
+            "path": "scripts/ci/apps/__init__.py",
+            "sha256": "95c0ae09069a9efbc7053bfd64cb69cb41453f7c5c987fd630adecd498983361"
+          },
+          {
+            "path": "scripts/ci/apps/qq/__init__.py",
+            "sha256": "50365caf91f8d449468c8e5eb611a76adc00a592ef4bfd88834a79677d941b0d"
+          },
+          {
+            "path": "scripts/ci/apps/qq/discovery_policy.py",
+            "sha256": "93d01547050553e72ff04427bf5163a4b8bb080b2087ab03ab3571a9dbfa00b9"
+          },
+          {
+            "path": "scripts/ci/apps/qq/download_policy.py",
+            "sha256": "d8f9fd3f5ff0274f9b2b1580801ba8bd720c615737c11dac838a58ce67f91c24"
+          },
+          {
+            "path": "scripts/ci/apps/qq/download_routes.py",
+            "sha256": "a8e00b1c4760af026893fc9ca01909a12e4cd7ce6f9da1cf30fd9b6babe9957f"
+          },
+          {
+            "path": "scripts/ci/apps/qq/download_transport.py",
+            "sha256": "a6311cf67febf8528399532b60c7794fd2794c92892faa0f312d15bd7cc3ad8d"
+          },
+          {
+            "path": "scripts/ci/apps/qq/packet_capture.py",
+            "sha256": "53d959f279991a70b8eb547eac574a80663c41478c46177903aae074bcaf819e"
+          },
+          {
+            "path": "scripts/ci/apps/qq/prepare_probe.py",
+            "sha256": "82c5d93594b19f3881755589b5b28ec685336194b4ca2cd45f143c131c850821"
+          },
+          {
+            "path": "scripts/ci/apps/qq/probe/collector.c",
+            "sha256": "de76cf4c3c34aa8a2bc3a1371d5873ed8ff8a8d87d9dd759ad8e40dc6fd584c4"
+          },
+          {
+            "path": "scripts/ci/apps/qq/request_protocol.py",
+            "sha256": "18be00ccb137af7dc410dbcea41b7baab017dadd6330f16d2e2b62fbd81e228f"
+          },
+          {
+            "path": "scripts/ci/apps/qq/runtime_policy.py",
+            "sha256": "143a3b06bca84570f896acc5b953ede87a98b9b26f8ea24d3939f357c117d508"
+          },
+          {
+            "path": "scripts/ci/apps/qq/runtime_probe.py",
+            "sha256": "2ea1a616ed5a47ac1c262039a7c6ebbb84cb2eff92212c07cf60e1a96d6aeedd"
+          },
+          {
+            "path": "scripts/ci/apps/wechat/__init__.py",
+            "sha256": "e5de67658b75c5b92956986ec11177f954593cb2deb2c68be448bd9461f6ea1a"
+          },
+          {
+            "path": "scripts/ci/apps/wechat/discovery_policy.py",
+            "sha256": "1eb8b656532c9c4aa0dad20fa3393c4acb2c35093d797aca236f9d501b727748"
+          },
+          {
+            "path": "scripts/ci/apps/wechat/runtime_policy.py",
+            "sha256": "a244c59780d7bd2f2d23e45084f481d3b01435c1e2b545c2be1ece527218865e"
+          },
+          {
+            "path": "scripts/ci/apps/wecom/__init__.py",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "scripts/ci/apps/wecom/discovery_policy.py",
+            "sha256": "93fa4e285b3a7effd0d6fd9551cff3c35950c69b16e562cf2d8275314625303c"
+          },
+          {
+            "path": "scripts/ci/apps/wecom/runtime_policy.py",
+            "sha256": "8961780145c7c0baddad1633c3530de60291fbc1a4b62a7ad7cf2be495646cda"
+          },
+          {
+            "path": "scripts/ci/build_badge.py",
+            "sha256": "454abf21e1932a44d455cc38d7c77a82188fc4dcf54444b22bdacfd54faf5efa"
+          },
+          {
+            "path": "scripts/ci/build_module.sh",
+            "sha256": "8e0a8247339c438cd468b815be45d20b352dcaa5bfec5c03d208ab72d59341ee"
+          },
+          {
+            "path": "scripts/ci/candidate_selection.py",
+            "sha256": "797eec3a12852eb44e70ead36d669436e3f9f824afb67282fd2d11f1dd76725b"
+          },
+          {
+            "path": "scripts/ci/codex_adaptation.py",
+            "sha256": "875c7c9dc0d0f671a94e4973c89f3a6a76f9e7f82452971a75ac44615585ca13"
+          },
+          {
+            "path": "scripts/ci/codex_goal.py",
+            "sha256": "4c0ee1fff86053f5c7af2f67abbbf7b9376f69c2e6f630299e1e5725ebcb334d"
+          },
+          {
+            "path": "scripts/ci/codex_live.mjs",
+            "sha256": "2e4121e719137055575caff5aad33be559114f35ba615c43bd61c43238db23e7"
+          },
+          {
+            "path": "scripts/ci/codex_live_cli.mjs",
+            "sha256": "136264ae1372a9733d503f3b117a914b492a2275f3fddcdffdbbcaff043b985c"
+          },
+          {
+            "path": "scripts/ci/codex_observation.py",
+            "sha256": "c7e50bb7104c54041029b1bfdf77cc97dae041809658a1326bae36056c9f8b35"
+          },
+          {
+            "path": "scripts/ci/codex_sandbox.py",
+            "sha256": "b54aaca0ff39884a28c8a95819487237ab8f9479adcf3ebaad12146ac89f2a3e"
+          },
+          {
+            "path": "scripts/ci/codex_session_checkpoint.py",
+            "sha256": "fa6b757f5318aafae3e98b7cd39879c8ea67b5778cf061e75628411691d5cbe6"
+          },
+          {
+            "path": "scripts/ci/codex_task.py",
+            "sha256": "67ce9863b32434d57e44826c3b80e39b794b0b29d393b8dbaa00d4fba1854412"
+          },
+          {
+            "path": "scripts/ci/codex_trace.py",
+            "sha256": "f3f2e38c69d3773348b86aa07443d645af1a969f5a1235cee155440e53087faa"
+          },
+          {
+            "path": "scripts/ci/compatibility_badge.py",
+            "sha256": "06bddd9b6ce6869df2735a4798a6145102c62384dd9ff90a5f9b93e17e90eff2"
+          },
+          {
+            "path": "scripts/ci/dex_descriptors.py",
+            "sha256": "07b0db9abbf2aedea2af5f3f05fd6c29ad0ff8f8a079fb4500b15c319f80ab11"
+          },
+          {
+            "path": "scripts/ci/discover_latest_wechat.py",
+            "sha256": "237b97204861ace9107089a92430c873699b0cd445015ce73db1ece8de475871"
+          },
+          {
+            "path": "scripts/ci/download_diagnostics.py",
+            "sha256": "f1a21be28847413b7d8c37f0c5552db4e1ef0c5f82829cf98b5ac85b169eb0ab"
+          },
+          {
+            "path": "scripts/ci/download_url.py",
+            "sha256": "fd7a6046ea72e2ffd01f3fe732ae2c6811ab5012171def762747b47b8aeaf535"
+          },
+          {
+            "path": "scripts/ci/effective_code_probe_report.py",
+            "sha256": "9002f87d3ac58eb0d212062241d6934f7fac37e797bfe5f3b158dfed82041dce"
+          },
+          {
+            "path": "scripts/ci/fetch_latest_wechat_apk.py",
+            "sha256": "1058d816fd39e7d1d4d52236e125de0ef748f977f122f467547ec61d3b47f224"
+          },
+          {
+            "path": "scripts/ci/framework.py",
+            "sha256": "5f6a7d411b0ac678b0a8e95588ff4f149402cc56bdccf915579732e5fb83d554"
+          },
+          {
+            "path": "scripts/ci/gradle_failure_evidence.init.gradle",
+            "sha256": "88751276e7716adadfbc98584c7cb934f281fb7cbff745df21f4e14e476eceef"
+          },
+          {
+            "path": "scripts/ci/grouped_static_regression.py",
+            "sha256": "52fbe951589b468798158a90bef5771898d2a6b84b4fb39eab26e3eb8793fcbf"
+          },
+          {
+            "path": "scripts/ci/host-build.sh",
+            "sha256": "fb7a50ab8cd4ec13e4db3bb16cd24529878c634b07acb1a2b63bd079c2dc639a"
+          },
+          {
+            "path": "scripts/ci/host-runtime.sh",
+            "sha256": "61e84ad192d55d35a4719f79d932ce3a775ed3ad10268b581daf0629aadbabb9"
+          },
+          {
+            "path": "scripts/ci/host_build.py",
+            "sha256": "6dfe1297a25bb868c699b752d90910d764d34a535cfc1b5f73f3d70041fda5b0"
+          },
+          {
+            "path": "scripts/ci/host_runtime.py",
+            "sha256": "6c8caf5d3d280ba9ec5215865ee9835f4f8f8da0ddcc87dd036dc9696fbbb14c"
+          },
+          {
+            "path": "scripts/ci/install_dexsql.py",
+            "sha256": "970a6331a3392cd3f572920a6ccdff670fc4aac599f73b0968effaeb554aef06"
+          },
+          {
+            "path": "scripts/ci/jadx-serial.sh",
+            "sha256": "60d2100e69a5fc975b2951692740f128c104b67affc6a279e8e229884df8b4b3"
+          },
+          {
+            "path": "scripts/ci/java-analysis.py",
+            "sha256": "e200728f5b69837982a029fffd485950823cea53c77c3171232bd3ae08c36816"
+          },
+          {
+            "path": "scripts/ci/prepare_arm64_sdk_host.sh",
+            "sha256": "c5a2dd943e015c74e38166f0e4c89f662e0daaeb5daff12719571f65e7971b3b"
+          },
+          {
+            "path": "scripts/ci/prepare_dexkit.py",
+            "sha256": "f6f0350415ca6e55c9cce8e7762e28d5aee99d3f93bad28f02c77043b7c8a1ba"
+          },
+          {
+            "path": "scripts/ci/prepare_dexkit_system_deps.py",
+            "sha256": "604cf1d6d12fab40084c9244d2eb5a2f2950a63a93417a837d74508779930de3"
+          },
+          {
+            "path": "scripts/ci/redroid_adaptation.py",
+            "sha256": "71f6411bfa1ea1546bf3a9a2bccfcb414da3fb469abdb856888d8ea842adb6cc"
+          },
+          {
+            "path": "scripts/ci/redroid_app_smoke.py",
+            "sha256": "6f9c40bee6cab5037d4619af3e767d510afe0461a8c06ea1cefd8c92df70c74f"
+          },
+          {
+            "path": "scripts/ci/redroid_environment_probe.py",
+            "sha256": "3958e09abaeaabdfeed1703f7a14088e2fef3c442eff71d21be88e64bad3da35"
+          },
+          {
+            "path": "scripts/ci/redroid_prepare_apps.py",
+            "sha256": "1324e48747cf22c7d853e4b4c1962f97cb74e6c53835fd583f09df3a55b5c352"
+          },
+          {
+            "path": "scripts/ci/redroid_ui_smoke.py",
+            "sha256": "ee374cd507b6595505f15a90f24c2663389334013179d00ea0b424927c9c1e31"
+          },
+          {
+            "path": "scripts/ci/register_official_acceptance.py",
+            "sha256": "9f7e15de28d270969cb54101dd04d4f9197fb515ae132dd2a802fda1ea1d9900"
+          },
+          {
+            "path": "scripts/ci/regression_groups.py",
+            "sha256": "64be44b6e5d78f48163ae63cdebd805a0de299dc0c01aa0aef48f7f44c654b96"
+          },
+          {
+            "path": "scripts/ci/run_unit_tests.py",
+            "sha256": "80085b84b9e59821aeda5e7bb1a5c07cdedd7cf793b9cde1ebd245aa9981cfdd"
+          },
+          {
+            "path": "scripts/ci/runtime_adaptation.py",
+            "sha256": "c845190a1740880d602f8d74df7968359617f51ab131847ebd3219ae95b8c641"
+          },
+          {
+            "path": "scripts/ci/runtime_smoke.py",
+            "sha256": "421be7b31718ca8ad8f396f86450ed81aec28f23208b089b46e72e4b8207181b"
+          },
+          {
+            "path": "scripts/ci/runtime_task.py",
+            "sha256": "42fe97505535f724c6ff7d717b1c7070fb1a2454dff1b52b243a00aabaa9f564"
+          },
+          {
+            "path": "scripts/ci/runtime_tooling_probe.py",
+            "sha256": "b8d72b4b3139269e56f574a8b476e10bffa0bf63c3fb4ad497aed2695f8ab80b"
+          },
+          {
+            "path": "scripts/ci/semantic_hook_evidence.py",
+            "sha256": "b2f5cfb448fde8834b4b17ee9b6d8f722428891726d2349b6185aa6e8c87c24d"
+          },
+          {
+            "path": "scripts/ci/semantic_protocol.py",
+            "sha256": "0865c79a9478d13e1e5b6a577f04566e507deb15101fdec1a619a44b59de6e9f"
+          },
+          {
+            "path": "scripts/ci/semantic_regression_baseline.py",
+            "sha256": "566ea61a45a82e816e48be6209158cd3f4d69593d3a7a4d17b71ac6c6feea0d1"
+          },
+          {
+            "path": "scripts/ci/semantic_runtime_events.py",
+            "sha256": "9c3f3012e25ba9d8e6d0d49a487fc0f37043b5a00ea578eda71de20c483a5d7f"
+          },
+          {
+            "path": "scripts/ci/semantic_validation.py",
+            "sha256": "d355051a34298facf9db473170d1b47e6aef659a21dc42536c62ffe345529754"
+          },
+          {
+            "path": "scripts/ci/stage_runtime_module.py",
+            "sha256": "0e30f7e10e38ee596933c1bd5cd7e71598b41bdf34c5b1cd0ebcc1781da2f9e9"
+          },
+          {
+            "path": "scripts/ci/static_regression.py",
+            "sha256": "61f806d0af60d13a833d3ebcf019dd8c759db627b282a326515af2e2d436ae38"
+          },
+          {
+            "path": "scripts/ci/write_candidate_failure_report.py",
+            "sha256": "51bb849181bc7e85738b05c10acbb78c71e4c34eeba0cda30c620e753999bfc0"
+          },
+          {
+            "path": "settings.gradle.kts",
+            "sha256": "a8c79bc3546a3b00ee4eb7eadf9fe7c5bbe03d6d002eea03348f5e5df431d201"
+          }
+        ],
+        "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+        "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+        "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+        "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+        "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+        "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+        "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+        "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+        "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+        "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd"
+      },
+      "dexkit": {
+        "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+        "ruleImplementationSha256": "de539c895c99ba7370f76dc573b72f839ac92e2a369329b06a85c56543e569ab",
+        "sharedResolverImplementationSha256": "7845442f16cbde12a84b05c56adbc9e4d0d726b0f8484a84db9adc9dda998133",
+        "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+        "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+        "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+        "dexkitNativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+        "dexkitPlatform": "linux-x86_64",
+        "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+        "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+        "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+        "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+        "strategyImplementationSha256": "0179dcbb074f219cc15b66986ed76db6bb63b0659837399430c69b31ef86cf89",
+        "cacheIdentitySha256": "458ae99e23e16af3c1efc84eb575cd049d1def2c1831c0b6932dc1a49802ed9f",
+        "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+        "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+        "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+        "fingerprintFileSha256": "b3f1ddf9613cf946512c90f138b0988633b5162c5feafdc552c17c6e3bc50c49"
+      }
+    },
+    "signerVerified": true,
+    "moduleIdentity": {
+      "schemaVersion": 2,
+      "apkPath": "/home/runner/work/ImPad/ImPad/work/runtime-smoke/module/app-debug.apk",
+      "sha256": "f0c301cc409dc5bb0f7aefc7c768f81867dc160bf61e5700eb7752b72bb4d936",
+      "sourceCommit": "f1d8166bac527dbd646f53c4b080f1cd06ba44d3",
+      "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+      "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+      "recognition": {
+        "appId": "wechat",
+        "evaluatedRecognizerIds": [
+          "wechat_tablet_login_structures"
+        ],
+        "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622"
+      },
+      "recognitionSha256": "925951e940e64164fa15c66dc0cb89a95dab6d8a58c908ebb6d8322a8ca76953",
+      "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+      "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+      "fingerprintFileSha256": "b3f1ddf9613cf946512c90f138b0988633b5162c5feafdc552c17c6e3bc50c49",
+      "fingerprint": {
+        "schemaVersion": 1,
+        "ruleSources": [
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/DexKitRuntimeLoader.kt",
+            "sha256": "29611159aa4afdf8b088e81a539878c4df0244aaeb82291d503f0a3815a8860f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/EffectiveCodeRuleSession.kt",
+            "sha256": "45ab580ae80f018a855d4a8102c12f79f276a319b42adc39eecd8ba40e68fc76"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt",
+            "sha256": "39b0580823460b834029c6114754ed7584625783f21996f5f97368b865644c3a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleExecutionFingerprint.kt",
+            "sha256": "60efc3061c933f64a844af26d91ca36129d1cbf85fe586e34b6c7ed9a749a3cc"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleSession.kt",
+            "sha256": "81f7212732ebde1bbfa00a09ca0388668159082245ac075a1ed19ba9a5aabb99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticAppCatalogs.kt",
+            "sha256": "500ab51f7c55494c6d6334043099bac76d64cef8fd7ce2daab0e0b1ff53d8bdd"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticRuleResolver.kt",
+            "sha256": "9b5f512d77eacfb73d6c8804de86f9e1a613df054561b641645fa706db454b71"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SharedRuleResolver.kt",
+            "sha256": "b055c8f2587e166236b60a1f19674cbb0bfb1c1d94a555fec66281cd96057746"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/StartupCodeSnapshot.kt",
+            "sha256": "09cf9c8eef9a83e75241fe50450e3f2a51a8820b76792a1f4ec95659cfbeae5d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqDeviceTypeRule.kt",
+            "sha256": "9b22591173e2667ccbe0b014f56cd18c0819e2458cbb3678eac9e8e8ae7d0ce5"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqSemanticRules.kt",
+            "sha256": "8ebb83c05db7aa02028c5698a16f1b2e8078e66dc6952651dd40fd73ea597a99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatCachedBooleanReturn.kt",
+            "sha256": "f40617a9b2f20aba4807e42c7c26cf2781a01235c9764d7d08a6dbcee9c8ba03"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatInnerContract.kt",
+            "sha256": "555095258b18a570cbbccd7f3641043920b019efdc531fe505e33d8d04d6f76a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatLoginControlFlow.kt",
+            "sha256": "10715bb86e411f74eb0b1394df8dd47a8a43a949adbddf3c0747e2f698fb20ff"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatSemanticRules.kt",
+            "sha256": "33bc1d9077bf134847640a464da3eb6accc5d7693256749961d657a7ce21958d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletCacheField.kt",
+            "sha256": "7f5d4d0ae7c531a302b528a80051262af7580b2b35966afa16b337bf9c00fa6c"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule.kt",
+            "sha256": "47a69a881aac201b2a71f51758e8fbc11c6647c3f0752776243d3d15d1a2048f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule002.kt",
+            "sha256": "dc2787bfa8a72cd443cf4e242ea212555e4f690bdcfcdc8e5a8b1876d16c4220"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule003.kt",
+            "sha256": "11c95f701a2e36252b88414de4edfa6d080c131a7f896c083c8abd1ea6db794e"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule004.kt",
+            "sha256": "5fd2079eba8daaa1d071fbb1115973ac5f3044e56f3dec22eb708c74920d1b65"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletMonitor.kt",
+            "sha256": "4781d219ae2ce52d19a306e84557e37f21f1609388a888a8ab1a1e1e59d54d8f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComLocalRule.kt",
+            "sha256": "288b39ea735651c23d5b2a6be1069f52760ae5b83aa215fb8f65dce67dc36892"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComSemanticRules.kt",
+            "sha256": "7ab5745a9c7a5ee0695d39bb9287e20f618f0d175e4d72c2d98ce7d291521c37"
+          }
+        ],
+        "resolverSources": [
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlan.kt",
+            "sha256": "96d58d839de876ff6065719198db637685434e66346b5090c3439242b6053bb9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlanSelector.kt",
+            "sha256": "37b04dc695c0e043d48878cd9d363b1537463264d5ed5ac29df81623969a8802"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleModels.kt",
+            "sha256": "4d2246c41bb4e16f3ec67105f62e59e27e344ea98950aae86b788eae49019ea9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleSelector.kt",
+            "sha256": "8b258f7caa22e06a9fd9752b10fa1b8a257a3a33c0ab98f5569761907ab2ae00"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/VersionRouter.kt",
+            "sha256": "c430fcb23f4498324cc6b34f822f7c4429aa718a017a5512ce33eae72db726d5"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeArchiveManifest.kt",
+            "sha256": "731e8a09e5c72fb8c6177cc89eb3c8fdbb773f387d261b0eca881f39a20709a2"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeSnapshot.kt",
+            "sha256": "a14a609555b2122f2debcfccc1e1c38cc3a13bbc20bd00a2498d422bcc0be551"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+            "sha256": "0d38555ca3ca0fbc0290ca9f8e316d0f5f1011b1939813a2ef5b3239124f4169"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt",
+            "sha256": "b034e88ea243fee02a6726a5fc2a3a5c372866d4cb3017d736c015bf91d21ef8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+            "sha256": "fa4d4887c826b7cd746dd3e29e1602c486bfa7aedf408d149233fe5470339a19"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+            "sha256": "4bc4d0473c414cecce9f4d8056bc08563e04af5b5bd9d34056bf7d3434b14ad6"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+            "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/CachedSemanticPlan.kt",
+            "sha256": "dcaa94442a546a6b6806409dca85b19c3cbadd540e4f6f9e4731e34130e655be"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/DexKitNativeLibraryVerifier.kt",
+            "sha256": "cb6379dc5d6bdc35d57c5b33da12886d7795f20390bd010b3aa17893a291641b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/FilePlanCache.kt",
+            "sha256": "f3d147bccbd011a4a83838fea3ba588311cc27664aa744447c7d0a0a9c24ed23"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+            "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt",
+            "sha256": "f51c10c35e5a4388f0246699d16084d9e87082fec4648bfb4ba0495fd623ca9c"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/LibXposedHookRegistrar.kt",
+            "sha256": "5247072027379b1a0f6b16792c3d131b0bee61cf53e5f6f3cb256cbca2168c28"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/PostAttachClassLoaderBridge.kt",
+            "sha256": "6c0d3110b6d5a915353cb903812157c56b791a02807217d0728f38aae8769cf2"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+            "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanBinder.kt",
+            "sha256": "4a7d61d4287a9ab1a8a1acb65cd605d0d0763bd95c9d773533ed0495c1f60526"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanCacheKey.kt",
+            "sha256": "c4c4910e9e8509db28cd39e52fc2b6a835503ae845eea0fce48cf5008db76a17"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeCoordinator.kt",
+            "sha256": "b6e32c228fc26fcfbd114e9d6a33261cc192157bef0b0a4ce72e2af69d916d7f"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeLog.kt",
+            "sha256": "ee29716a79aeb24393b5c09a3097beb169b78c6ce2c23c2eab3c14e80fe1ca7b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupCodeInputObserver.kt",
+            "sha256": "9d42ebd30a5781318190e912b672c14025b8bb1fa2df29bb52236ae66c3e19f1"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupLoaderLayoutReader.kt",
+            "sha256": "b96cc5ff041e47d09dab530bdfdc5c9cea1e9193b82b7a06fdeda4817c8883f7"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt",
+            "sha256": "a15a3ccc10f12c1f37c5b7bd70a52bd8f2b17adc82d43a45fb0451ae3205493e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TinkerClassLoaderBridge.kt",
+            "sha256": "97f4df7d151652c918fcf9b5512046e041012e8b103d87a2ad86ebfe27d10ddb"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyClassLoaderBridge.kt",
+            "sha256": "fb6a73b741290927ebafaa3c67fbaf7b89c7d8e0d7eb7f7a04e51e0076bb4b5d"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyRuntime.kt",
+            "sha256": "1e7a54c4489a77311c8433309b6e4c6f685ed3bd9a39392e2b457d33c9b3efe3"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatInnerAfter.kt",
+            "sha256": "ad031426e7dbffe9f99c80aa5edb2179bf7a9754fa3b85ce2fc064048e1c0d0c"
+          }
+        ],
+        "strategySources": [
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqAppAdapter.kt",
+            "sha256": "77625cbe144aab4304d1ed6b5d852a61833fb644d38e52a4aa76cdf786ca9aef"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqHookInstaller.kt",
+            "sha256": "03f5db2b105226c4e26b8582844d95b75ba6899fabd7f68aeb3b5ce691face6e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatAppAdapter.kt",
+            "sha256": "874eef77efbda6ab9fd108b7347a598aa2ff120bc7b281e47fed4a79193ab05b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookCallbacks.kt",
+            "sha256": "5ba227b1016d585df75201dc63ab8a2d326d6615d1b670307942bfeea0d13e58"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookInstaller.kt",
+            "sha256": "a30e23af3657f23552aa44d4a21bf57d565eec217698cb6c3d0464dbdcec9ccf"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComAppAdapter.kt",
+            "sha256": "a29efd92f537f785d697cbef30fda9e2f4860ba5d9dadcc496912539fdc63378"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookCallbacks.kt",
+            "sha256": "d990af74f58372cab1ef8c792a4ebc0d2007730d4c9f9401055db01905c9b948"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookInstaller.kt",
+            "sha256": "83527930250bafd6fdaa5c4c14212d3bf2643e8115daa50af96675340e24d149"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+            "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+            "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+            "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+          }
+        ],
+        "moduleSources": [
+          {
+            "path": ".github/actions/prepare-dexkit-system-deps/action.yml",
+            "sha256": "00a601597742af6d0ea2c07eb4e3af57cc5583f8000a01074bc7a4b9a41ddffe"
+          },
+          {
+            "path": ".github/workflows/runtime-validation.yml",
+            "sha256": "9afef8e8c207fe8db42dd17e3d5e67a41a8ff6185518371f0f62520a5b90c8d6"
+          },
+          {
+            "path": "app/build.gradle.kts",
+            "sha256": "53e56daa12265ecaaf841d55f7c313943ac41a5f9d2e191a4ad51fc7f0512070"
+          },
+          {
+            "path": "app/src/main/AndroidManifest.xml",
+            "sha256": "30eb31c5c6d8c287db17c068d5c6a7b891e7cb460b0f5063ddc11aeb6ac5530d"
+          },
+          {
+            "path": "app/src/main/assets/licenses/Apache-2.0.txt",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          {
+            "path": "app/src/main/assets/licenses/DexKit-LGPL-3.0.txt",
+            "sha256": "ccf8a822bf4d4cbec96787bcf810b9d150afe858a2d407111df23d8f0fa2b65c"
+          },
+          {
+            "path": "app/src/main/assets/licenses/GPL-3.0.txt",
+            "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+          },
+          {
+            "path": "app/src/main/assets/licenses/ImPad-NOTICE.txt",
+            "sha256": "83f7c5f035def01b60233121f21286d45ca424fa66221b44283d85708de3418f"
+          },
+          {
+            "path": "app/src/main/assets/licenses/THIRD_PARTY_NOTICES.txt",
+            "sha256": "7e98e708e2c5a91bcb81020190fbc1462bdaf411ee7f7f6281671672e5b1648d"
+          },
+          {
+            "path": "app/src/main/assets/licenses/checker-qual-LICENSE.txt",
+            "sha256": "e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5"
+          },
+          {
+            "path": "app/src/main/assets/licenses/smali-dexlib2-LICENSE.txt",
+            "sha256": "29da1aadc6709dd25462efa679a659c74ca397ed69acb2d6094078eaa6d33c9e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+            "sha256": "0d38555ca3ca0fbc0290ca9f8e316d0f5f1011b1939813a2ef5b3239124f4169"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqAppAdapter.kt",
+            "sha256": "77625cbe144aab4304d1ed6b5d852a61833fb644d38e52a4aa76cdf786ca9aef"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqHookInstaller.kt",
+            "sha256": "03f5db2b105226c4e26b8582844d95b75ba6899fabd7f68aeb3b5ce691face6e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatAppAdapter.kt",
+            "sha256": "874eef77efbda6ab9fd108b7347a598aa2ff120bc7b281e47fed4a79193ab05b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookCallbacks.kt",
+            "sha256": "5ba227b1016d585df75201dc63ab8a2d326d6615d1b670307942bfeea0d13e58"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookInstaller.kt",
+            "sha256": "a30e23af3657f23552aa44d4a21bf57d565eec217698cb6c3d0464dbdcec9ccf"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComAppAdapter.kt",
+            "sha256": "a29efd92f537f785d697cbef30fda9e2f4860ba5d9dadcc496912539fdc63378"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookCallbacks.kt",
+            "sha256": "d990af74f58372cab1ef8c792a4ebc0d2007730d4c9f9401055db01905c9b948"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookInstaller.kt",
+            "sha256": "83527930250bafd6fdaa5c4c14212d3bf2643e8115daa50af96675340e24d149"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt",
+            "sha256": "b034e88ea243fee02a6726a5fc2a3a5c372866d4cb3017d736c015bf91d21ef8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+            "sha256": "fa4d4887c826b7cd746dd3e29e1602c486bfa7aedf408d149233fe5470339a19"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+            "sha256": "4bc4d0473c414cecce9f4d8056bc08563e04af5b5bd9d34056bf7d3434b14ad6"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+            "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/CachedSemanticPlan.kt",
+            "sha256": "dcaa94442a546a6b6806409dca85b19c3cbadd540e4f6f9e4731e34130e655be"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/DexKitNativeLibraryVerifier.kt",
+            "sha256": "cb6379dc5d6bdc35d57c5b33da12886d7795f20390bd010b3aa17893a291641b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/FilePlanCache.kt",
+            "sha256": "f3d147bccbd011a4a83838fea3ba588311cc27664aa744447c7d0a0a9c24ed23"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+            "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt",
+            "sha256": "f51c10c35e5a4388f0246699d16084d9e87082fec4648bfb4ba0495fd623ca9c"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/LibXposedHookRegistrar.kt",
+            "sha256": "5247072027379b1a0f6b16792c3d131b0bee61cf53e5f6f3cb256cbca2168c28"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/PostAttachClassLoaderBridge.kt",
+            "sha256": "6c0d3110b6d5a915353cb903812157c56b791a02807217d0728f38aae8769cf2"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+            "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanBinder.kt",
+            "sha256": "4a7d61d4287a9ab1a8a1acb65cd605d0d0763bd95c9d773533ed0495c1f60526"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanCacheKey.kt",
+            "sha256": "c4c4910e9e8509db28cd39e52fc2b6a835503ae845eea0fce48cf5008db76a17"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeCoordinator.kt",
+            "sha256": "b6e32c228fc26fcfbd114e9d6a33261cc192157bef0b0a4ce72e2af69d916d7f"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeLog.kt",
+            "sha256": "ee29716a79aeb24393b5c09a3097beb169b78c6ce2c23c2eab3c14e80fe1ca7b"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupCodeInputObserver.kt",
+            "sha256": "9d42ebd30a5781318190e912b672c14025b8bb1fa2df29bb52236ae66c3e19f1"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupLoaderLayoutReader.kt",
+            "sha256": "b96cc5ff041e47d09dab530bdfdc5c9cea1e9193b82b7a06fdeda4817c8883f7"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt",
+            "sha256": "a15a3ccc10f12c1f37c5b7bd70a52bd8f2b17adc82d43a45fb0451ae3205493e"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TinkerClassLoaderBridge.kt",
+            "sha256": "97f4df7d151652c918fcf9b5512046e041012e8b103d87a2ad86ebfe27d10ddb"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyClassLoaderBridge.kt",
+            "sha256": "fb6a73b741290927ebafaa3c67fbaf7b89c7d8e0d7eb7f7a04e51e0076bb4b5d"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyRuntime.kt",
+            "sha256": "1e7a54c4489a77311c8433309b6e4c6f685ed3bd9a39392e2b457d33c9b3efe3"
+          },
+          {
+            "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatInnerAfter.kt",
+            "sha256": "ad031426e7dbffe9f99c80aa5edb2179bf7a9754fa3b85ce2fc064048e1c0d0c"
+          },
+          {
+            "path": "app/src/main/res/values/strings.xml",
+            "sha256": "dc3363b6a1e1d7f4735c4335ced85158d2d15267c437eb2a2b5ebc3b2278d8fb"
+          },
+          {
+            "path": "app/src/main/resources/META-INF/xposed/java_init.list",
+            "sha256": "72bc500a62426d787dd5bcca3197d0eeab950f25a615d12cb26d0b8af0b70e55"
+          },
+          {
+            "path": "app/src/main/resources/META-INF/xposed/module.prop",
+            "sha256": "5edf6ee0bc30d6a16858937fe797c1f44a9b3cfceb2adb878d11f3675358d7aa"
+          },
+          {
+            "path": "app/src/main/resources/META-INF/xposed/scope.list",
+            "sha256": "27e870456f22a510ffa4394f3f4d7eb0762ee805481d7c6c15ea2a0cb2dd2d90"
+          },
+          {
+            "path": "app/src/release/keepRules/impad-module-entry.keep",
+            "sha256": "8c9f0c6d45df8798fad1dcf661b8f3c52fb6b763ea929ac2d855898f8fa604ff"
+          },
+          {
+            "path": "build.gradle.kts",
+            "sha256": "4613f9514b687ba856c751b86b46a770ead41cf92ccaa65c93e24ca893934058"
+          },
+          {
+            "path": "ci/__init__.py",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "ci/adapter.py",
+            "sha256": "91c11b4f117a69e6dac8c2a46a053352d473dd2fbada9e3c2497c98f3c2d18bf"
+          },
+          {
+            "path": "ci/apps/qq.json",
+            "sha256": "9d308e57742e24eab88eaad0fe0502919e5d865bcea2e37fabb3124d0cfbfe90"
+          },
+          {
+            "path": "ci/apps/wechat.json",
+            "sha256": "8a326a0c0867b6c4f223de01e42601ece834f7dea5d0266a232549f6a5227695"
+          },
+          {
+            "path": "ci/apps/wecom.json",
+            "sha256": "deeec7aef53b4c65f604532c8ac05b0d311116232f270c3281131791dfc5880d"
+          },
+          {
+            "path": "ci/impad.py",
+            "sha256": "80d41243ca236a940dfcd7d488dab4eeab4cf2f7cee0b28d00870fcd9f72a2a8"
+          },
+          {
+            "path": "ci/repair.py",
+            "sha256": "a340c9d6e6dd0fa9047519e4028087a6d0c163043f4f5063366c1b24714657a3"
+          },
+          {
+            "path": "compat-checker/build.gradle.kts",
+            "sha256": "1de8f45ff446cf4f15834312f5b1ed6c26c70c2b8be25afb4b69656f72b0b493"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/ApkIdentityInspector.kt",
+            "sha256": "35feb2586bc8141c5b2c17a19e3bcb424a8e24288ffbdc99172b9ea5d2de3628"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/Main.kt",
+            "sha256": "a862f0e39e9e900eca25411e399593f01e1c970a5bac87158b2d6424b4a8225e"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/RuleCheck.kt",
+            "sha256": "e969d339a8faf5003ef24865d00cbaf89a5403e78cda4108ce82f405fb388b4b"
+          },
+          {
+            "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/SemanticRuleCheck.kt",
+            "sha256": "3f4d2f51adefdc90ebd1128ac5adde7d0e965daa81f363426c4f1cad12f10185"
+          },
+          {
+            "path": "compat-core/build.gradle.kts",
+            "sha256": "aded3494d69e8c059974d7736f0151b7246898674ae170fd21bfa229c10c51ed"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/AppCompatibilityPolicy.kt",
+            "sha256": "909f120fe414c97416584b873c9b06fe034c0d497a92e2681f7565f690c47635"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/BuildIdentity.kt",
+            "sha256": "21c0d8a730a9bbd8a2805200075c81d77f99b7d0553508d47fdb1dcaa1bc74a7"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/qq/QqCompatibilityPolicy.kt",
+            "sha256": "d260477894319b2749171abae15902f523fa82cecc1c3a5a4801320ffc5b299f"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/wechat/WeChatCompatibilityPolicy.kt",
+            "sha256": "980d6645079cf3d772299b7f4cc70657cbc845d66573e0d9abb45a5ec523afa2"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/wecom/WeComCompatibilityPolicy.kt",
+            "sha256": "e6f811b3f356576998cb49f7e057f47852d46c6716cf62c19badef37a9456d5e"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeArchiveManifest.kt",
+            "sha256": "731e8a09e5c72fb8c6177cc89eb3c8fdbb773f387d261b0eca881f39a20709a2"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeSnapshot.kt",
+            "sha256": "a14a609555b2122f2debcfccc1e1c38cc3a13bbc20bd00a2498d422bcc0be551"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlan.kt",
+            "sha256": "96d58d839de876ff6065719198db637685434e66346b5090c3439242b6053bb9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlanSelector.kt",
+            "sha256": "37b04dc695c0e043d48878cd9d363b1537463264d5ed5ac29df81623969a8802"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleModels.kt",
+            "sha256": "4d2246c41bb4e16f3ec67105f62e59e27e344ea98950aae86b788eae49019ea9"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleSelector.kt",
+            "sha256": "8b258f7caa22e06a9fd9752b10fa1b8a257a3a33c0ab98f5569761907ab2ae00"
+          },
+          {
+            "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/VersionRouter.kt",
+            "sha256": "c430fcb23f4498324cc6b34f822f7c4429aa718a017a5512ce33eae72db726d5"
+          },
+          {
+            "path": "compat-rules/build.gradle.kts",
+            "sha256": "c5928e22b425b54f3664d5fdc3073a19c52d23c7ea80829656086f9fbd9a02b5"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/DexKitRuntimeLoader.kt",
+            "sha256": "29611159aa4afdf8b088e81a539878c4df0244aaeb82291d503f0a3815a8860f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/EffectiveCodeRuleSession.kt",
+            "sha256": "45ab580ae80f018a855d4a8102c12f79f276a319b42adc39eecd8ba40e68fc76"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt",
+            "sha256": "39b0580823460b834029c6114754ed7584625783f21996f5f97368b865644c3a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleExecutionFingerprint.kt",
+            "sha256": "60efc3061c933f64a844af26d91ca36129d1cbf85fe586e34b6c7ed9a749a3cc"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleSession.kt",
+            "sha256": "81f7212732ebde1bbfa00a09ca0388668159082245ac075a1ed19ba9a5aabb99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticAppCatalogs.kt",
+            "sha256": "500ab51f7c55494c6d6334043099bac76d64cef8fd7ce2daab0e0b1ff53d8bdd"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticRuleResolver.kt",
+            "sha256": "9b5f512d77eacfb73d6c8804de86f9e1a613df054561b641645fa706db454b71"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SharedRuleResolver.kt",
+            "sha256": "b055c8f2587e166236b60a1f19674cbb0bfb1c1d94a555fec66281cd96057746"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/StartupCodeSnapshot.kt",
+            "sha256": "09cf9c8eef9a83e75241fe50450e3f2a51a8820b76792a1f4ec95659cfbeae5d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqDeviceTypeRule.kt",
+            "sha256": "9b22591173e2667ccbe0b014f56cd18c0819e2458cbb3678eac9e8e8ae7d0ce5"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqSemanticRules.kt",
+            "sha256": "8ebb83c05db7aa02028c5698a16f1b2e8078e66dc6952651dd40fd73ea597a99"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatCachedBooleanReturn.kt",
+            "sha256": "f40617a9b2f20aba4807e42c7c26cf2781a01235c9764d7d08a6dbcee9c8ba03"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatInnerContract.kt",
+            "sha256": "555095258b18a570cbbccd7f3641043920b019efdc531fe505e33d8d04d6f76a"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatLoginControlFlow.kt",
+            "sha256": "10715bb86e411f74eb0b1394df8dd47a8a43a949adbddf3c0747e2f698fb20ff"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatSemanticRules.kt",
+            "sha256": "33bc1d9077bf134847640a464da3eb6accc5d7693256749961d657a7ce21958d"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletCacheField.kt",
+            "sha256": "7f5d4d0ae7c531a302b528a80051262af7580b2b35966afa16b337bf9c00fa6c"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule.kt",
+            "sha256": "47a69a881aac201b2a71f51758e8fbc11c6647c3f0752776243d3d15d1a2048f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule002.kt",
+            "sha256": "dc2787bfa8a72cd443cf4e242ea212555e4f690bdcfcdc8e5a8b1876d16c4220"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule003.kt",
+            "sha256": "11c95f701a2e36252b88414de4edfa6d080c131a7f896c083c8abd1ea6db794e"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule004.kt",
+            "sha256": "5fd2079eba8daaa1d071fbb1115973ac5f3044e56f3dec22eb708c74920d1b65"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletMonitor.kt",
+            "sha256": "4781d219ae2ce52d19a306e84557e37f21f1609388a888a8ab1a1e1e59d54d8f"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComLocalRule.kt",
+            "sha256": "288b39ea735651c23d5b2a6be1069f52760ae5b83aa215fb8f65dce67dc36892"
+          },
+          {
+            "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComSemanticRules.kt",
+            "sha256": "7ab5745a9c7a5ee0695d39bb9287e20f618f0d175e4d72c2d98ce7d291521c37"
+          },
+          {
+            "path": "gradle.properties",
+            "sha256": "4d6836d882d47b13a95255251968e4c977479d218f0dd064b6127b53788750fa"
+          },
+          {
+            "path": "gradle/dexkit-lock.json",
+            "sha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac"
+          },
+          {
+            "path": "gradle/libs.versions.toml",
+            "sha256": "3e1782e868c9c4776f4cb480053c4dad6381f4bb5f32bb621ad28234199419ba"
+          },
+          {
+            "path": "gradle/wrapper/gradle-wrapper.properties",
+            "sha256": "6b01eb188212a3949043b3cf292e0709eb22e9316536873637f5dca2dec689a3"
+          },
+          {
+            "path": "scripts/ci/acceptance.py",
+            "sha256": "3a15087d5e43a8ae4d3d917e15bb49321fa771ce05a16b412dd35644f14829cb"
+          },
+          {
+            "path": "scripts/ci/acceptance_reuse.py",
+            "sha256": "177ba6b35569e5a2bd2cb544180a1c916b2388e624314514a2d767be68e0888e"
+          },
+          {
+            "path": "scripts/ci/adaptation_checkpoint.py",
+            "sha256": "4d104313e1cd4be2b981615fdcf442788375cb3fa614cae2b0027f8089b366fe"
+          },
+          {
+            "path": "scripts/ci/adaptation_summary.py",
+            "sha256": "9f78ab408ae4ad0843b7a95e75e2dc847929163cc185adad482a29bab856d96e"
+          },
+          {
+            "path": "scripts/ci/adb-device.sh",
+            "sha256": "a5f5538bccc8d847301a17bcfe6346491b8d42886247c9353991d3c66e0ea1f8"
+          },
+          {
+            "path": "scripts/ci/adb_relay.py",
+            "sha256": "c92f9741fd02852f93270bd0115cfa2c3185114e6c3972b58ab72e3dab41b652"
+          },
+          {
+            "path": "scripts/ci/adb_relay_client.py",
+            "sha256": "9ad2a8fa140024df41551199f0145487269ae3781091c4c04369bb63ebf156e5"
+          },
+          {
+            "path": "scripts/ci/apk_inputs.py",
+            "sha256": "1e9ea4e81192bcb18d21317a2c28a80194263177dd9f4b982ae7a3c994663b0d"
+          },
+          {
+            "path": "scripts/ci/app_policy.py",
+            "sha256": "56bcc83eff0333c1d9f4bedb5bf85c9e2d6f1695d9192267bd65b8a2d196d87e"
+          },
+          {
+            "path": "scripts/ci/apps/__init__.py",
+            "sha256": "95c0ae09069a9efbc7053bfd64cb69cb41453f7c5c987fd630adecd498983361"
+          },
+          {
+            "path": "scripts/ci/apps/qq/__init__.py",
+            "sha256": "50365caf91f8d449468c8e5eb611a76adc00a592ef4bfd88834a79677d941b0d"
+          },
+          {
+            "path": "scripts/ci/apps/qq/discovery_policy.py",
+            "sha256": "93d01547050553e72ff04427bf5163a4b8bb080b2087ab03ab3571a9dbfa00b9"
+          },
+          {
+            "path": "scripts/ci/apps/qq/download_policy.py",
+            "sha256": "d8f9fd3f5ff0274f9b2b1580801ba8bd720c615737c11dac838a58ce67f91c24"
+          },
+          {
+            "path": "scripts/ci/apps/qq/download_routes.py",
+            "sha256": "a8e00b1c4760af026893fc9ca01909a12e4cd7ce6f9da1cf30fd9b6babe9957f"
+          },
+          {
+            "path": "scripts/ci/apps/qq/download_transport.py",
+            "sha256": "a6311cf67febf8528399532b60c7794fd2794c92892faa0f312d15bd7cc3ad8d"
+          },
+          {
+            "path": "scripts/ci/apps/qq/packet_capture.py",
+            "sha256": "53d959f279991a70b8eb547eac574a80663c41478c46177903aae074bcaf819e"
+          },
+          {
+            "path": "scripts/ci/apps/qq/prepare_probe.py",
+            "sha256": "82c5d93594b19f3881755589b5b28ec685336194b4ca2cd45f143c131c850821"
+          },
+          {
+            "path": "scripts/ci/apps/qq/probe/collector.c",
+            "sha256": "de76cf4c3c34aa8a2bc3a1371d5873ed8ff8a8d87d9dd759ad8e40dc6fd584c4"
+          },
+          {
+            "path": "scripts/ci/apps/qq/request_protocol.py",
+            "sha256": "18be00ccb137af7dc410dbcea41b7baab017dadd6330f16d2e2b62fbd81e228f"
+          },
+          {
+            "path": "scripts/ci/apps/qq/runtime_policy.py",
+            "sha256": "143a3b06bca84570f896acc5b953ede87a98b9b26f8ea24d3939f357c117d508"
+          },
+          {
+            "path": "scripts/ci/apps/qq/runtime_probe.py",
+            "sha256": "2ea1a616ed5a47ac1c262039a7c6ebbb84cb2eff92212c07cf60e1a96d6aeedd"
+          },
+          {
+            "path": "scripts/ci/apps/wechat/__init__.py",
+            "sha256": "e5de67658b75c5b92956986ec11177f954593cb2deb2c68be448bd9461f6ea1a"
+          },
+          {
+            "path": "scripts/ci/apps/wechat/discovery_policy.py",
+            "sha256": "1eb8b656532c9c4aa0dad20fa3393c4acb2c35093d797aca236f9d501b727748"
+          },
+          {
+            "path": "scripts/ci/apps/wechat/runtime_policy.py",
+            "sha256": "a244c59780d7bd2f2d23e45084f481d3b01435c1e2b545c2be1ece527218865e"
+          },
+          {
+            "path": "scripts/ci/apps/wecom/__init__.py",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "scripts/ci/apps/wecom/discovery_policy.py",
+            "sha256": "93fa4e285b3a7effd0d6fd9551cff3c35950c69b16e562cf2d8275314625303c"
+          },
+          {
+            "path": "scripts/ci/apps/wecom/runtime_policy.py",
+            "sha256": "8961780145c7c0baddad1633c3530de60291fbc1a4b62a7ad7cf2be495646cda"
+          },
+          {
+            "path": "scripts/ci/build_badge.py",
+            "sha256": "454abf21e1932a44d455cc38d7c77a82188fc4dcf54444b22bdacfd54faf5efa"
+          },
+          {
+            "path": "scripts/ci/build_module.sh",
+            "sha256": "8e0a8247339c438cd468b815be45d20b352dcaa5bfec5c03d208ab72d59341ee"
+          },
+          {
+            "path": "scripts/ci/candidate_selection.py",
+            "sha256": "797eec3a12852eb44e70ead36d669436e3f9f824afb67282fd2d11f1dd76725b"
+          },
+          {
+            "path": "scripts/ci/codex_adaptation.py",
+            "sha256": "875c7c9dc0d0f671a94e4973c89f3a6a76f9e7f82452971a75ac44615585ca13"
+          },
+          {
+            "path": "scripts/ci/codex_goal.py",
+            "sha256": "4c0ee1fff86053f5c7af2f67abbbf7b9376f69c2e6f630299e1e5725ebcb334d"
+          },
+          {
+            "path": "scripts/ci/codex_live.mjs",
+            "sha256": "2e4121e719137055575caff5aad33be559114f35ba615c43bd61c43238db23e7"
+          },
+          {
+            "path": "scripts/ci/codex_live_cli.mjs",
+            "sha256": "136264ae1372a9733d503f3b117a914b492a2275f3fddcdffdbbcaff043b985c"
+          },
+          {
+            "path": "scripts/ci/codex_observation.py",
+            "sha256": "c7e50bb7104c54041029b1bfdf77cc97dae041809658a1326bae36056c9f8b35"
+          },
+          {
+            "path": "scripts/ci/codex_sandbox.py",
+            "sha256": "b54aaca0ff39884a28c8a95819487237ab8f9479adcf3ebaad12146ac89f2a3e"
+          },
+          {
+            "path": "scripts/ci/codex_session_checkpoint.py",
+            "sha256": "fa6b757f5318aafae3e98b7cd39879c8ea67b5778cf061e75628411691d5cbe6"
+          },
+          {
+            "path": "scripts/ci/codex_task.py",
+            "sha256": "67ce9863b32434d57e44826c3b80e39b794b0b29d393b8dbaa00d4fba1854412"
+          },
+          {
+            "path": "scripts/ci/codex_trace.py",
+            "sha256": "f3f2e38c69d3773348b86aa07443d645af1a969f5a1235cee155440e53087faa"
+          },
+          {
+            "path": "scripts/ci/compatibility_badge.py",
+            "sha256": "06bddd9b6ce6869df2735a4798a6145102c62384dd9ff90a5f9b93e17e90eff2"
+          },
+          {
+            "path": "scripts/ci/dex_descriptors.py",
+            "sha256": "07b0db9abbf2aedea2af5f3f05fd6c29ad0ff8f8a079fb4500b15c319f80ab11"
+          },
+          {
+            "path": "scripts/ci/discover_latest_wechat.py",
+            "sha256": "237b97204861ace9107089a92430c873699b0cd445015ce73db1ece8de475871"
+          },
+          {
+            "path": "scripts/ci/download_diagnostics.py",
+            "sha256": "f1a21be28847413b7d8c37f0c5552db4e1ef0c5f82829cf98b5ac85b169eb0ab"
+          },
+          {
+            "path": "scripts/ci/download_url.py",
+            "sha256": "fd7a6046ea72e2ffd01f3fe732ae2c6811ab5012171def762747b47b8aeaf535"
+          },
+          {
+            "path": "scripts/ci/effective_code_probe_report.py",
+            "sha256": "9002f87d3ac58eb0d212062241d6934f7fac37e797bfe5f3b158dfed82041dce"
+          },
+          {
+            "path": "scripts/ci/fetch_latest_wechat_apk.py",
+            "sha256": "1058d816fd39e7d1d4d52236e125de0ef748f977f122f467547ec61d3b47f224"
+          },
+          {
+            "path": "scripts/ci/framework.py",
+            "sha256": "5f6a7d411b0ac678b0a8e95588ff4f149402cc56bdccf915579732e5fb83d554"
+          },
+          {
+            "path": "scripts/ci/gradle_failure_evidence.init.gradle",
+            "sha256": "88751276e7716adadfbc98584c7cb934f281fb7cbff745df21f4e14e476eceef"
+          },
+          {
+            "path": "scripts/ci/grouped_static_regression.py",
+            "sha256": "52fbe951589b468798158a90bef5771898d2a6b84b4fb39eab26e3eb8793fcbf"
+          },
+          {
+            "path": "scripts/ci/host-build.sh",
+            "sha256": "fb7a50ab8cd4ec13e4db3bb16cd24529878c634b07acb1a2b63bd079c2dc639a"
+          },
+          {
+            "path": "scripts/ci/host-runtime.sh",
+            "sha256": "61e84ad192d55d35a4719f79d932ce3a775ed3ad10268b581daf0629aadbabb9"
+          },
+          {
+            "path": "scripts/ci/host_build.py",
+            "sha256": "6dfe1297a25bb868c699b752d90910d764d34a535cfc1b5f73f3d70041fda5b0"
+          },
+          {
+            "path": "scripts/ci/host_runtime.py",
+            "sha256": "6c8caf5d3d280ba9ec5215865ee9835f4f8f8da0ddcc87dd036dc9696fbbb14c"
+          },
+          {
+            "path": "scripts/ci/install_dexsql.py",
+            "sha256": "970a6331a3392cd3f572920a6ccdff670fc4aac599f73b0968effaeb554aef06"
+          },
+          {
+            "path": "scripts/ci/jadx-serial.sh",
+            "sha256": "60d2100e69a5fc975b2951692740f128c104b67affc6a279e8e229884df8b4b3"
+          },
+          {
+            "path": "scripts/ci/java-analysis.py",
+            "sha256": "e200728f5b69837982a029fffd485950823cea53c77c3171232bd3ae08c36816"
+          },
+          {
+            "path": "scripts/ci/prepare_arm64_sdk_host.sh",
+            "sha256": "c5a2dd943e015c74e38166f0e4c89f662e0daaeb5daff12719571f65e7971b3b"
+          },
+          {
+            "path": "scripts/ci/prepare_dexkit.py",
+            "sha256": "f6f0350415ca6e55c9cce8e7762e28d5aee99d3f93bad28f02c77043b7c8a1ba"
+          },
+          {
+            "path": "scripts/ci/prepare_dexkit_system_deps.py",
+            "sha256": "604cf1d6d12fab40084c9244d2eb5a2f2950a63a93417a837d74508779930de3"
+          },
+          {
+            "path": "scripts/ci/redroid_adaptation.py",
+            "sha256": "71f6411bfa1ea1546bf3a9a2bccfcb414da3fb469abdb856888d8ea842adb6cc"
+          },
+          {
+            "path": "scripts/ci/redroid_app_smoke.py",
+            "sha256": "6f9c40bee6cab5037d4619af3e767d510afe0461a8c06ea1cefd8c92df70c74f"
+          },
+          {
+            "path": "scripts/ci/redroid_environment_probe.py",
+            "sha256": "3958e09abaeaabdfeed1703f7a14088e2fef3c442eff71d21be88e64bad3da35"
+          },
+          {
+            "path": "scripts/ci/redroid_prepare_apps.py",
+            "sha256": "1324e48747cf22c7d853e4b4c1962f97cb74e6c53835fd583f09df3a55b5c352"
+          },
+          {
+            "path": "scripts/ci/redroid_ui_smoke.py",
+            "sha256": "ee374cd507b6595505f15a90f24c2663389334013179d00ea0b424927c9c1e31"
+          },
+          {
+            "path": "scripts/ci/register_official_acceptance.py",
+            "sha256": "9f7e15de28d270969cb54101dd04d4f9197fb515ae132dd2a802fda1ea1d9900"
+          },
+          {
+            "path": "scripts/ci/regression_groups.py",
+            "sha256": "64be44b6e5d78f48163ae63cdebd805a0de299dc0c01aa0aef48f7f44c654b96"
+          },
+          {
+            "path": "scripts/ci/run_unit_tests.py",
+            "sha256": "80085b84b9e59821aeda5e7bb1a5c07cdedd7cf793b9cde1ebd245aa9981cfdd"
+          },
+          {
+            "path": "scripts/ci/runtime_adaptation.py",
+            "sha256": "c845190a1740880d602f8d74df7968359617f51ab131847ebd3219ae95b8c641"
+          },
+          {
+            "path": "scripts/ci/runtime_smoke.py",
+            "sha256": "421be7b31718ca8ad8f396f86450ed81aec28f23208b089b46e72e4b8207181b"
+          },
+          {
+            "path": "scripts/ci/runtime_task.py",
+            "sha256": "42fe97505535f724c6ff7d717b1c7070fb1a2454dff1b52b243a00aabaa9f564"
+          },
+          {
+            "path": "scripts/ci/runtime_tooling_probe.py",
+            "sha256": "b8d72b4b3139269e56f574a8b476e10bffa0bf63c3fb4ad497aed2695f8ab80b"
+          },
+          {
+            "path": "scripts/ci/semantic_hook_evidence.py",
+            "sha256": "b2f5cfb448fde8834b4b17ee9b6d8f722428891726d2349b6185aa6e8c87c24d"
+          },
+          {
+            "path": "scripts/ci/semantic_protocol.py",
+            "sha256": "0865c79a9478d13e1e5b6a577f04566e507deb15101fdec1a619a44b59de6e9f"
+          },
+          {
+            "path": "scripts/ci/semantic_regression_baseline.py",
+            "sha256": "566ea61a45a82e816e48be6209158cd3f4d69593d3a7a4d17b71ac6c6feea0d1"
+          },
+          {
+            "path": "scripts/ci/semantic_runtime_events.py",
+            "sha256": "9c3f3012e25ba9d8e6d0d49a487fc0f37043b5a00ea578eda71de20c483a5d7f"
+          },
+          {
+            "path": "scripts/ci/semantic_validation.py",
+            "sha256": "d355051a34298facf9db473170d1b47e6aef659a21dc42536c62ffe345529754"
+          },
+          {
+            "path": "scripts/ci/stage_runtime_module.py",
+            "sha256": "0e30f7e10e38ee596933c1bd5cd7e71598b41bdf34c5b1cd0ebcc1781da2f9e9"
+          },
+          {
+            "path": "scripts/ci/static_regression.py",
+            "sha256": "61f806d0af60d13a833d3ebcf019dd8c759db627b282a326515af2e2d436ae38"
+          },
+          {
+            "path": "scripts/ci/write_candidate_failure_report.py",
+            "sha256": "51bb849181bc7e85738b05c10acbb78c71e4c34eeba0cda30c620e753999bfc0"
+          },
+          {
+            "path": "settings.gradle.kts",
+            "sha256": "a8c79bc3546a3b00ee4eb7eadf9fe7c5bbe03d6d002eea03348f5e5df431d201"
+          }
+        ],
+        "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+        "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+        "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+        "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+        "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+        "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+        "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+        "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+        "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+        "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd"
+      },
+      "dexkit": {
+        "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+        "ruleImplementationSha256": "de539c895c99ba7370f76dc573b72f839ac92e2a369329b06a85c56543e569ab",
+        "sharedResolverImplementationSha256": "7845442f16cbde12a84b05c56adbc9e4d0d726b0f8484a84db9adc9dda998133",
+        "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+        "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+        "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+        "dexkitNativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+        "dexkitPlatform": "linux-x86_64",
+        "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+        "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+        "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+        "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+        "strategyImplementationSha256": "0179dcbb074f219cc15b66986ed76db6bb63b0659837399430c69b31ef86cf89",
+        "cacheIdentitySha256": "458ae99e23e16af3c1efc84eb575cd049d1def2c1831c0b6932dc1a49802ed9f",
+        "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+        "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+        "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+        "fingerprintFileSha256": "b3f1ddf9613cf946512c90f138b0988633b5162c5feafdc552c17c6e3bc50c49"
+      }
+    },
+    "candidateReport": {
+      "schemaVersion": 2,
+      "appId": "wechat",
+      "status": "PREPARED",
+      "identity": {
+        "packageName": "com.tencent.mm",
+        "versionName": "8.0.81",
+        "versionCode": 3240,
+        "abi": "arm64-v8a",
+        "apkSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+        "signerSha256": "0fe4ff85c215918396dadc7cd8ce6963339af33d37751a56e54c7206b63a3c7c"
+      },
+      "sourceUrl": "https://dldir1v6.qq.com/weixin/android/weixin8081android3240_0x28005131_arm64_1.apk",
+      "apkFiles": [
+        {
+          "path": "apk-inputs/0-9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef.apk",
+          "role": "base",
+          "sha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef"
+        }
+      ],
+      "ruleCatalog": {
+        "schemaVersion": 2,
+        "appId": "wechat",
+        "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+        "contractId": "wechat_tablet_login",
+        "contractRevision": 2,
+        "requiredRoles": [
+          "inner",
+          "login",
+          "tablet"
+        ],
+        "recognizerIds": [
+          "wechat_tablet_login_structures"
+        ],
+        "strategies": [
+          {
+            "id": "wechat_tablet_login_callbacks",
+            "revision": 2,
+            "roles": [
+              {
+                "role": "inner",
+                "phase": "AFTER",
+                "configuration": {
+                  "policy": "cache_true_after"
+                }
+              },
+              {
+                "role": "tablet",
+                "phase": "AFTER",
+                "configuration": {
+                  "policy": "outside_chat_true"
+                }
+              },
+              {
+                "role": "login",
+                "phase": "AFTER",
+                "configuration": {
+                  "policy": "show_hidden_login_view"
+                }
+              }
+            ]
+          }
+        ],
+        "versionHints": []
+      },
+      "snapshot": {
+        "protocolVersion": 1,
+        "readyLoaderId": "loader-0",
+        "loaders": [
+          {
+            "id": "loader-0",
+            "parentId": null,
+            "delegation": "PARENT_FIRST",
+            "dexSha256": [
+              "27edb72991ef44047c2ac0bb66023eef7f7e1d936b37e9aafc88fef2b7debcd8",
+              "3d346d962b7d061a571a3842221a0c9392699c5f4d680ae2944c989b65f1cf64",
+              "f7b727c842d76668aaf682934135161b646aa2b3435b74e006d38c225bf24459",
+              "c218899310c53e0549838edd439c4215de911183803120602375c04dcbc46dc8",
+              "f78563d57f50894ba2abd2ba065f9fc1d93aca609bfba80c844313a038a7fc54",
+              "cca89d3dd1b9ad01a2101237da13f92db79a52ef890a0238025aa6d18777f41c",
+              "f62d7ed7d4a840b588d7529fd2f599ba17380e6a5ea5a6d1ae3632bfcecd834e",
+              "20fe600efb31de675bdcbb0adea4fe15a590dd4e7b7a05c5efb45bbbdcb5a9d7",
+              "7762add76edef32016445d5f59bc5c160770beaa9b90b033e1f299a0c82cc6e2",
+              "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904",
+              "eff1ccdd82f53ac7f880f203d1d200429630a49cc4ea6c32335dc25b476ea27d",
+              "f8bb03ddba9d2ae5fb2ec5160ec08a2c29a7c3f5248844a601bd742060449d5c",
+              "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f",
+              "3a285ea9c0ae934a849de8b9efb7ab4a4e797b9bf63d58c5336720dff0fa64d7",
+              "405a57f0ee3323861e456afc03444cf9dfff321b8bc0ad67058ea670ed4a9361",
+              "447b768c7e00ffbb406c34fd9acb65e42ece50e7e12fe6395be36b334b56fd41",
+              "4a5fcad8a3501ca1e677612a18e7c89462ae5ce52d1c9ac3028228603a91fdef",
+              "5f57649516c227cb8ead6c005f749c51b6046b5fd614eb44d7a7c942fa314328"
+            ]
+          }
+        ],
+        "archives": [
+          {
+            "loaderId": "loader-0",
+            "containerIndex": 0,
+            "kind": "ZIP",
+            "containerSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+            "dexSha256": [
+              "27edb72991ef44047c2ac0bb66023eef7f7e1d936b37e9aafc88fef2b7debcd8",
+              "3d346d962b7d061a571a3842221a0c9392699c5f4d680ae2944c989b65f1cf64",
+              "f7b727c842d76668aaf682934135161b646aa2b3435b74e006d38c225bf24459",
+              "c218899310c53e0549838edd439c4215de911183803120602375c04dcbc46dc8",
+              "f78563d57f50894ba2abd2ba065f9fc1d93aca609bfba80c844313a038a7fc54",
+              "cca89d3dd1b9ad01a2101237da13f92db79a52ef890a0238025aa6d18777f41c",
+              "f62d7ed7d4a840b588d7529fd2f599ba17380e6a5ea5a6d1ae3632bfcecd834e",
+              "20fe600efb31de675bdcbb0adea4fe15a590dd4e7b7a05c5efb45bbbdcb5a9d7",
+              "7762add76edef32016445d5f59bc5c160770beaa9b90b033e1f299a0c82cc6e2",
+              "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904",
+              "eff1ccdd82f53ac7f880f203d1d200429630a49cc4ea6c32335dc25b476ea27d",
+              "f8bb03ddba9d2ae5fb2ec5160ec08a2c29a7c3f5248844a601bd742060449d5c",
+              "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f",
+              "3a285ea9c0ae934a849de8b9efb7ab4a4e797b9bf63d58c5336720dff0fa64d7",
+              "405a57f0ee3323861e456afc03444cf9dfff321b8bc0ad67058ea670ed4a9361",
+              "447b768c7e00ffbb406c34fd9acb65e42ece50e7e12fe6395be36b334b56fd41",
+              "4a5fcad8a3501ca1e677612a18e7c89462ae5ce52d1c9ac3028228603a91fdef",
+              "5f57649516c227cb8ead6c005f749c51b6046b5fd614eb44d7a7c942fa314328"
+            ]
+          }
+        ],
+        "contentSha256": "f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7"
+      },
+      "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+      "recognition": {
+        "appId": "wechat",
+        "evaluatedRecognizerIds": [
+          "wechat_tablet_login_structures"
+        ],
+        "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622"
+      },
+      "recognitionSha256": "925951e940e64164fa15c66dc0cb89a95dab6d8a58c908ebb6d8322a8ca76953",
+      "staticReport": "static-check.json",
+      "staticReportSha256": "a4c31c824f9ce67eb1032e4b13a1e87efef619d12d985ff5de47a71c2f743866",
+      "expectedPlan": {
+        "snapshotSha256": "f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7",
+        "contractId": "wechat_tablet_login",
+        "contractRevision": 2,
+        "strategyId": "wechat_tablet_login_callbacks",
+        "strategyRevision": 2,
+        "hooks": [
+          {
+            "role": "inner",
+            "descriptor": "Lcom/tencent/mm/ui/vk;->b(Li06/w0;)Z",
+            "shape": {
+              "parameters": [
+                "i06.w0"
+              ],
+              "returnType": "boolean",
+              "isStatic": true
+            },
+            "source": {
+              "loaderId": "loader-0",
+              "dexIndex": 12,
+              "dexSha256": "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f"
+            },
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "cache_true_after",
+              "cacheField": "Lcom/tencent/mm/ui/vk;->g:Ljava/lang/Boolean;",
+              "monitorField": "Lcom/tencent/mm/ui/vk;->f:Ljava/lang/Object;"
+            }
+          },
+          {
+            "role": "tablet",
+            "descriptor": "Lcom/tencent/mm/ui/vk;->C()Z",
+            "shape": {
+              "parameters": [],
+              "returnType": "boolean",
+              "isStatic": true
+            },
+            "source": {
+              "loaderId": "loader-0",
+              "dexIndex": 12,
+              "dexSha256": "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f"
+            },
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "outside_chat_true"
+            }
+          },
+          {
+            "role": "login",
+            "descriptor": "Lid1/k0;->b(Landroid/view/View;Landroidx/lifecycle/y;Ljava/lang/Runnable;)V",
+            "shape": {
+              "parameters": [
+                "android.view.View",
+                "androidx.lifecycle.y",
+                "java.lang.Runnable"
+              ],
+              "returnType": "void",
+              "isStatic": false
+            },
+            "source": {
+              "loaderId": "loader-0",
+              "dexIndex": 9,
+              "dexSha256": "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904"
+            },
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "show_hidden_login_view"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "expectedExecutionSha256": "e66a3b5065b45c2fd3cdbb30dd8d441f775c465a947a5a370ccb40062b484a17",
+      "sourceArchiveSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+      "module": {
+        "schemaVersion": 2,
+        "apkPath": "/home/runner/work/ImPad/ImPad/work/runtime-smoke/module/app-debug.apk",
+        "sha256": "f0c301cc409dc5bb0f7aefc7c768f81867dc160bf61e5700eb7752b72bb4d936",
+        "sourceCommit": "f1d8166bac527dbd646f53c4b080f1cd06ba44d3",
+        "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+        "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+        "recognition": {
+          "appId": "wechat",
+          "evaluatedRecognizerIds": [
+            "wechat_tablet_login_structures"
+          ],
+          "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622"
+        },
+        "recognitionSha256": "925951e940e64164fa15c66dc0cb89a95dab6d8a58c908ebb6d8322a8ca76953",
+        "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+        "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+        "fingerprintFileSha256": "b3f1ddf9613cf946512c90f138b0988633b5162c5feafdc552c17c6e3bc50c49",
+        "fingerprint": {
+          "schemaVersion": 1,
+          "ruleSources": [
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/DexKitRuntimeLoader.kt",
+              "sha256": "29611159aa4afdf8b088e81a539878c4df0244aaeb82291d503f0a3815a8860f"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/EffectiveCodeRuleSession.kt",
+              "sha256": "45ab580ae80f018a855d4a8102c12f79f276a319b42adc39eecd8ba40e68fc76"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt",
+              "sha256": "39b0580823460b834029c6114754ed7584625783f21996f5f97368b865644c3a"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleExecutionFingerprint.kt",
+              "sha256": "60efc3061c933f64a844af26d91ca36129d1cbf85fe586e34b6c7ed9a749a3cc"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleSession.kt",
+              "sha256": "81f7212732ebde1bbfa00a09ca0388668159082245ac075a1ed19ba9a5aabb99"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticAppCatalogs.kt",
+              "sha256": "500ab51f7c55494c6d6334043099bac76d64cef8fd7ce2daab0e0b1ff53d8bdd"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticRuleResolver.kt",
+              "sha256": "9b5f512d77eacfb73d6c8804de86f9e1a613df054561b641645fa706db454b71"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SharedRuleResolver.kt",
+              "sha256": "b055c8f2587e166236b60a1f19674cbb0bfb1c1d94a555fec66281cd96057746"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/StartupCodeSnapshot.kt",
+              "sha256": "09cf9c8eef9a83e75241fe50450e3f2a51a8820b76792a1f4ec95659cfbeae5d"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqDeviceTypeRule.kt",
+              "sha256": "9b22591173e2667ccbe0b014f56cd18c0819e2458cbb3678eac9e8e8ae7d0ce5"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqSemanticRules.kt",
+              "sha256": "8ebb83c05db7aa02028c5698a16f1b2e8078e66dc6952651dd40fd73ea597a99"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatCachedBooleanReturn.kt",
+              "sha256": "f40617a9b2f20aba4807e42c7c26cf2781a01235c9764d7d08a6dbcee9c8ba03"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatInnerContract.kt",
+              "sha256": "555095258b18a570cbbccd7f3641043920b019efdc531fe505e33d8d04d6f76a"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatLoginControlFlow.kt",
+              "sha256": "10715bb86e411f74eb0b1394df8dd47a8a43a949adbddf3c0747e2f698fb20ff"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatSemanticRules.kt",
+              "sha256": "33bc1d9077bf134847640a464da3eb6accc5d7693256749961d657a7ce21958d"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletCacheField.kt",
+              "sha256": "7f5d4d0ae7c531a302b528a80051262af7580b2b35966afa16b337bf9c00fa6c"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule.kt",
+              "sha256": "47a69a881aac201b2a71f51758e8fbc11c6647c3f0752776243d3d15d1a2048f"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule002.kt",
+              "sha256": "dc2787bfa8a72cd443cf4e242ea212555e4f690bdcfcdc8e5a8b1876d16c4220"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule003.kt",
+              "sha256": "11c95f701a2e36252b88414de4edfa6d080c131a7f896c083c8abd1ea6db794e"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule004.kt",
+              "sha256": "5fd2079eba8daaa1d071fbb1115973ac5f3044e56f3dec22eb708c74920d1b65"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletMonitor.kt",
+              "sha256": "4781d219ae2ce52d19a306e84557e37f21f1609388a888a8ab1a1e1e59d54d8f"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComLocalRule.kt",
+              "sha256": "288b39ea735651c23d5b2a6be1069f52760ae5b83aa215fb8f65dce67dc36892"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComSemanticRules.kt",
+              "sha256": "7ab5745a9c7a5ee0695d39bb9287e20f618f0d175e4d72c2d98ce7d291521c37"
+            }
+          ],
+          "resolverSources": [
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlan.kt",
+              "sha256": "96d58d839de876ff6065719198db637685434e66346b5090c3439242b6053bb9"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlanSelector.kt",
+              "sha256": "37b04dc695c0e043d48878cd9d363b1537463264d5ed5ac29df81623969a8802"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleModels.kt",
+              "sha256": "4d2246c41bb4e16f3ec67105f62e59e27e344ea98950aae86b788eae49019ea9"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleSelector.kt",
+              "sha256": "8b258f7caa22e06a9fd9752b10fa1b8a257a3a33c0ab98f5569761907ab2ae00"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/VersionRouter.kt",
+              "sha256": "c430fcb23f4498324cc6b34f822f7c4429aa718a017a5512ce33eae72db726d5"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeArchiveManifest.kt",
+              "sha256": "731e8a09e5c72fb8c6177cc89eb3c8fdbb773f387d261b0eca881f39a20709a2"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeSnapshot.kt",
+              "sha256": "a14a609555b2122f2debcfccc1e1c38cc3a13bbc20bd00a2498d422bcc0be551"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+              "sha256": "0d38555ca3ca0fbc0290ca9f8e316d0f5f1011b1939813a2ef5b3239124f4169"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt",
+              "sha256": "b034e88ea243fee02a6726a5fc2a3a5c372866d4cb3017d736c015bf91d21ef8"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+              "sha256": "fa4d4887c826b7cd746dd3e29e1602c486bfa7aedf408d149233fe5470339a19"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+              "sha256": "4bc4d0473c414cecce9f4d8056bc08563e04af5b5bd9d34056bf7d3434b14ad6"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+              "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/CachedSemanticPlan.kt",
+              "sha256": "dcaa94442a546a6b6806409dca85b19c3cbadd540e4f6f9e4731e34130e655be"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/DexKitNativeLibraryVerifier.kt",
+              "sha256": "cb6379dc5d6bdc35d57c5b33da12886d7795f20390bd010b3aa17893a291641b"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/FilePlanCache.kt",
+              "sha256": "f3d147bccbd011a4a83838fea3ba588311cc27664aa744447c7d0a0a9c24ed23"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+              "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt",
+              "sha256": "f51c10c35e5a4388f0246699d16084d9e87082fec4648bfb4ba0495fd623ca9c"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/LibXposedHookRegistrar.kt",
+              "sha256": "5247072027379b1a0f6b16792c3d131b0bee61cf53e5f6f3cb256cbca2168c28"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/PostAttachClassLoaderBridge.kt",
+              "sha256": "6c0d3110b6d5a915353cb903812157c56b791a02807217d0728f38aae8769cf2"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+              "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanBinder.kt",
+              "sha256": "4a7d61d4287a9ab1a8a1acb65cd605d0d0763bd95c9d773533ed0495c1f60526"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanCacheKey.kt",
+              "sha256": "c4c4910e9e8509db28cd39e52fc2b6a835503ae845eea0fce48cf5008db76a17"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeCoordinator.kt",
+              "sha256": "b6e32c228fc26fcfbd114e9d6a33261cc192157bef0b0a4ce72e2af69d916d7f"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeLog.kt",
+              "sha256": "ee29716a79aeb24393b5c09a3097beb169b78c6ce2c23c2eab3c14e80fe1ca7b"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupCodeInputObserver.kt",
+              "sha256": "9d42ebd30a5781318190e912b672c14025b8bb1fa2df29bb52236ae66c3e19f1"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupLoaderLayoutReader.kt",
+              "sha256": "b96cc5ff041e47d09dab530bdfdc5c9cea1e9193b82b7a06fdeda4817c8883f7"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt",
+              "sha256": "a15a3ccc10f12c1f37c5b7bd70a52bd8f2b17adc82d43a45fb0451ae3205493e"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TinkerClassLoaderBridge.kt",
+              "sha256": "97f4df7d151652c918fcf9b5512046e041012e8b103d87a2ad86ebfe27d10ddb"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyClassLoaderBridge.kt",
+              "sha256": "fb6a73b741290927ebafaa3c67fbaf7b89c7d8e0d7eb7f7a04e51e0076bb4b5d"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyRuntime.kt",
+              "sha256": "1e7a54c4489a77311c8433309b6e4c6f685ed3bd9a39392e2b457d33c9b3efe3"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatInnerAfter.kt",
+              "sha256": "ad031426e7dbffe9f99c80aa5edb2179bf7a9754fa3b85ce2fc064048e1c0d0c"
+            }
+          ],
+          "strategySources": [
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqAppAdapter.kt",
+              "sha256": "77625cbe144aab4304d1ed6b5d852a61833fb644d38e52a4aa76cdf786ca9aef"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqHookInstaller.kt",
+              "sha256": "03f5db2b105226c4e26b8582844d95b75ba6899fabd7f68aeb3b5ce691face6e"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatAppAdapter.kt",
+              "sha256": "874eef77efbda6ab9fd108b7347a598aa2ff120bc7b281e47fed4a79193ab05b"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookCallbacks.kt",
+              "sha256": "5ba227b1016d585df75201dc63ab8a2d326d6615d1b670307942bfeea0d13e58"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookInstaller.kt",
+              "sha256": "a30e23af3657f23552aa44d4a21bf57d565eec217698cb6c3d0464dbdcec9ccf"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComAppAdapter.kt",
+              "sha256": "a29efd92f537f785d697cbef30fda9e2f4860ba5d9dadcc496912539fdc63378"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookCallbacks.kt",
+              "sha256": "d990af74f58372cab1ef8c792a4ebc0d2007730d4c9f9401055db01905c9b948"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookInstaller.kt",
+              "sha256": "83527930250bafd6fdaa5c4c14212d3bf2643e8115daa50af96675340e24d149"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+              "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+              "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+              "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+            }
+          ],
+          "moduleSources": [
+            {
+              "path": ".github/actions/prepare-dexkit-system-deps/action.yml",
+              "sha256": "00a601597742af6d0ea2c07eb4e3af57cc5583f8000a01074bc7a4b9a41ddffe"
+            },
+            {
+              "path": ".github/workflows/runtime-validation.yml",
+              "sha256": "9afef8e8c207fe8db42dd17e3d5e67a41a8ff6185518371f0f62520a5b90c8d6"
+            },
+            {
+              "path": "app/build.gradle.kts",
+              "sha256": "53e56daa12265ecaaf841d55f7c313943ac41a5f9d2e191a4ad51fc7f0512070"
+            },
+            {
+              "path": "app/src/main/AndroidManifest.xml",
+              "sha256": "30eb31c5c6d8c287db17c068d5c6a7b891e7cb460b0f5063ddc11aeb6ac5530d"
+            },
+            {
+              "path": "app/src/main/assets/licenses/Apache-2.0.txt",
+              "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+            },
+            {
+              "path": "app/src/main/assets/licenses/DexKit-LGPL-3.0.txt",
+              "sha256": "ccf8a822bf4d4cbec96787bcf810b9d150afe858a2d407111df23d8f0fa2b65c"
+            },
+            {
+              "path": "app/src/main/assets/licenses/GPL-3.0.txt",
+              "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+            },
+            {
+              "path": "app/src/main/assets/licenses/ImPad-NOTICE.txt",
+              "sha256": "83f7c5f035def01b60233121f21286d45ca424fa66221b44283d85708de3418f"
+            },
+            {
+              "path": "app/src/main/assets/licenses/THIRD_PARTY_NOTICES.txt",
+              "sha256": "7e98e708e2c5a91bcb81020190fbc1462bdaf411ee7f7f6281671672e5b1648d"
+            },
+            {
+              "path": "app/src/main/assets/licenses/checker-qual-LICENSE.txt",
+              "sha256": "e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5"
+            },
+            {
+              "path": "app/src/main/assets/licenses/smali-dexlib2-LICENSE.txt",
+              "sha256": "29da1aadc6709dd25462efa679a659c74ca397ed69acb2d6094078eaa6d33c9e"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+              "sha256": "0d38555ca3ca0fbc0290ca9f8e316d0f5f1011b1939813a2ef5b3239124f4169"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqAppAdapter.kt",
+              "sha256": "77625cbe144aab4304d1ed6b5d852a61833fb644d38e52a4aa76cdf786ca9aef"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/qq/QqHookInstaller.kt",
+              "sha256": "03f5db2b105226c4e26b8582844d95b75ba6899fabd7f68aeb3b5ce691face6e"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatAppAdapter.kt",
+              "sha256": "874eef77efbda6ab9fd108b7347a598aa2ff120bc7b281e47fed4a79193ab05b"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookCallbacks.kt",
+              "sha256": "5ba227b1016d585df75201dc63ab8a2d326d6615d1b670307942bfeea0d13e58"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wechat/WeChatHookInstaller.kt",
+              "sha256": "a30e23af3657f23552aa44d4a21bf57d565eec217698cb6c3d0464dbdcec9ccf"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComAppAdapter.kt",
+              "sha256": "a29efd92f537f785d697cbef30fda9e2f4860ba5d9dadcc496912539fdc63378"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookCallbacks.kt",
+              "sha256": "d990af74f58372cab1ef8c792a4ebc0d2007730d4c9f9401055db01905c9b948"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/apps/wecom/WeComHookInstaller.kt",
+              "sha256": "83527930250bafd6fdaa5c4c14212d3bf2643e8115daa50af96675340e24d149"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt",
+              "sha256": "b034e88ea243fee02a6726a5fc2a3a5c372866d4cb3017d736c015bf91d21ef8"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+              "sha256": "fa4d4887c826b7cd746dd3e29e1602c486bfa7aedf408d149233fe5470339a19"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+              "sha256": "4bc4d0473c414cecce9f4d8056bc08563e04af5b5bd9d34056bf7d3434b14ad6"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+              "sha256": "9b23b3d544ef83152a484761fb009858c4ecf75c36906d209e4792bde4ea1f15"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/CachedSemanticPlan.kt",
+              "sha256": "dcaa94442a546a6b6806409dca85b19c3cbadd540e4f6f9e4731e34130e655be"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/DexKitNativeLibraryVerifier.kt",
+              "sha256": "cb6379dc5d6bdc35d57c5b33da12886d7795f20390bd010b3aa17893a291641b"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/FilePlanCache.kt",
+              "sha256": "f3d147bccbd011a4a83838fea3ba588311cc27664aa744447c7d0a0a9c24ed23"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
+              "sha256": "7444a98d571033cb825c8fbb77b2076c2b0b91877d5886cb8cda947b20690be8"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt",
+              "sha256": "f51c10c35e5a4388f0246699d16084d9e87082fec4648bfb4ba0495fd623ca9c"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/LibXposedHookRegistrar.kt",
+              "sha256": "5247072027379b1a0f6b16792c3d131b0bee61cf53e5f6f3cb256cbca2168c28"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/PostAttachClassLoaderBridge.kt",
+              "sha256": "6c0d3110b6d5a915353cb903812157c56b791a02807217d0728f38aae8769cf2"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
+              "sha256": "10013333a59ca061bc2c32019994259d389e23730fc99b94259d84b7f281a01e"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanBinder.kt",
+              "sha256": "4a7d61d4287a9ab1a8a1acb65cd605d0d0763bd95c9d773533ed0495c1f60526"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticPlanCacheKey.kt",
+              "sha256": "c4c4910e9e8509db28cd39e52fc2b6a835503ae845eea0fce48cf5008db76a17"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeCoordinator.kt",
+              "sha256": "b6e32c228fc26fcfbd114e9d6a33261cc192157bef0b0a4ce72e2af69d916d7f"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticRuntimeLog.kt",
+              "sha256": "ee29716a79aeb24393b5c09a3097beb169b78c6ce2c23c2eab3c14e80fe1ca7b"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupCodeInputObserver.kt",
+              "sha256": "9d42ebd30a5781318190e912b672c14025b8bb1fa2df29bb52236ae66c3e19f1"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/StartupLoaderLayoutReader.kt",
+              "sha256": "b96cc5ff041e47d09dab530bdfdc5c9cea1e9193b82b7a06fdeda4817c8883f7"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt",
+              "sha256": "a15a3ccc10f12c1f37c5b7bd70a52bd8f2b17adc82d43a45fb0451ae3205493e"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/TinkerClassLoaderBridge.kt",
+              "sha256": "97f4df7d151652c918fcf9b5512046e041012e8b103d87a2ad86ebfe27d10ddb"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyClassLoaderBridge.kt",
+              "sha256": "fb6a73b741290927ebafaa3c67fbaf7b89c7d8e0d7eb7f7a04e51e0076bb4b5d"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatEarlyRuntime.kt",
+              "sha256": "1e7a54c4489a77311c8433309b6e4c6f685ed3bd9a39392e2b457d33c9b3efe3"
+            },
+            {
+              "path": "app/src/main/kotlin/io/github/nku100/impad/runtime/WeChatInnerAfter.kt",
+              "sha256": "ad031426e7dbffe9f99c80aa5edb2179bf7a9754fa3b85ce2fc064048e1c0d0c"
+            },
+            {
+              "path": "app/src/main/res/values/strings.xml",
+              "sha256": "dc3363b6a1e1d7f4735c4335ced85158d2d15267c437eb2a2b5ebc3b2278d8fb"
+            },
+            {
+              "path": "app/src/main/resources/META-INF/xposed/java_init.list",
+              "sha256": "72bc500a62426d787dd5bcca3197d0eeab950f25a615d12cb26d0b8af0b70e55"
+            },
+            {
+              "path": "app/src/main/resources/META-INF/xposed/module.prop",
+              "sha256": "5edf6ee0bc30d6a16858937fe797c1f44a9b3cfceb2adb878d11f3675358d7aa"
+            },
+            {
+              "path": "app/src/main/resources/META-INF/xposed/scope.list",
+              "sha256": "27e870456f22a510ffa4394f3f4d7eb0762ee805481d7c6c15ea2a0cb2dd2d90"
+            },
+            {
+              "path": "app/src/release/keepRules/impad-module-entry.keep",
+              "sha256": "8c9f0c6d45df8798fad1dcf661b8f3c52fb6b763ea929ac2d855898f8fa604ff"
+            },
+            {
+              "path": "build.gradle.kts",
+              "sha256": "4613f9514b687ba856c751b86b46a770ead41cf92ccaa65c93e24ca893934058"
+            },
+            {
+              "path": "ci/__init__.py",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "ci/adapter.py",
+              "sha256": "91c11b4f117a69e6dac8c2a46a053352d473dd2fbada9e3c2497c98f3c2d18bf"
+            },
+            {
+              "path": "ci/apps/qq.json",
+              "sha256": "9d308e57742e24eab88eaad0fe0502919e5d865bcea2e37fabb3124d0cfbfe90"
+            },
+            {
+              "path": "ci/apps/wechat.json",
+              "sha256": "8a326a0c0867b6c4f223de01e42601ece834f7dea5d0266a232549f6a5227695"
+            },
+            {
+              "path": "ci/apps/wecom.json",
+              "sha256": "deeec7aef53b4c65f604532c8ac05b0d311116232f270c3281131791dfc5880d"
+            },
+            {
+              "path": "ci/impad.py",
+              "sha256": "80d41243ca236a940dfcd7d488dab4eeab4cf2f7cee0b28d00870fcd9f72a2a8"
+            },
+            {
+              "path": "ci/repair.py",
+              "sha256": "a340c9d6e6dd0fa9047519e4028087a6d0c163043f4f5063366c1b24714657a3"
+            },
+            {
+              "path": "compat-checker/build.gradle.kts",
+              "sha256": "1de8f45ff446cf4f15834312f5b1ed6c26c70c2b8be25afb4b69656f72b0b493"
+            },
+            {
+              "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/ApkIdentityInspector.kt",
+              "sha256": "35feb2586bc8141c5b2c17a19e3bcb424a8e24288ffbdc99172b9ea5d2de3628"
+            },
+            {
+              "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/Main.kt",
+              "sha256": "a862f0e39e9e900eca25411e399593f01e1c970a5bac87158b2d6424b4a8225e"
+            },
+            {
+              "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/RuleCheck.kt",
+              "sha256": "e969d339a8faf5003ef24865d00cbaf89a5403e78cda4108ce82f405fb388b4b"
+            },
+            {
+              "path": "compat-checker/src/main/kotlin/io/github/nku100/impad/checker/SemanticRuleCheck.kt",
+              "sha256": "3f4d2f51adefdc90ebd1128ac5adde7d0e965daa81f363426c4f1cad12f10185"
+            },
+            {
+              "path": "compat-core/build.gradle.kts",
+              "sha256": "aded3494d69e8c059974d7736f0151b7246898674ae170fd21bfa229c10c51ed"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/AppCompatibilityPolicy.kt",
+              "sha256": "909f120fe414c97416584b873c9b06fe034c0d497a92e2681f7565f690c47635"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/BuildIdentity.kt",
+              "sha256": "21c0d8a730a9bbd8a2805200075c81d77f99b7d0553508d47fdb1dcaa1bc74a7"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/qq/QqCompatibilityPolicy.kt",
+              "sha256": "d260477894319b2749171abae15902f523fa82cecc1c3a5a4801320ffc5b299f"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/wechat/WeChatCompatibilityPolicy.kt",
+              "sha256": "980d6645079cf3d772299b7f4cc70657cbc845d66573e0d9abb45a5ec523afa2"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/apps/wecom/WeComCompatibilityPolicy.kt",
+              "sha256": "e6f811b3f356576998cb49f7e057f47852d46c6716cf62c19badef37a9456d5e"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeArchiveManifest.kt",
+              "sha256": "731e8a09e5c72fb8c6177cc89eb3c8fdbb773f387d261b0eca881f39a20709a2"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/code/CodeSnapshot.kt",
+              "sha256": "a14a609555b2122f2debcfccc1e1c38cc3a13bbc20bd00a2498d422bcc0be551"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlan.kt",
+              "sha256": "96d58d839de876ff6065719198db637685434e66346b5090c3439242b6053bb9"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/CompletePlanSelector.kt",
+              "sha256": "37b04dc695c0e043d48878cd9d363b1537463264d5ed5ac29df81623969a8802"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleModels.kt",
+              "sha256": "4d2246c41bb4e16f3ec67105f62e59e27e344ea98950aae86b788eae49019ea9"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/RuleSelector.kt",
+              "sha256": "8b258f7caa22e06a9fd9752b10fa1b8a257a3a33c0ab98f5569761907ab2ae00"
+            },
+            {
+              "path": "compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules/VersionRouter.kt",
+              "sha256": "c430fcb23f4498324cc6b34f822f7c4429aa718a017a5512ce33eae72db726d5"
+            },
+            {
+              "path": "compat-rules/build.gradle.kts",
+              "sha256": "c5928e22b425b54f3664d5fdc3073a19c52d23c7ea80829656086f9fbd9a02b5"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/DexKitRuntimeLoader.kt",
+              "sha256": "29611159aa4afdf8b088e81a539878c4df0244aaeb82291d503f0a3815a8860f"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/EffectiveCodeRuleSession.kt",
+              "sha256": "45ab580ae80f018a855d4a8102c12f79f276a319b42adc39eecd8ba40e68fc76"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt",
+              "sha256": "39b0580823460b834029c6114754ed7584625783f21996f5f97368b865644c3a"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleExecutionFingerprint.kt",
+              "sha256": "60efc3061c933f64a844af26d91ca36129d1cbf85fe586e34b6c7ed9a749a3cc"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleSession.kt",
+              "sha256": "81f7212732ebde1bbfa00a09ca0388668159082245ac075a1ed19ba9a5aabb99"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticAppCatalogs.kt",
+              "sha256": "500ab51f7c55494c6d6334043099bac76d64cef8fd7ce2daab0e0b1ff53d8bdd"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SemanticRuleResolver.kt",
+              "sha256": "9b5f512d77eacfb73d6c8804de86f9e1a613df054561b641645fa706db454b71"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/SharedRuleResolver.kt",
+              "sha256": "b055c8f2587e166236b60a1f19674cbb0bfb1c1d94a555fec66281cd96057746"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/StartupCodeSnapshot.kt",
+              "sha256": "09cf9c8eef9a83e75241fe50450e3f2a51a8820b76792a1f4ec95659cfbeae5d"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqDeviceTypeRule.kt",
+              "sha256": "9b22591173e2667ccbe0b014f56cd18c0819e2458cbb3678eac9e8e8ae7d0ce5"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq/QqSemanticRules.kt",
+              "sha256": "8ebb83c05db7aa02028c5698a16f1b2e8078e66dc6952651dd40fd73ea597a99"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatCachedBooleanReturn.kt",
+              "sha256": "f40617a9b2f20aba4807e42c7c26cf2781a01235c9764d7d08a6dbcee9c8ba03"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatInnerContract.kt",
+              "sha256": "555095258b18a570cbbccd7f3641043920b019efdc531fe505e33d8d04d6f76a"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatLoginControlFlow.kt",
+              "sha256": "10715bb86e411f74eb0b1394df8dd47a8a43a949adbddf3c0747e2f698fb20ff"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatSemanticRules.kt",
+              "sha256": "33bc1d9077bf134847640a464da3eb6accc5d7693256749961d657a7ce21958d"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletCacheField.kt",
+              "sha256": "7f5d4d0ae7c531a302b528a80051262af7580b2b35966afa16b337bf9c00fa6c"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule.kt",
+              "sha256": "47a69a881aac201b2a71f51758e8fbc11c6647c3f0752776243d3d15d1a2048f"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule002.kt",
+              "sha256": "dc2787bfa8a72cd443cf4e242ea212555e4f690bdcfcdc8e5a8b1876d16c4220"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule003.kt",
+              "sha256": "11c95f701a2e36252b88414de4edfa6d080c131a7f896c083c8abd1ea6db794e"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletLoginRule004.kt",
+              "sha256": "5fd2079eba8daaa1d071fbb1115973ac5f3044e56f3dec22eb708c74920d1b65"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wechat/WeChatTabletMonitor.kt",
+              "sha256": "4781d219ae2ce52d19a306e84557e37f21f1609388a888a8ab1a1e1e59d54d8f"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComLocalRule.kt",
+              "sha256": "288b39ea735651c23d5b2a6be1069f52760ae5b83aa215fb8f65dce67dc36892"
+            },
+            {
+              "path": "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom/WeComSemanticRules.kt",
+              "sha256": "7ab5745a9c7a5ee0695d39bb9287e20f618f0d175e4d72c2d98ce7d291521c37"
+            },
+            {
+              "path": "gradle.properties",
+              "sha256": "4d6836d882d47b13a95255251968e4c977479d218f0dd064b6127b53788750fa"
+            },
+            {
+              "path": "gradle/dexkit-lock.json",
+              "sha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac"
+            },
+            {
+              "path": "gradle/libs.versions.toml",
+              "sha256": "3e1782e868c9c4776f4cb480053c4dad6381f4bb5f32bb621ad28234199419ba"
+            },
+            {
+              "path": "gradle/wrapper/gradle-wrapper.properties",
+              "sha256": "6b01eb188212a3949043b3cf292e0709eb22e9316536873637f5dca2dec689a3"
+            },
+            {
+              "path": "scripts/ci/acceptance.py",
+              "sha256": "3a15087d5e43a8ae4d3d917e15bb49321fa771ce05a16b412dd35644f14829cb"
+            },
+            {
+              "path": "scripts/ci/acceptance_reuse.py",
+              "sha256": "177ba6b35569e5a2bd2cb544180a1c916b2388e624314514a2d767be68e0888e"
+            },
+            {
+              "path": "scripts/ci/adaptation_checkpoint.py",
+              "sha256": "4d104313e1cd4be2b981615fdcf442788375cb3fa614cae2b0027f8089b366fe"
+            },
+            {
+              "path": "scripts/ci/adaptation_summary.py",
+              "sha256": "9f78ab408ae4ad0843b7a95e75e2dc847929163cc185adad482a29bab856d96e"
+            },
+            {
+              "path": "scripts/ci/adb-device.sh",
+              "sha256": "a5f5538bccc8d847301a17bcfe6346491b8d42886247c9353991d3c66e0ea1f8"
+            },
+            {
+              "path": "scripts/ci/adb_relay.py",
+              "sha256": "c92f9741fd02852f93270bd0115cfa2c3185114e6c3972b58ab72e3dab41b652"
+            },
+            {
+              "path": "scripts/ci/adb_relay_client.py",
+              "sha256": "9ad2a8fa140024df41551199f0145487269ae3781091c4c04369bb63ebf156e5"
+            },
+            {
+              "path": "scripts/ci/apk_inputs.py",
+              "sha256": "1e9ea4e81192bcb18d21317a2c28a80194263177dd9f4b982ae7a3c994663b0d"
+            },
+            {
+              "path": "scripts/ci/app_policy.py",
+              "sha256": "56bcc83eff0333c1d9f4bedb5bf85c9e2d6f1695d9192267bd65b8a2d196d87e"
+            },
+            {
+              "path": "scripts/ci/apps/__init__.py",
+              "sha256": "95c0ae09069a9efbc7053bfd64cb69cb41453f7c5c987fd630adecd498983361"
+            },
+            {
+              "path": "scripts/ci/apps/qq/__init__.py",
+              "sha256": "50365caf91f8d449468c8e5eb611a76adc00a592ef4bfd88834a79677d941b0d"
+            },
+            {
+              "path": "scripts/ci/apps/qq/discovery_policy.py",
+              "sha256": "93d01547050553e72ff04427bf5163a4b8bb080b2087ab03ab3571a9dbfa00b9"
+            },
+            {
+              "path": "scripts/ci/apps/qq/download_policy.py",
+              "sha256": "d8f9fd3f5ff0274f9b2b1580801ba8bd720c615737c11dac838a58ce67f91c24"
+            },
+            {
+              "path": "scripts/ci/apps/qq/download_routes.py",
+              "sha256": "a8e00b1c4760af026893fc9ca01909a12e4cd7ce6f9da1cf30fd9b6babe9957f"
+            },
+            {
+              "path": "scripts/ci/apps/qq/download_transport.py",
+              "sha256": "a6311cf67febf8528399532b60c7794fd2794c92892faa0f312d15bd7cc3ad8d"
+            },
+            {
+              "path": "scripts/ci/apps/qq/packet_capture.py",
+              "sha256": "53d959f279991a70b8eb547eac574a80663c41478c46177903aae074bcaf819e"
+            },
+            {
+              "path": "scripts/ci/apps/qq/prepare_probe.py",
+              "sha256": "82c5d93594b19f3881755589b5b28ec685336194b4ca2cd45f143c131c850821"
+            },
+            {
+              "path": "scripts/ci/apps/qq/probe/collector.c",
+              "sha256": "de76cf4c3c34aa8a2bc3a1371d5873ed8ff8a8d87d9dd759ad8e40dc6fd584c4"
+            },
+            {
+              "path": "scripts/ci/apps/qq/request_protocol.py",
+              "sha256": "18be00ccb137af7dc410dbcea41b7baab017dadd6330f16d2e2b62fbd81e228f"
+            },
+            {
+              "path": "scripts/ci/apps/qq/runtime_policy.py",
+              "sha256": "143a3b06bca84570f896acc5b953ede87a98b9b26f8ea24d3939f357c117d508"
+            },
+            {
+              "path": "scripts/ci/apps/qq/runtime_probe.py",
+              "sha256": "2ea1a616ed5a47ac1c262039a7c6ebbb84cb2eff92212c07cf60e1a96d6aeedd"
+            },
+            {
+              "path": "scripts/ci/apps/wechat/__init__.py",
+              "sha256": "e5de67658b75c5b92956986ec11177f954593cb2deb2c68be448bd9461f6ea1a"
+            },
+            {
+              "path": "scripts/ci/apps/wechat/discovery_policy.py",
+              "sha256": "1eb8b656532c9c4aa0dad20fa3393c4acb2c35093d797aca236f9d501b727748"
+            },
+            {
+              "path": "scripts/ci/apps/wechat/runtime_policy.py",
+              "sha256": "a244c59780d7bd2f2d23e45084f481d3b01435c1e2b545c2be1ece527218865e"
+            },
+            {
+              "path": "scripts/ci/apps/wecom/__init__.py",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "scripts/ci/apps/wecom/discovery_policy.py",
+              "sha256": "93fa4e285b3a7effd0d6fd9551cff3c35950c69b16e562cf2d8275314625303c"
+            },
+            {
+              "path": "scripts/ci/apps/wecom/runtime_policy.py",
+              "sha256": "8961780145c7c0baddad1633c3530de60291fbc1a4b62a7ad7cf2be495646cda"
+            },
+            {
+              "path": "scripts/ci/build_badge.py",
+              "sha256": "454abf21e1932a44d455cc38d7c77a82188fc4dcf54444b22bdacfd54faf5efa"
+            },
+            {
+              "path": "scripts/ci/build_module.sh",
+              "sha256": "8e0a8247339c438cd468b815be45d20b352dcaa5bfec5c03d208ab72d59341ee"
+            },
+            {
+              "path": "scripts/ci/candidate_selection.py",
+              "sha256": "797eec3a12852eb44e70ead36d669436e3f9f824afb67282fd2d11f1dd76725b"
+            },
+            {
+              "path": "scripts/ci/codex_adaptation.py",
+              "sha256": "875c7c9dc0d0f671a94e4973c89f3a6a76f9e7f82452971a75ac44615585ca13"
+            },
+            {
+              "path": "scripts/ci/codex_goal.py",
+              "sha256": "4c0ee1fff86053f5c7af2f67abbbf7b9376f69c2e6f630299e1e5725ebcb334d"
+            },
+            {
+              "path": "scripts/ci/codex_live.mjs",
+              "sha256": "2e4121e719137055575caff5aad33be559114f35ba615c43bd61c43238db23e7"
+            },
+            {
+              "path": "scripts/ci/codex_live_cli.mjs",
+              "sha256": "136264ae1372a9733d503f3b117a914b492a2275f3fddcdffdbbcaff043b985c"
+            },
+            {
+              "path": "scripts/ci/codex_observation.py",
+              "sha256": "c7e50bb7104c54041029b1bfdf77cc97dae041809658a1326bae36056c9f8b35"
+            },
+            {
+              "path": "scripts/ci/codex_sandbox.py",
+              "sha256": "b54aaca0ff39884a28c8a95819487237ab8f9479adcf3ebaad12146ac89f2a3e"
+            },
+            {
+              "path": "scripts/ci/codex_session_checkpoint.py",
+              "sha256": "fa6b757f5318aafae3e98b7cd39879c8ea67b5778cf061e75628411691d5cbe6"
+            },
+            {
+              "path": "scripts/ci/codex_task.py",
+              "sha256": "67ce9863b32434d57e44826c3b80e39b794b0b29d393b8dbaa00d4fba1854412"
+            },
+            {
+              "path": "scripts/ci/codex_trace.py",
+              "sha256": "f3f2e38c69d3773348b86aa07443d645af1a969f5a1235cee155440e53087faa"
+            },
+            {
+              "path": "scripts/ci/compatibility_badge.py",
+              "sha256": "06bddd9b6ce6869df2735a4798a6145102c62384dd9ff90a5f9b93e17e90eff2"
+            },
+            {
+              "path": "scripts/ci/dex_descriptors.py",
+              "sha256": "07b0db9abbf2aedea2af5f3f05fd6c29ad0ff8f8a079fb4500b15c319f80ab11"
+            },
+            {
+              "path": "scripts/ci/discover_latest_wechat.py",
+              "sha256": "237b97204861ace9107089a92430c873699b0cd445015ce73db1ece8de475871"
+            },
+            {
+              "path": "scripts/ci/download_diagnostics.py",
+              "sha256": "f1a21be28847413b7d8c37f0c5552db4e1ef0c5f82829cf98b5ac85b169eb0ab"
+            },
+            {
+              "path": "scripts/ci/download_url.py",
+              "sha256": "fd7a6046ea72e2ffd01f3fe732ae2c6811ab5012171def762747b47b8aeaf535"
+            },
+            {
+              "path": "scripts/ci/effective_code_probe_report.py",
+              "sha256": "9002f87d3ac58eb0d212062241d6934f7fac37e797bfe5f3b158dfed82041dce"
+            },
+            {
+              "path": "scripts/ci/fetch_latest_wechat_apk.py",
+              "sha256": "1058d816fd39e7d1d4d52236e125de0ef748f977f122f467547ec61d3b47f224"
+            },
+            {
+              "path": "scripts/ci/framework.py",
+              "sha256": "5f6a7d411b0ac678b0a8e95588ff4f149402cc56bdccf915579732e5fb83d554"
+            },
+            {
+              "path": "scripts/ci/gradle_failure_evidence.init.gradle",
+              "sha256": "88751276e7716adadfbc98584c7cb934f281fb7cbff745df21f4e14e476eceef"
+            },
+            {
+              "path": "scripts/ci/grouped_static_regression.py",
+              "sha256": "52fbe951589b468798158a90bef5771898d2a6b84b4fb39eab26e3eb8793fcbf"
+            },
+            {
+              "path": "scripts/ci/host-build.sh",
+              "sha256": "fb7a50ab8cd4ec13e4db3bb16cd24529878c634b07acb1a2b63bd079c2dc639a"
+            },
+            {
+              "path": "scripts/ci/host-runtime.sh",
+              "sha256": "61e84ad192d55d35a4719f79d932ce3a775ed3ad10268b581daf0629aadbabb9"
+            },
+            {
+              "path": "scripts/ci/host_build.py",
+              "sha256": "6dfe1297a25bb868c699b752d90910d764d34a535cfc1b5f73f3d70041fda5b0"
+            },
+            {
+              "path": "scripts/ci/host_runtime.py",
+              "sha256": "6c8caf5d3d280ba9ec5215865ee9835f4f8f8da0ddcc87dd036dc9696fbbb14c"
+            },
+            {
+              "path": "scripts/ci/install_dexsql.py",
+              "sha256": "970a6331a3392cd3f572920a6ccdff670fc4aac599f73b0968effaeb554aef06"
+            },
+            {
+              "path": "scripts/ci/jadx-serial.sh",
+              "sha256": "60d2100e69a5fc975b2951692740f128c104b67affc6a279e8e229884df8b4b3"
+            },
+            {
+              "path": "scripts/ci/java-analysis.py",
+              "sha256": "e200728f5b69837982a029fffd485950823cea53c77c3171232bd3ae08c36816"
+            },
+            {
+              "path": "scripts/ci/prepare_arm64_sdk_host.sh",
+              "sha256": "c5a2dd943e015c74e38166f0e4c89f662e0daaeb5daff12719571f65e7971b3b"
+            },
+            {
+              "path": "scripts/ci/prepare_dexkit.py",
+              "sha256": "f6f0350415ca6e55c9cce8e7762e28d5aee99d3f93bad28f02c77043b7c8a1ba"
+            },
+            {
+              "path": "scripts/ci/prepare_dexkit_system_deps.py",
+              "sha256": "604cf1d6d12fab40084c9244d2eb5a2f2950a63a93417a837d74508779930de3"
+            },
+            {
+              "path": "scripts/ci/redroid_adaptation.py",
+              "sha256": "71f6411bfa1ea1546bf3a9a2bccfcb414da3fb469abdb856888d8ea842adb6cc"
+            },
+            {
+              "path": "scripts/ci/redroid_app_smoke.py",
+              "sha256": "6f9c40bee6cab5037d4619af3e767d510afe0461a8c06ea1cefd8c92df70c74f"
+            },
+            {
+              "path": "scripts/ci/redroid_environment_probe.py",
+              "sha256": "3958e09abaeaabdfeed1703f7a14088e2fef3c442eff71d21be88e64bad3da35"
+            },
+            {
+              "path": "scripts/ci/redroid_prepare_apps.py",
+              "sha256": "1324e48747cf22c7d853e4b4c1962f97cb74e6c53835fd583f09df3a55b5c352"
+            },
+            {
+              "path": "scripts/ci/redroid_ui_smoke.py",
+              "sha256": "ee374cd507b6595505f15a90f24c2663389334013179d00ea0b424927c9c1e31"
+            },
+            {
+              "path": "scripts/ci/register_official_acceptance.py",
+              "sha256": "9f7e15de28d270969cb54101dd04d4f9197fb515ae132dd2a802fda1ea1d9900"
+            },
+            {
+              "path": "scripts/ci/regression_groups.py",
+              "sha256": "64be44b6e5d78f48163ae63cdebd805a0de299dc0c01aa0aef48f7f44c654b96"
+            },
+            {
+              "path": "scripts/ci/run_unit_tests.py",
+              "sha256": "80085b84b9e59821aeda5e7bb1a5c07cdedd7cf793b9cde1ebd245aa9981cfdd"
+            },
+            {
+              "path": "scripts/ci/runtime_adaptation.py",
+              "sha256": "c845190a1740880d602f8d74df7968359617f51ab131847ebd3219ae95b8c641"
+            },
+            {
+              "path": "scripts/ci/runtime_smoke.py",
+              "sha256": "421be7b31718ca8ad8f396f86450ed81aec28f23208b089b46e72e4b8207181b"
+            },
+            {
+              "path": "scripts/ci/runtime_task.py",
+              "sha256": "42fe97505535f724c6ff7d717b1c7070fb1a2454dff1b52b243a00aabaa9f564"
+            },
+            {
+              "path": "scripts/ci/runtime_tooling_probe.py",
+              "sha256": "b8d72b4b3139269e56f574a8b476e10bffa0bf63c3fb4ad497aed2695f8ab80b"
+            },
+            {
+              "path": "scripts/ci/semantic_hook_evidence.py",
+              "sha256": "b2f5cfb448fde8834b4b17ee9b6d8f722428891726d2349b6185aa6e8c87c24d"
+            },
+            {
+              "path": "scripts/ci/semantic_protocol.py",
+              "sha256": "0865c79a9478d13e1e5b6a577f04566e507deb15101fdec1a619a44b59de6e9f"
+            },
+            {
+              "path": "scripts/ci/semantic_regression_baseline.py",
+              "sha256": "566ea61a45a82e816e48be6209158cd3f4d69593d3a7a4d17b71ac6c6feea0d1"
+            },
+            {
+              "path": "scripts/ci/semantic_runtime_events.py",
+              "sha256": "9c3f3012e25ba9d8e6d0d49a487fc0f37043b5a00ea578eda71de20c483a5d7f"
+            },
+            {
+              "path": "scripts/ci/semantic_validation.py",
+              "sha256": "d355051a34298facf9db473170d1b47e6aef659a21dc42536c62ffe345529754"
+            },
+            {
+              "path": "scripts/ci/stage_runtime_module.py",
+              "sha256": "0e30f7e10e38ee596933c1bd5cd7e71598b41bdf34c5b1cd0ebcc1781da2f9e9"
+            },
+            {
+              "path": "scripts/ci/static_regression.py",
+              "sha256": "61f806d0af60d13a833d3ebcf019dd8c759db627b282a326515af2e2d436ae38"
+            },
+            {
+              "path": "scripts/ci/write_candidate_failure_report.py",
+              "sha256": "51bb849181bc7e85738b05c10acbb78c71e4c34eeba0cda30c620e753999bfc0"
+            },
+            {
+              "path": "settings.gradle.kts",
+              "sha256": "a8c79bc3546a3b00ee4eb7eadf9fe7c5bbe03d6d002eea03348f5e5df431d201"
+            }
+          ],
+          "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+          "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+          "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+          "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+          "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+          "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+          "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+          "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+          "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+          "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd"
+        },
+        "dexkit": {
+          "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+          "ruleImplementationSha256": "de539c895c99ba7370f76dc573b72f839ac92e2a369329b06a85c56543e569ab",
+          "sharedResolverImplementationSha256": "7845442f16cbde12a84b05c56adbc9e4d0d726b0f8484a84db9adc9dda998133",
+          "dexkitLockSha256": "e79052203ac5834a2ae2f508b9d184ae0765159337a85e6a5cef250ae51dfbac",
+          "dexkitSourceCommit": "c9cd12a14b75409bebd2f73e4dfc5ff575df3eb8",
+          "dexkitApiSha256": "34a8c16d548aa7d8562128f4d2293cec4e0f9896bb1f46224dcd532e878900f5",
+          "dexkitNativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+          "dexkitPlatform": "linux-x86_64",
+          "dexkitAndroidApiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+          "dexkitLinuxAarch64NativeSha256": "f23e51a19c10dcf1c395f6bef168af72aab3c9e06edae9446ad8368eb7f5495f",
+          "dexkitLinuxX8664NativeSha256": "9c085b60c6aed18fa65026837f024167b21bfd5b60439c3e6ba4db98901c2ed1",
+          "dexkitAndroidArm64NativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+          "strategyImplementationSha256": "0179dcbb074f219cc15b66986ed76db6bb63b0659837399430c69b31ef86cf89",
+          "cacheIdentitySha256": "458ae99e23e16af3c1efc84eb575cd049d1def2c1831c0b6932dc1a49802ed9f",
+          "sourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+          "routeConfigurationSha256": "389229df228a5bea5bc9b1680e524bb9ba4affd5f3f29a954aefd2dd5ca70842",
+          "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+          "fingerprintFileSha256": "b3f1ddf9613cf946512c90f138b0988633b5162c5feafdc552c17c6e3bc50c49"
+        }
+      }
+    }
+  },
+  "moduleApkSha256": "f0c301cc409dc5bb0f7aefc7c768f81867dc160bf61e5700eb7752b72bb4d936",
+  "noAccountAuthentication": true,
+  "target": {
+    "ro.hardware": "redroid",
+    "ro.build.version.sdk": "34",
+    "ro.product.cpu.abi": "arm64-v8a",
+    "ro.build.fingerprint": "redroid/redroid_arm64_only/redroid_arm64_only:14/UD2A.240505.001.W1/eng.frank.20240527.152423:userdebug/test-keys"
+  },
+  "installedIdentities": {
+    "schemaVersion": 1,
+    "app": {
+      "packageName": "com.tencent.mm",
+      "baseApkPath": "/data/app/~~KdcYh1nRDT71Q8G7dRtigw==/com.tencent.mm-F6wJAGh9DTgLvaLCt2UmmQ==/base.apk",
+      "baseApkSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef"
+    },
+    "module": {
+      "packageName": "io.github.nku100.impad",
+      "baseApkPath": "/data/app/~~2SO69uNQ38RxabPNRpMLZw==/io.github.nku100.impad-JtRHdzFMzy0p5GL5amK1tw==/base.apk",
+      "baseApkSha256": "f0c301cc409dc5bb0f7aefc7c768f81867dc160bf61e5700eb7752b72bb4d936"
+    }
+  },
+  "managerStates": {
+    "initial": {
+      "moduleEnabled": true,
+      "scopeVerified": true
+    },
+    "disabled": {
+      "moduleEnabled": false,
+      "scopeVerified": true
+    },
+    "enabled": {
+      "moduleEnabled": true,
+      "scopeVerified": true
+    },
+    "final": {
+      "moduleEnabled": true,
+      "scopeVerified": true
+    }
+  },
+  "initialManagerState": {
+    "moduleEnabled": true,
+    "scopeVerified": true
+  },
+  "runtimeDiagnostics": {
+    "moduleLoaded": "OBSERVED",
+    "compatibility": "COMPATIBLE",
+    "hookInstallation": "INSTALLED_3",
+    "resolvedHooks": [],
+    "records": [
+      "12-28 22:44:15.051  3069  3069 I LSPosedFramework: (com.tencent.mm)[io.github.nku100.impad,ImPad,bfd-1a2bed3664b-2-1,0,1] wechat-early-after phase=early_enter timeNs=175028983734",
+      "12-28 22:44:15.051  3069  3069 I LSPosedFramework: (com.tencent.mm)[io.github.nku100.impad,ImPad,bfd-1a2bed3664b-2-2,0,1] rule-runtime event=tinker_ready elapsedRealtimeNs=175029282358 contextPackage=com.tencent.mm loaderClass=dalvik.system.PathClassLoader",
+      "12-28 22:44:15.085  3069  3069 I LSPosedFramework: (com.tencent.mm)[io.github.nku100.impad,ImPad,bfd-1a2bed3664b-2-3,0,1] rule-runtime event=native_loaded elapsedRealtimeNs=175063141791 apiSha256=8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e nativeSha256=0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd nativeAbi=arm64-v8a packagingMode=APK_DIRECT sourceApkPath=/data/app/~~2SO69uNQ38RxabPNRpMLZw==/io.github.nku100.impad-JtRHdzFMzy0p5GL5amK1tw==/base.apk nativeLoadPath=/data/app/~~2SO69uNQ38RxabPNRpMLZw==/io.github.nku100.impad-JtRHdzFMzy0p5GL5amK1tw==/base.apk!/lib/arm64-v8a/libdexkit.so",
+      "12-28 22:44:18.889  3069  3069 I LSPosedFramework: (com.tencent.mm)[io.github.nku100.impad,ImPad,bfd-1a2bed3664b-2-4,0,1] rule-runtime event=semantic_plan protocolVersion=2 elapsedRealtimeNs=178866820970 executionSha256=e66a3b5065b45c2fd3cdbb30dd8d441f775c465a947a5a370ccb40062b484a17 plan=eyJzbmFwc2hvdFNoYTI1NiI6ImYyYjFhNzAzMGEyYzUxNDRmZmFmZTZlNmFiMzFhYTA0NzUyNmZlZTE3MjIxM2M0NTg1NjlmOTVjMGY2MDUwZjciLCJjb250cmFjdElkIjoid2VjaGF0X3RhYmxldF9sb2dpbiIsImNvbnRyYWN0UmV2aXNpb24iOjIsInN0cmF0ZWd5SWQiOiJ3ZWNoYXRfdGFibGV0X2xvZ2luX2NhbGxiYWNrcyIsInN0cmF0ZWd5UmV2aXNpb24iOjIsImhvb2tzIjpbeyJyb2xlIjoiaW5uZXIiLCJkZXNjcmlwdG9yIjoiTGNvbS90ZW5jZW50L21tL3VpL3ZrOy0-YihMaTA2L3cwOylaIiwic2hhcGUiOnsicGFyYW1ldGVycyI6WyJpMDYudzAiXSwicmV0dXJuVHlwZSI6ImJvb2xlYW4iLCJpc1N0YXRpYyI6dHJ1ZX0sInNvdXJjZSI6eyJsb2FkZXJJZCI6ImxvYWRlci0wIiwiZGV4SW5kZXgiOjEyLCJkZXhTaGEyNTYiOiJhNzJiNDU4OWE1OWIzOTczZDAyYzYwNmQwZTYwZWM3ZGJiMTQwNmE1NDBlM2ZlNzMxNjdmYWY2NDM4MGY2NjVmIn0sInBoYXNlIjoiQUZURVIiLCJjb25maWd1cmF0aW9uIjp7InBvbGljeSI6ImNhY2hlX3RydWVfYWZ0ZXIiLCJjYWNoZUZpZWxkIjoiTGNvbS90ZW5jZW50L21tL3VpL3ZrOy0-ZzpMamF2YS9sYW5nL0Jvb2xlYW47IiwibW9uaXRvckZpZWxkIjoiTGNvbS90ZW5jZW50L21tL3VpL3ZrOy0-ZjpMamF2YS9sYW5nL09iamVjdDsifX0seyJyb2xlIjoidGFibGV0IiwiZGVzY3JpcHRvciI6Ikxjb20vdGVuY2VudC9tbS91aS92azstPkMoKVoiLCJzaGFwZSI6eyJwYXJhbWV0ZXJzIjpbXSwicmV0dXJuVHlwZSI6ImJvb2xlYW4iLCJpc1N0YXRpYyI6dHJ1ZX0sInNvdXJjZSI6eyJsb2FkZXJJZCI6ImxvYWRlci0wIiwiZGV4SW5kZXgiOjEyLCJkZXhTaGEyNTYiOiJhNzJiNDU4OWE1OWIzOTczZDAyYzYwNmQwZTYwZWM3ZGJiMTQwNmE1NDBlM2ZlNzMxNjdmYWY2NDM4MGY2NjVmIn0sInBoYXNlIjoiQUZURVIiLCJjb25maWd1cmF0aW9uIjp7InBvbGljeSI6Im91dHNpZGVfY2hhdF90cnVlIn19LHsicm9sZSI6ImxvZ2luIiwiZGVzY3JpcHRvciI6IkxpZDEvazA7LT5iKExhbmRyb2lkL3ZpZXcvVmlldztMYW5kcm9pZHgvbGlmZWN5Y2xlL3k7TGphdmEvbGFuZy9SdW5uYWJsZTspViIsInNoYXBlIjp7InBhcmFtZXRlcnMiOlsiYW5kcm9pZC52aWV3LlZpZXciLCJhbmRyb2lkeC5saWZlY3ljbGUueSIsImphdmEubGFuZy5SdW5uYWJsZSJdLCJyZXR1cm5UeXBlIjoidm9pZCIsImlzU3RhdGljIjpmYWxzZX0sInNvdXJjZSI6eyJsb2FkZXJJZCI6ImxvYWRlci0wIiwiZGV4SW5kZXgiOjksImRleFNoYTI1NiI6IjhkNzg1MTAwMjM1MzAwODVkYjE5ZTMyNTFmNzZjNTRhMDA5NTA5ZjU4ZDhlMjgzNTdhODYzMWJmODVkYjY5MDQifSwicGhhc2UiOiJBRlRFUiIsImNvbmZpZ3VyYXRpb24iOnsicG9saWN5Ijoic2hvd19oaWRkZW5fbG9naW5fdmlldyJ9fV0sInNjaGVtYVZlcnNpb24iOjF9 cacheHit=false attempts=1",
+      "12-28 22:44:18.889  3069  3069 I LSPosedFramework: (com.tencent.mm)[io.github.nku100.impad,ImPad,bfd-1a2bed3664b-2-5,0,1] rule-runtime event=hook_installed protocolVersion=2 elapsedRealtimeNs=178867312050 contractId=wechat_tablet_login contractRevision=2 strategyId=wechat_tablet_login_callbacks strategyRevision=2 executionSha256=e66a3b5065b45c2fd3cdbb30dd8d441f775c465a947a5a370ccb40062b484a17 snapshotSha256=f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7 hookCount=3 processName=com.tencent.mm",
+      "12-28 22:44:19.171  3069  3069 I LSPosedFramework: (com.tencent.mm)[io.github.nku100.impad,ImPad,bfd-1a2bed3664b-2-6,0,1] wechat-early-after phase=delegate_attached timeNs=179148941219"
+    ]
+  },
+  "runtimeLifecycleEvidence": {
+    "tinkerEvidence": {
+      "status": "READY",
+      "contextPackage": "com.tencent.mm",
+      "loaderClass": "dalvik.system.PathClassLoader",
+      "elapsedRealtimeNs": 175029282358
+    },
+    "nativeEvidence": {
+      "status": "LOADED",
+      "apiSha256": "8df532c4126b58490667f71127dc57aef62ccf3578d1d17330f2a1cb8836218e",
+      "nativeSha256": "0444cf15146c256e8bbd2154ae8b120130dab47e9226c7e853a7d653737a95cd",
+      "nativeAbi": "arm64-v8a",
+      "packagingMode": "APK_DIRECT",
+      "sourceApkPath": "/data/app/~~2SO69uNQ38RxabPNRpMLZw==/io.github.nku100.impad-JtRHdzFMzy0p5GL5amK1tw==/base.apk",
+      "nativeLoadPath": "/data/app/~~2SO69uNQ38RxabPNRpMLZw==/io.github.nku100.impad-JtRHdzFMzy0p5GL5amK1tw==/base.apk!/lib/arm64-v8a/libdexkit.so",
+      "elapsedRealtimeNs": 175063141791
+    },
+    "semanticPlanEvidence": {
+      "status": "RESOLVED",
+      "protocolVersion": 2,
+      "executionSha256": "e66a3b5065b45c2fd3cdbb30dd8d441f775c465a947a5a370ccb40062b484a17",
+      "snapshotSha256": "f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7",
+      "cacheHit": false,
+      "attempts": 1,
+      "elapsedRealtimeNs": 178866820970
+    },
+    "hookEvidence": {
+      "status": "INSTALLED",
+      "protocolVersion": 2,
+      "contractId": "wechat_tablet_login",
+      "contractRevision": 2,
+      "strategyId": "wechat_tablet_login_callbacks",
+      "strategyRevision": 2,
+      "executionSha256": "e66a3b5065b45c2fd3cdbb30dd8d441f775c465a947a5a370ccb40062b484a17",
+      "snapshotSha256": "f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7",
+      "completePlan": {
+        "snapshotSha256": "f2b1a7030a2c5144ffafe6e6ab31aa047526fee172213c458569f95c0f6050f7",
+        "contractId": "wechat_tablet_login",
+        "contractRevision": 2,
+        "strategyId": "wechat_tablet_login_callbacks",
+        "strategyRevision": 2,
+        "hooks": [
+          {
+            "role": "inner",
+            "descriptor": "Lcom/tencent/mm/ui/vk;->b(Li06/w0;)Z",
+            "shape": {
+              "parameters": [
+                "i06.w0"
+              ],
+              "returnType": "boolean",
+              "isStatic": true
+            },
+            "source": {
+              "loaderId": "loader-0",
+              "dexIndex": 12,
+              "dexSha256": "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f"
+            },
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "cache_true_after",
+              "cacheField": "Lcom/tencent/mm/ui/vk;->g:Ljava/lang/Boolean;",
+              "monitorField": "Lcom/tencent/mm/ui/vk;->f:Ljava/lang/Object;"
+            }
+          },
+          {
+            "role": "tablet",
+            "descriptor": "Lcom/tencent/mm/ui/vk;->C()Z",
+            "shape": {
+              "parameters": [],
+              "returnType": "boolean",
+              "isStatic": true
+            },
+            "source": {
+              "loaderId": "loader-0",
+              "dexIndex": 12,
+              "dexSha256": "a72b4589a59b3973d02c606d0e60ec7dbb1406a540e3fe73167faf64380f665f"
+            },
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "outside_chat_true"
+            }
+          },
+          {
+            "role": "login",
+            "descriptor": "Lid1/k0;->b(Landroid/view/View;Landroidx/lifecycle/y;Ljava/lang/Runnable;)V",
+            "shape": {
+              "parameters": [
+                "android.view.View",
+                "androidx.lifecycle.y",
+                "java.lang.Runnable"
+              ],
+              "returnType": "void",
+              "isStatic": false
+            },
+            "source": {
+              "loaderId": "loader-0",
+              "dexIndex": 9,
+              "dexSha256": "8d78510023530085db19e3251f76c54a009509f58d8e28357a8631bf85db6904"
+            },
+            "phase": "AFTER",
+            "configuration": {
+              "policy": "show_hidden_login_view"
+            }
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "hookCount": 3,
+      "processName": "com.tencent.mm"
+    },
+    "hookCount": 3,
+    "timingEvidence": {
+      "readyBeforeNative": true,
+      "nativeBeforePlan": true,
+      "planBeforeHook": true,
+      "tinkerBeforeNative": true,
+      "qfixBeforeNative": false,
+      "nativeBeforeHook": true,
+      "compatibleBeforeHook": true
+    }
+  },
+  "enabled": {
+    "moduleEnabled": true,
+    "scopeVerified": true,
+    "loginPageReady": true,
+    "tabletEntry": true
+  },
+  "qrPage": "LoginAsExDeviceUI",
+  "qrStable": true,
+  "finalManagerState": {
+    "moduleEnabled": true,
+    "scopeVerified": true
+  },
+  "runtimeValidationSha256": "a27d65006c082431a7057532001548754bfb5bfe5b348eef8641c4c964c97b69",
+  "baselineEvidence": {
+    "moduleEnabled": false,
+    "scopeVerified": true,
+    "loginPageReady": true,
+    "tabletEntry": false
+  },
+  "packageName": "com.tencent.mm",
+  "abi": "arm64-v8a",
+  "apkSha256": "9c95d2d2ce0c2d448dd199e061c5f17601a7325d9746e60cfcdc581057dbd1ef",
+  "baseline": "NO_TABLET_ENTRY",
+  "hookIds": [
+    "tablet",
+    "login"
+  ],
+  "hooks": 2,
+  "moduleSourceTreeSha256": "8dbd62035124b3187c8d5a8440db90fc5007b83864b3e2c8daae630d773d8985",
+  "ruleCatalogSha256": "e41598eae9b8c685bbfc371cac3d9da233882ddcfbd257eac3c5f74f00a7a622",
+  "recognitionSha256": "925951e940e64164fa15c66dc0cb89a95dab6d8a58c908ebb6d8322a8ca76953",
+  "dependencyLockSha256": "c4178fd20cd8c2749e7525323a662bd2054ff73523a19a2e129bc8b6b667937a",
+  "evidence": [
+    {
+      "path": "apps/wechat/app-hook-logs.txt",
+      "sha256": "cfa89bfb2171a75038d2e6e4166c230c03eee5f15f3771ff05102891c68f61ad"
+    },
+    {
+      "path": "apps/wechat/installed-identities.json",
+      "sha256": "b5600ac89e25de8bdb18a04002eb50b322ac4b459cdd00dd445d7a4fc4153f29"
+    },
+    {
+      "path": "apps/wechat/logcat.txt",
+      "sha256": "419c021c0bfe6535e8cb9d1bfb4539b5aaff053d882b820248f229abc5bfaaf6"
+    },
+    {
+      "path": "apps/wechat/manager-current-activity.txt",
+      "sha256": "e9fb7f19c0f5109fb45ee7acc08ba0301865f8d04d7aabc2d0d3e8e65e630d05"
+    },
+    {
+      "path": "apps/wechat/manager-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/manager-current-ocr.tsv",
+      "sha256": "fc170e8b3a52887d53fe7fb9246466792a5637684cd5d370b695cc57f51510a6"
+    },
+    {
+      "path": "apps/wechat/manager-current.png",
+      "sha256": "a62e9ef1742767e8df7c663c84391de281bd4c079b8448bb8d3b51a507f8af9e"
+    },
+    {
+      "path": "apps/wechat/manager-current.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "path": "apps/wechat/manager-enable-requested-activity.txt",
+      "sha256": "5fde5dd8682a8d2a3a1aa0082354840ab94085c1334058dd59d3ca4fe2c43499"
+    },
+    {
+      "path": "apps/wechat/manager-enable-requested-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/manager-enable-requested.png",
+      "sha256": "29e6f2dd911e196dd25787b4455151595e359c8cd7e5055c4a17d7c7ec7dd510"
+    },
+    {
+      "path": "apps/wechat/manager-enable-requested.xml",
+      "sha256": "4c557e09d44242e6adf37cbd553eb65af809bbc6e1931108bb497474694ac2b3"
+    },
+    {
+      "path": "apps/wechat/manager-module-state.json",
+      "sha256": "501a11c33ad8759cbd2d539b4078deee8e930fff335dec7af5cd14066acf72a5"
+    },
+    {
+      "path": "apps/wechat/manager-state-disabled.json",
+      "sha256": "52c9aeb4578a08dbc615c40a267d5700eb5dc05fc3e164b2e475ee2f7f672d73"
+    },
+    {
+      "path": "apps/wechat/manager-state-enabled.json",
+      "sha256": "8a92c2eeb68315b2755735641e6ee149d2a0c8f9996184486ed10167472d61f9"
+    },
+    {
+      "path": "apps/wechat/manager-state-final.json",
+      "sha256": "8a92c2eeb68315b2755735641e6ee149d2a0c8f9996184486ed10167472d61f9"
+    },
+    {
+      "path": "apps/wechat/manager-state-initial.json",
+      "sha256": "8a92c2eeb68315b2755735641e6ee149d2a0c8f9996184486ed10167472d61f9"
+    },
+    {
+      "path": "apps/wechat/module-off-login-activity.txt",
+      "sha256": "16c1fe3186b73de8e7f0d8b5a9cdc4845bcc1aba156b61efd4c6eea623171187"
+    },
+    {
+      "path": "apps/wechat/module-off-login-current-activity.txt",
+      "sha256": "d00031c63cc3afaeba0b1e6f0a1505cd0fb57afda5ad1d61812c69ab74f4c986"
+    },
+    {
+      "path": "apps/wechat/module-off-login-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/module-off-login-current.png",
+      "sha256": "b6a6edfe241eb340b0dbfaa6802f9034289cc1b8cae4b0b5d2527959d0347fd4"
+    },
+    {
+      "path": "apps/wechat/module-off-login-current.xml",
+      "sha256": "b484fe37d9ced519a8c54f672dde5707cb09ddef1ac9566310b1a8fa74401fe0"
+    },
+    {
+      "path": "apps/wechat/module-off-login-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/module-off-login.png",
+      "sha256": "af8bf242811c7a02f84c0cdd0886c275ca021eab0018c24c7421416101470428"
+    },
+    {
+      "path": "apps/wechat/module-off-login.xml",
+      "sha256": "b484fe37d9ced519a8c54f672dde5707cb09ddef1ac9566310b1a8fa74401fe0"
+    },
+    {
+      "path": "apps/wechat/module-on-login-activity.txt",
+      "sha256": "00f5a29e99330ae9926e82f3aae2a7fa65548a71b08da8fd14b87ae281cfae52"
+    },
+    {
+      "path": "apps/wechat/module-on-login-current-activity.txt",
+      "sha256": "234ca9ebf5c9905e4193fbd0b3ac6bfc61301d434d5b4ebdc48f9807300c1ed8"
+    },
+    {
+      "path": "apps/wechat/module-on-login-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/module-on-login-current.png",
+      "sha256": "3f713d3f07d1690e71db410a3261673d2b9036ccdcebbeec69282de325dc6c15"
+    },
+    {
+      "path": "apps/wechat/module-on-login-current.xml",
+      "sha256": "e58f3dfe666faf5adceae3e9373e1bc73219b5029c8cd13718995a18cde61321"
+    },
+    {
+      "path": "apps/wechat/module-on-login-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/module-on-login.png",
+      "sha256": "3f713d3f07d1690e71db410a3261673d2b9036ccdcebbeec69282de325dc6c15"
+    },
+    {
+      "path": "apps/wechat/module-on-login.xml",
+      "sha256": "e58f3dfe666faf5adceae3e9373e1bc73219b5029c8cd13718995a18cde61321"
+    },
+    {
+      "path": "apps/wechat/processes.txt",
+      "sha256": "9c71cccd633b347ef0ce513209d248af6e9415d7a7c880c2c8af094c75526619"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-confirmed-activity.txt",
+      "sha256": "b88ff3a826e45c18c7b792446394308204535c930597903a02b3f57f395bd83f"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-confirmed-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-confirmed.png",
+      "sha256": "695302651712986d0891b1d79f79503bac184acc9c1e90c62d8d16d3bbf10158"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-confirmed.xml",
+      "sha256": "f868f9f574c87331acf3725062c43783d5086d7d914afb6a16c098306b809480"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-current-activity.txt",
+      "sha256": "c2bd0aff988ebece98f8a932a07fd0af2ceab9538169ae23a8bc26aea7e4ba9e"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-current-dump.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-current.png",
+      "sha256": "695302651712986d0891b1d79f79503bac184acc9c1e90c62d8d16d3bbf10158"
+    },
+    {
+      "path": "apps/wechat/tablet-qr-current.xml",
+      "sha256": "f868f9f574c87331acf3725062c43783d5086d7d914afb6a16c098306b809480"
+    }
+  ]
+}

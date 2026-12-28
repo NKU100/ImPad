@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "groupingVersion": 1,
+  "appId": "wechat",
+  "acceptanceSha256": "395029d4f96e2723c0214108cc6ca09326cce6218b61672c127d0d687c6f1b4a",
+  "excludedGroupIds": [
+    "rg1-6289dae6d52df527"
+  ],
+  "groups": [
+    {
+      "groupId": "rg1-3952837cf3d6717a",
+      "candidateRecordIds": [
+        "b5b8c51d-d848-4dbd-bb9a-2e32ea12cc03",
+        "9c514648-79a2-4014-9b65-19b4dcdab53d"
+      ],
+      "cacheMissRecordIds": [
+        "b5b8c51d-d848-4dbd-bb9a-2e32ea12cc03",
+        "9c514648-79a2-4014-9b65-19b4dcdab53d"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "b5b8c51d-d848-4dbd-bb9a-2e32ea12cc03",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "db465e430fd1877a823065afa71ab2820168167556306e4d3c81609dcefe3f32.json",
+        "sha256": "2df0e484568929b8656a6446b2a658e5831878f13e360bb39306c278367a77cc"
+      }
+    },
+    {
+      "groupId": "rg1-720effea97eb6d7c",
+      "candidateRecordIds": [
+        "6996edcd-5c0b-44dd-86a3-7ee6c37bf86d"
+      ],
+      "cacheMissRecordIds": [
+        "6996edcd-5c0b-44dd-86a3-7ee6c37bf86d"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "6996edcd-5c0b-44dd-86a3-7ee6c37bf86d",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "6b685ef42e898a1936e299c0a6a76207880da8fe15d1157c05046c4ed08c7706.json",
+        "sha256": "a8f042fd9ee1f859af1d0cf1fa515208e0cfb28e55938aa430466cdf856dfd8c"
+      }
+    },
+    {
+      "groupId": "rg1-b98993d7299822bd",
+      "candidateRecordIds": [
+        "26bc2927-b3c4-4c5e-a7d2-30d0cad17a89"
+      ],
+      "cacheMissRecordIds": [
+        "26bc2927-b3c4-4c5e-a7d2-30d0cad17a89"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "26bc2927-b3c4-4c5e-a7d2-30d0cad17a89",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "0df159e8d4c5e91262389309876ea83d56cb41c2a0d8981be6a2b5073d8fd03a.json",
+        "sha256": "4dfe723470d0f66d3994970b6a7a8406289023ce351d53b8b49d916dc6882c56"
+      }
+    }
+  ]
+}
