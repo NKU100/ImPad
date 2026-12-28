@@ -224,7 +224,6 @@ def report_files(ctx, state):
 def runtime_files(ctx, state):
     return [
         *report_files(ctx, state),
-        ctx.profile["appId"] + ".apk",
         "tools.json",
         "inputs.json",
         "module-identity.json",
@@ -238,6 +237,9 @@ def restore(ctx, state):
     for item in ctx.read(state["build"]["tools"])["files"]:
         ctx.verify(item)
     match_candidate(ctx, state["candidate"], read(ctx, CANDIDATE))
+    # AppSmoke also expects the legacy flat name. Transfer the base once and restore it locally.
+    base = ctx.verify(ctx.read(state["candidate"]["bundle"])["apks"][0])
+    os.link(base, ctx.file(ctx.profile["appId"] + ".apk"))
 
 
 def control(smoke, phase):
@@ -340,6 +342,70 @@ def judge(ctx, data):
         "REGRESSION_FAILED": "rejected",
     }.get(outcome, "unavailable")
     return dict(verdict=verdict, reason=outcome, proof=ctx.ref(VERDICT))
+
+
+def planRepair(ctx, data):
+    from scripts.ci import codex_adaptation
+    from scripts.ci.semantic_regression_baseline import load_verified_regression_pool
+
+    app = ctx.profile["appId"]
+    report = read(ctx, CANDIDATE)
+    match_candidate(ctx, data["candidate"], report)
+    checked = ctx.read(data["checkReport"])
+    runtime = data["phase"] == "judge"
+    if (
+        checked["identity"] != report["identity"]
+        or checked["static"] != ctx.ref(report["staticReport"])
+        or checked["regression"] != ctx.ref(REGRESSION)
+        or runtime != ("runtimeFailure" in report)
+        or data["proof"] != (ctx.ref(VERDICT) if runtime else data["checkReport"])
+    ):
+        raise ValueError("The failed candidate is not bound to this check")
+    codex_adaptation._validate_candidate_static(report, ctx.inputs)
+    pool = load_verified_regression_pool(Path.cwd(), app)
+    if not codex_adaptation.eligible_candidate(report, pool.cases, app):
+        return dict(eligible=False, reason="ALREADY_ACCEPTED")
+    binding = dict(
+        candidateKey=codex_adaptation.candidate_key(report),
+        acceptanceSha=pool.v2_sha256,
+        base=os.environ["GITHUB_SHA"],
+        phase=data["phase"],
+        proof=data["proof"],
+    )
+    return dict(eligible=True, context=ctx.write("repair-context.json", binding))
+
+
+def reviewPatch(ctx, data):
+    from scripts.ci.codex_adaptation import candidate_key
+    from scripts.ci.semantic_protocol import validate_catalog, validate_snapshot, validate_complete_plan
+
+    plan = ctx.read(data["context"])
+    report = ctx.read(data["checkReport"])
+    match_candidate(ctx, data["candidate"], report)
+    validate_catalog(report["ruleCatalog"], ctx.profile["appId"])
+    validate_snapshot(
+        report["snapshot"], [dict(path=r["path"], sha256=r["sha256"]) for r in report["apkFiles"]]
+    )
+    execution = validate_complete_plan(report["expectedPlan"], report["ruleCatalog"], report["snapshot"])
+    passed = (
+        report["schemaVersion"] == 2
+        and report["status"] == "STATIC_VERIFIED_PENDING_RUNTIME"
+        and report.get("blockers") == []
+        and report["expectedExecutionSha256"] == execution
+        and report["ruleCatalogSha256"] == report["ruleCatalog"]["ruleCatalogSha256"]
+        and candidate_key(report) == plan["candidateKey"]
+        and report["validatedPatchSha256"] == data["diff"]["sha256"]
+        and report["validatedBaseCommit"] == plan["base"] == os.environ["GITHUB_SHA"]
+        and report["acceptanceSnapshotSha256"] == report["v2SnapshotSha256"] == plan["acceptanceSha"]
+    )
+    proof = dict(
+        passed=passed, candidateKey=plan["candidateKey"], diff=data["diff"], check=data["checkReport"]
+    )
+    return dict(
+        passed=passed,
+        reason="PATCH_VERIFIED" if passed else "PATCH_IDENTITY_MISMATCH",
+        report=ctx.write("patch-review.json", proof),
+    )
 
 
 def record(ctx, data):

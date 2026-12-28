@@ -51,6 +51,8 @@ on:
         value: ${{ jobs.validation.outputs.candidate_artifact }}
       validation_outcome:
         value: ${{ jobs.validation.outputs.validation_outcome }}
+      repair_sha:
+        value: ${{ jobs.validation.outputs.repair_sha }}
       eligible:
         value: ${{ jobs.validation.outputs.eligible }}
       result_artifact:
@@ -80,7 +82,7 @@ permissions:
 
 jobs:
   validation:
-    uses: NKU100/LSPosedModuleCI/.github/workflows/compatibility.yml@fc4b16a620f85dd3816331fe019e806df7299102
+    uses: NKU100/LSPosedModuleCI/.github/workflows/compatibility.yml@d7904d053e7dfc08db1e81781ee5b113feadea4b
     with:
       ndk: true
       app_id: ${{ inputs.app_id }}

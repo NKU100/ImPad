@@ -91,6 +91,31 @@ class RuntimeRejectionTest(unittest.TestCase):
         self.assertEqual('SELECTED', static['selection']['status'])
         self.assertEqual(candidate['expectedPlan'], static['selection']['plan'])
 
+    def test_shared_repair_plan_replays_raw_runtime_evidence_and_refuses_known_input(self):
+        from types import SimpleNamespace
+        from ci import impad
+        from module_ci.contract import Context, load_profile
+        candidate = self.export_selected_candidate()
+        root = self.capture.root
+        ctx = Context(root, root, load_profile('wechat'))
+        identity = candidate['identity']
+        measured = dict(identity=dict(packageName=identity['packageName'], versionCode=identity['versionCode'],
+                        apkFiles=[dict(role=item['role'], sha256=item['sha256']) for item in candidate['apkFiles']]),
+                        signerSha256=identity['signerSha256'], versionName=identity['versionName'])
+        check = ctx.write('check.json', dict(identity=identity, static=ctx.ref(candidate['staticReport']),
+                                             regression=ctx.write(impad.REGRESSION, {})))
+        data = dict(candidate=measured, checkReport=check, phase='judge', proof=ctx.ref(impad.VERDICT))
+        self.assertEqual({'eligible': False, 'reason':'ALREADY_ACCEPTED'}, impad.planRepair(ctx, data))
+        pool = SimpleNamespace(cases=[], v2_sha256='f'*64)
+        with patch('scripts.ci.semantic_regression_baseline.load_verified_regression_pool', return_value=pool), \
+             patch.dict(os.environ, GITHUB_SHA='c'*40):
+            new = impad.planRepair(ctx, data)
+            self.assertTrue(new['eligible'])
+            self.assertEqual('judge', ctx.read(new['context'])['phase'])
+            (self.capture.app_root/'module-on-login.xml').write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                impad.planRepair(ctx, data)
+
     def test_tampered_handoff_is_rejected_before_claiming_an_issue(self):
         from scripts.ci import codex_task
         candidate = self.export_selected_candidate()

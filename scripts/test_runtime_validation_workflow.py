@@ -294,12 +294,21 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
                            GITHUB_TRIGGERING_ACTOR='NKU100', GITHUB_EVENT_NAME='workflow_dispatch')
                 with patch.dict(os.environ, env, clear=True), patch.object(command, 'ARTIFACT', root/'output'):
                     flow = Pipeline(ctx, impad, command.admission(ctx.profile))
+                    apk = ctx.write('input.apk', ['fixture'])
+                    candidate = dict(identity=dict(packageName=ctx.profile['packageName'], versionCode=9,
+                                     apkFiles=[dict(role='base', sha256=apk['sha256'])]),
+                                     versionName='9', signerSha256=ctx.profile['signers'][0], abi='arm64-v8a',
+                                     bundle=ctx.write('bundle.json', dict(apks=[apk])))
                     proof = ctx.write('check.json', {})
+                    check = dict(candidate='incompatible', regression='passed', report=proof)
                     ref = command.handoff(ctx, 'state.json', dict(phase='check', reason='STATIC_CHECK',
                                           origin='none' if verdict == 'unavailable' else 'fresh',
-                                          verdict=verdict, proof=proof, reuseKey='b'*64))
+                                          verdict=verdict, proof=proof, reuseKey='b'*64, candidate=candidate, check=check))
                     os.environ['STATE_SHA'] = ref['sha256']
-                    self.assertEqual(expected, command.judge(flow, root/'github-output'))
+                    context = ctx.write('context.json', {})
+                    with patch.object(impad, 'planRepair', return_value=dict(eligible=True, context=context)) as plan:
+                        self.assertEqual(expected, command.judge(flow, root/'github-output'))
+                        self.assertEqual(int(expected), plan.call_count)
                 result = json.loads((root/'output/result/result.json').read_text())
                 self.assertEqual(verdict, result['verdict'])
                 self.assertEqual('none', result['record'])

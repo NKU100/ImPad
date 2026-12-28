@@ -299,7 +299,7 @@ class CompatibilityBadgeWorkflowTest(unittest.TestCase):
             'badge_version_code', 'badge_candidate_sha256', 'badge_regression_outcome',
             'badge_check_outcome', 'badge_build_outcome', 'badge_runtime_environment',
         }
-        self.assertEqual(expected, set(outputs) - {'candidate_status', 'candidate_artifact', 'eligible',
+        self.assertEqual(expected, set(outputs) - {'candidate_status', 'candidate_artifact', 'eligible', 'repair_sha',
                                                    'result_artifact', 'validation_outcome', 'acceptance_reused'})
         provider = parsed_workflows(include_framework=True)['compatibility.yml']['true']['workflow_call']
         for name in expected:

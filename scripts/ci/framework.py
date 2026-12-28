@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-REVISION = "fc4b16a620f85dd3816331fe019e806df7299102"
+REVISION = "d7904d053e7dfc08db1e81781ee5b113feadea4b"
 REMOTE = "https://github.com/NKU100/LSPosedModuleCI.git"
 ROOT = Path(__file__).resolve().parents[2]
 

@@ -435,7 +435,7 @@ def publish(repo, directory, issue, run_url, app_id=None):
         existing_pr, previous_pr = recover_publication(repo, checkout, directory, resume, report,
                                                       branch, issue, run_url, body, title)
     url, head_sha = publication.publish_draft(repo, checkout, directory, branch, previous_pr,
-                                               title, body, AUTHOR, gh)
+                                               title, body, AUTHOR, gh, expected_tree=os.environ["REVIEWED_TREE"])
     checkpoint_run_id = resume.get("checkpointRunId", "")
     checkpoint_artifact = resume.get("checkpointArtifact", "")
     checkpoint_url = f"https://github.com/{repo}/actions/runs/{checkpoint_run_id}" if checkpoint_run_id else ""
