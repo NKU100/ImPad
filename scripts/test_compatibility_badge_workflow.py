@@ -317,7 +317,9 @@ class CompatibilityBadgeWorkflowTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, chdir(temp), patch.dict(os.environ, MODULE_RUN_ID=''):
             root = Path('work/runtime-smoke')
             ctx = impad.contract.Context(root, root, {'appId':'wechat'})
-            with patch.object(impad.subprocess, 'run', side_effect=InterruptedError) as gradle, self.assertRaises(InterruptedError):
+            with patch.object(impad, 'verify_check'), \
+                 patch.object(impad.subprocess, 'run', side_effect=InterruptedError) as gradle, \
+                 self.assertRaises(InterruptedError):
                 impad.build(ctx, {})
             self.assertIn('scripts/ci/gradle_failure_evidence.init.gradle', gradle.call_args.args[0])
             failure = Path('work/build-badge/gradle-failures.json')

@@ -142,14 +142,7 @@ def check(ctx, data):
         raise ValueError("Regression results disagree with the grouped report")
     disposition = {"PREPARED": "matched", "INCOMPATIBLE": "incompatible"}[candidate["status"]]
     reason = candidate.get("diagnostic", {}).get("selection", "SELECTED")
-    proof = dict(
-        appId=app,
-        identity=candidate["identity"],
-        static=ctx.ref(candidate["staticReport"]),
-        regression=ctx.ref(REGRESSION),
-        recognition=candidate["recognitionSha256"],
-        execution=candidate.get("expectedExecutionSha256"),
-    )
+    proof = check_evidence(ctx, candidate)
     return dict(
         candidate=disposition,
         regression=regression.lower(),
@@ -159,7 +152,31 @@ def check(ctx, data):
     )
 
 
+def check_evidence(ctx, candidate):
+    return dict(
+        appId=candidate["appId"],
+        identity=candidate["identity"],
+        static=ctx.ref(candidate["staticReport"]),
+        regression=ctx.ref(REGRESSION),
+        recognition=candidate["recognitionSha256"],
+        execution=candidate.get("expectedExecutionSha256"),
+    )
+
+
+def verify_check(ctx, data):
+    candidate = read(ctx, CANDIDATE)
+    match_candidate(ctx, data["candidate"], candidate)
+    proof = ctx.read(data["checkReport"])
+    if (
+        candidate["status"] != "PREPARED"
+        or proof != check_evidence(ctx, candidate)
+        or candidate["staticReportSha256"] != proof["static"]["sha256"]
+    ):
+        raise ValueError("Candidate or check evidence changed after static validation")
+
+
 def lookup(ctx, data):
+    verify_check(ctx, data)
     output = ctx.file("reuse-output.txt")
     output.unlink(missing_ok=True)
     execute(
@@ -184,6 +201,7 @@ def lookup(ctx, data):
 
 
 def build(ctx, data):
+    verify_check(ctx, data)
     if os.getenv("MODULE_RUN_ID"):
         stage_module(ctx.file("module"))
     else:
@@ -204,7 +222,7 @@ def build(ctx, data):
         ctx.file("module").mkdir(exist_ok=True)
         shutil.copyfile("app/build/outputs/apk/debug/app-debug.apk", ctx.file(MODULE))
     execute("redroid_prepare_apps", "--root", ctx.outputs, "--candidate", ctx.file(CANDIDATE))
-    match_candidate(ctx, data["candidate"], read(ctx, CANDIDATE))
+    verify_check(ctx, data)
     files = [
         CANDIDATE,
         "module-identity.json",

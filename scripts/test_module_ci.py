@@ -118,6 +118,61 @@ class ModuleCIIntegrationTests(unittest.TestCase):
         )
         self.assertLess(steps.index(download), steps.index(review))
 
+    def test_reuse_and_build_require_unchanged_static_and_regression_results(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            ctx = Context(root, root, load_profile("wecom"))
+            static = ctx.write("static-check.json", {"selected": True})
+            regression = ctx.write(impad.REGRESSION, {"groups": []})
+            report = dict(
+                appId="wecom",
+                status="PREPARED",
+                identity={"versionCode": 1},
+                recognitionSha256="a" * 64,
+                expectedExecutionSha256="b" * 64,
+                staticReport=static["path"],
+                staticReportSha256=static["sha256"],
+            )
+            ctx.write(impad.CANDIDATE, report)
+            binding = ctx.write(
+                "check.json",
+                dict(
+                    appId="wecom",
+                    identity=report["identity"],
+                    static=static,
+                    regression=regression,
+                    recognition=report["recognitionSha256"],
+                    execution=report["expectedExecutionSha256"],
+                ),
+            )
+            data = dict(candidate={}, checkReport=binding, reuseKey="e" * 64)
+
+            def miss(*args):
+                ctx.file("reuse-output.txt").write_text("acceptance_reused=false\n")
+
+            with (
+                patch.object(impad, "match_candidate"),
+                patch.object(impad, "execute", side_effect=miss) as lookup,
+                patch.object(impad.subprocess, "run") as launch,
+            ):
+                self.assertEqual(dict(hit=False), impad.lookup(ctx, data))
+                lookup.reset_mock()
+                for ref in (regression, static):
+                    path = ctx.file(ref["path"])
+                    original = path.read_bytes()
+                    path.write_bytes(original + b"\n")
+                    for operation in (impad.lookup, impad.build):
+                        with self.subTest(path=ref["path"], operation=operation.__name__):
+                            with self.assertRaisesRegex(ValueError, "check evidence"):
+                                operation(ctx, data)
+                    path.write_bytes(original)
+                for field in ("recognitionSha256", "expectedExecutionSha256", "staticReportSha256"):
+                    with self.subTest(field=field), self.assertRaisesRegex(ValueError, "check evidence"):
+                        ctx.write(impad.CANDIDATE, dict(report, **{field: "d" * 64}))
+                        impad.lookup(ctx, data)
+                lookup.assert_not_called()
+                launch.assert_not_called()
+
     def test_runtime_input_carries_one_copy_of_the_signed_application(self):
         with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ):
             root = Path(temp)

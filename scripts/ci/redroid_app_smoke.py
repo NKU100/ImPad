@@ -272,6 +272,23 @@ def pipeline_report(report, candidate, module_identity=None, evidence_root=None)
     return result
 
 
+def manager_activated(activity, ui):
+    foreground = re.findall(r'^\s*topResumedActivity=ActivityRecord\{[^}\n]*?\su\d+\s+([^/\s]+)/', activity, re.M)
+    if foreground != ['org.lsposed.manager']:
+        return False
+    # Heads-up notifications can obscure the status on screen while the UI tree remains readable.
+    return sum(node.get('package') == foreground[0] and node.get('visible') == 'true'
+               and node.get('text') == 'Activated' for node in smoke.nodes(ui)) == 1
+
+
+def wait_for_manager_activation():
+    for _ in range(5):
+        time.sleep(1)
+        if manager_activated(*smoke.snapshot('manager-current')):
+            return
+    raise RuntimeError('Official Manager does not show Activated')
+
+
 class AppSmoke:
     def __init__(self, root, probe):
         self.root = root.resolve()
@@ -315,13 +332,9 @@ class AppSmoke:
         for profile in self.inputs.values():
             install_candidate(smoke, self.root, profile)
         smoke.adb('push', str(self.root / 'ui-hierarchy.jar'), '/data/local/tmp/ui-hierarchy.jar')
-        smoke.configure_app_id('qq')
+        smoke.configure_app_id(next(iter(self.inputs)))
         smoke.adb('shell', 'am', 'start', '-n', 'org.lsposed.manager/.ui.activity.MainActivity')
-        time.sleep(3)
-        smoke.snapshot('manager-current')
-        text = smoke.manager_ocr()
-        if smoke.ocr_target(text, 'Activated') is None:
-            raise RuntimeError('Official Manager does not show Activated')
+        wait_for_manager_activation()
         # Navigate with observed accessibility or OCR labels; database reads only confirm UI changes.
         for attempt in range(12):
             smoke.snapshot('manager-current')
