@@ -113,7 +113,7 @@ class AppScopedDownloadTest(unittest.TestCase):
     def test_policy_official_prefix_accepts_synthetic_download_source(self):
         response = Response(self.url)
         with tempfile.TemporaryDirectory() as temporary, patch(
-            'scripts.ci.fetch_latest_wechat_apk.urlopen', return_value=response
+            'module_ci.download.urlopen', return_value=response
         ):
             apk, digest, reused, _ = download_candidate(
                 self.url, Path(temporary), '', {}, policy=self.policy
@@ -141,7 +141,7 @@ class AppScopedDownloadTest(unittest.TestCase):
         response = Response(self.url, body=b'partial', failure=TimeoutError('The read operation timed out'))
         response.headers['Content-Length'] = '14'
         with tempfile.TemporaryDirectory() as temporary, patch(
-            'scripts.ci.fetch_latest_wechat_apk.urlopen', return_value=response
+            'module_ci.download.urlopen', return_value=response
         ), patch('sys.stderr', io.StringIO()) as log:
             with self.assertRaises(TimeoutError):
                 download_candidate(self.url, Path(temporary), '', {}, policy=self.policy)
@@ -152,7 +152,7 @@ class AppScopedDownloadTest(unittest.TestCase):
 
     def test_policy_official_prefix_rejects_external_redirect(self):
         response = Response('https://outside.invalid/candidate.apk')
-        with patch('scripts.ci.fetch_latest_wechat_apk.urlopen', return_value=response):
+        with patch('module_ci.download.urlopen', return_value=response):
             with self.assertRaisesRegex(ValueError, 'redirected outside'):
                 remote_metadata(self.url, policy=self.policy)
 
@@ -169,7 +169,7 @@ class AppScopedDownloadTest(unittest.TestCase):
             self.assertFalse(reused)
 
     def test_default_remote_metadata_stays_strict(self):
-        with patch('scripts.ci.fetch_latest_wechat_apk.urlopen') as open_url:
+        with patch('module_ci.download.urlopen') as open_url:
             with self.assertRaises(ValueError):
                 remote_metadata('https://outside.invalid/file.apk', self.policy)
             open_url.assert_not_called()
@@ -177,7 +177,7 @@ class AppScopedDownloadTest(unittest.TestCase):
     def test_external_initial_request_rejects_private_dns_before_open(self):
         request = Request('https://private.example/file.xapk')
         with patch('scripts.ci.download_url.socket.getaddrinfo', return_value=[(None, None, None, None, ('192.168.1.10', 443))]), \
-                patch('scripts.ci.fetch_latest_wechat_apk.build_opener') as build_opener:
+                patch('module_ci.download.build_opener') as build_opener:
             with self.assertRaisesRegex(ValueError, 'public'):
                 request_urlopen(request, timeout=30, allow_external=True)
             build_opener.assert_not_called()

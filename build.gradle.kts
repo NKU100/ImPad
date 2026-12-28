@@ -45,6 +45,7 @@ dependencies {
 fun registerDexKitPreparation(name: String, platform: String) = tasks.register<Exec>(name) {
     val destination = File(dexkitOutputRoot, platform)
     inputs.file(dexkitPrepareScript)
+    inputs.file("scripts/ci/framework.py")
     inputs.file(dexkitLockFile)
     inputs.files(dexkitAar)
     commandLine(

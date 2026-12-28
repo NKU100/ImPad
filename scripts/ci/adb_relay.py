@@ -80,7 +80,7 @@ class DeviceRelay:
         self.root.mkdir(parents=True, exist_ok=True)
         self.fd = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         runtime = state['runtime']
-        self.adb = env.get('IMPAD_ADB_BINARY') or shutil.which('adb')
+        self.adb = env.get('MODULE_CI_ADB') or env.get('IMPAD_ADB_BINARY') or shutil.which('adb')
         if not self.adb:
             raise RuntimeError('Native host adb is unavailable')
         self.serial = runtime['serial']

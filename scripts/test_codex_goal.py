@@ -51,7 +51,7 @@ class AuthenticationLoadTest(unittest.TestCase):
                 process = real_popen(*args, **kwargs)
                 processes.append(process)
                 return process
-            with patch('scripts.ci.codex_sandbox.model_command', side_effect=command), \
+            with patch('module_ci.codex_sandbox.model_command', side_effect=command), \
                  patch('scripts.ci.codex_goal.subprocess.Popen', side_effect=popen), \
                  patch('scripts.ci.codex_trace.EncryptedTrace'), \
                  patch('scripts.ci.codex_goal.run_goal', return_value='verified'), \
@@ -342,7 +342,7 @@ class GoalTest(unittest.TestCase):
             for native_thread in (None, 'thread-1'):
                 with self.subTest(model=model, effort=effort, native_thread=native_thread), \
                         tempfile.TemporaryDirectory() as root, \
-                        patch.dict(os.environ, {'IMPAD_CODEX_MODEL': model, 'IMPAD_CODEX_EFFORT': effort}), \
+                        patch.dict(os.environ, {'MODULE_CI_MODEL': model, 'MODULE_CI_EFFORT': effort}), \
                         patch('scripts.ci.codex_goal.persist_turn'), patch('scripts.ci.codex_goal.verify'):
                     client = FakeClient('complete')
                     context = {'nativeThreadId': native_thread} if native_thread else None
@@ -478,7 +478,7 @@ class GoalTest(unittest.TestCase):
 class NativeAdbEnvironmentTest(unittest.TestCase):
     def test_actual_model_controller_environment_preserves_native_adb(self):
         from scripts.ci import codex_goal as goal
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'IMPAD_ADB_BINARY': '/usr/bin/adb', 'GH_TOKEN': 'must-not-leak', 'CODEX_HOME': directory}), patch.object(goal, 'AppServer') as server, patch.object(goal, 'run_goal', return_value='verified'), patch('scripts.ci.codex_session_checkpoint.save_session'), patch.object(goal, 'read_json', return_value={}):
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'MODULE_CI_ADB': '/usr/bin/adb', 'GH_TOKEN': 'must-not-leak', 'CODEX_HOME': directory}), patch.object(goal, 'AppServer') as server, patch.object(goal, 'run_goal', return_value='verified'), patch('scripts.ci.codex_session_checkpoint.save_session'), patch.object(goal, 'read_json', return_value={}):
             server.return_value.secrets = []
             server.return_value.messages = []
             server.return_value.thread_id = None
@@ -488,5 +488,5 @@ class NativeAdbEnvironmentTest(unittest.TestCase):
             prompt = root / 'prompt.md'; prompt.write_text('Adapt')
             goal.run_model_goal(root, prompt)
             environment = server.call_args.args[1]
-            self.assertEqual(environment['IMPAD_ADB_BINARY'], '/usr/bin/adb')
+            self.assertEqual(environment['MODULE_CI_ADB'], '/usr/bin/adb')
             self.assertNotIn('GH_TOKEN', environment)

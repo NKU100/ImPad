@@ -201,25 +201,29 @@ class RuntimeRejectionTest(unittest.TestCase):
     def test_dynamic_failure_routes_to_adaptation_but_other_failures_do_not(self):
         workflows = parsed_workflows()
         workflow = workflows['compatibility-app.yml']
-        probe = next(step for step in workflows['runtime-validation.yml']['jobs']['smoke']['steps']
-                     if step.get('id') == 'probe')
-        for operation in ('adapt', 'verify'):
-            self.assertEqual(operation == 'adapt', _workflow_if(
-                probe['continue-on-error'], {'inputs.operation': operation}))
+        from module_ci.policy import Run, repair_allowed
+        from module_ci.contract import load_profile
+        profile = load_profile('wechat')
         expression = workflow['jobs']['adapt']['if'].replace('!cancelled()', 'True')
         for outcome, expected in [('RUNTIME_INCOMPATIBLE', True), ('ERROR', False),
                                   ('UNAVAILABLE', False), ('REGRESSION_FAILED', False),
                                   ('CANCELLED', False), ('VERIFIED', False)]:
             for operation in ('adapt', 'verify'):
                 with self.subTest(outcome=outcome, operation=operation):
-                    context = {'github.ref': 'refs/heads/main', 'inputs.operation': operation,
+                    run = Run(operation, 'schedule', 'refs/heads/main', 'NKU100/ImPad', 'NKU100', 'NKU100')
+                    eligible = repair_allowed(run, profile, 'incompatible' if expected else outcome.lower())
+                    context = {'needs.rules-analysis.outputs.eligible': str(eligible).lower(),
+                               'github.ref': 'refs/heads/main', 'inputs.operation': operation,
                                'needs.prepare.result': 'success',
                                'needs.rules-analysis.result': 'success',
                                'needs.rules-analysis.outputs.candidate_status': 'PREPARED',
                                'needs.rules-analysis.outputs.validation_outcome': outcome,
                                'needs.prepare.outputs.pending_adaptation': 'false'}
                     self.assertEqual(expected and operation == 'adapt', _workflow_if(expression, context))
-        context.update({'inputs.operation': 'adapt', 'needs.rules-analysis.result': 'failure',
+                    context['needs.rules-analysis.outputs.eligible'] = 'false'
+                    self.assertFalse(_workflow_if(expression, context))
+        context.update({'inputs.operation': 'adapt', 'needs.rules-analysis.outputs.eligible': 'true',
+                        'needs.rules-analysis.result': 'failure',
                         'needs.rules-analysis.outputs.candidate_status': 'INCOMPATIBLE'})
         self.assertFalse(_workflow_if(expression, context))
 

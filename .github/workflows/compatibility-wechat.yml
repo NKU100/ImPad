@@ -59,4 +59,10 @@ jobs:
       apk_url: ${{ inputs.apk_url || '' }}
       module_run_id: ${{ inputs.module_run_id || '' }}
       module_artifact: ${{ inputs.module_artifact || '' }}
-    secrets: inherit
+    secrets:
+      CODEX_AUTH_WRITE_TOKEN: >-
+        ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.operation == 'adapt') &&
+        secrets.CODEX_AUTH_WRITE_TOKEN || '' }}
+      CODEX_CHECKPOINT_IDENTITY: >-
+        ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.operation == 'adapt') &&
+        secrets.CODEX_CHECKPOINT_IDENTITY || '' }}

@@ -25,40 +25,17 @@ from scripts.ci.semantic_regression_baseline import load_verified_regression_poo
 from scripts.ci.apk_inputs import resolve_apk_inputs
 
 
-MODEL = "gpt-6.3-astra"
-REASONING = "xhigh"
+from scripts.ci.framework import shared, stage_model_tools
+
+adaptation = shared('adaptation')
+MODEL, REASONING = adaptation.MODEL, adaptation.REASONING
+candidate_input_digest = adaptation.candidate_input_digest
+patch_tree = shared('publication').patch_tree
 
 
 def model_settings():
-    model = os.environ.get("IMPAD_CODEX_MODEL", "").strip() or MODEL
-    effort = os.environ.get("IMPAD_CODEX_EFFORT", "").strip() or REASONING
-    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:/-]*", model):
-        raise ValueError("Invalid Codex model ID")
-    if effort not in {"none", "minimal", "low", "medium", "high", "xhigh"}:
-        raise ValueError("Invalid Codex reasoning effort")
-    return model, effort
-
-
-def candidate_input_digest(report):
-    base = report['identity']['apkSha256'].lower()
-    if 'apkFiles' not in report:
-        return base
-    files = report['apkFiles']
-    if not isinstance(files, list) or not files:
-        raise ValueError('Candidate APK input list is empty')
-    hashes = []
-    for index, row in enumerate(files):
-        if (not isinstance(row, dict) or row.get('role') != ('base' if index == 0 else 'split')
-                or not isinstance(row.get('sha256'), str)
-                or not re.fullmatch('[a-fA-F0-9]{64}', row['sha256'])):
-            raise ValueError('Invalid candidate APK input')
-        hashes.append(row['sha256'].lower())
-    if hashes[0] != base:
-        raise ValueError('Candidate base APK differs from its identity')
-    # Keep existing single-APK issue markers and branch names stable.
-    if len(hashes) == 1:
-        return base
-    return hashlib.sha256(b'impad-apk-set-v1\0' + b''.join(map(bytes.fromhex, hashes))).hexdigest()
+    return adaptation.model_settings(os.environ.get('IMPAD_CODEX_MODEL', ''),
+                                     os.environ.get('IMPAD_CODEX_EFFORT', ''))
 
 
 def candidate_key(report):
@@ -128,8 +105,7 @@ def eligible_candidate(report, records, app_id=None):
     return True
 
 
-def validate_paths(paths, app_id="wechat"):
-    policy = get_policy(app_id)
+def repair_paths(policy):
     app_test_prefix = policy.app_source_prefix.replace("/src/main/kotlin/", "/src/test/kotlin/", 1)
     shared_test_prefixes = [app_test_prefix]
     for source in policy.shared_source_paths:
@@ -141,10 +117,18 @@ def validate_paths(paths, app_id="wechat"):
     allowed_exact = set(policy.shared_source_paths) | {shared_catalog}
     allowed_prefixes = (policy.app_source_prefix, *shared_test_prefixes)
     allowed_prefixes += (rule_main_prefix, rule_test_prefix)
-    for path in paths:
-        if (path not in allowed_exact
-                and not path.startswith(allowed_prefixes)):
-            raise ValueError(f"Agent edit is outside the allowed adaptation paths: {path}")
+    return dict(files=sorted(allowed_exact),
+                directories=sorted({prefix.rstrip('/') for prefix in allowed_prefixes}))
+
+
+def validate_paths(paths, app_id="wechat"):
+    policy = get_policy(app_id)
+    if not paths:
+        return
+    try:
+        adaptation.review_paths(repair_paths(policy), paths)
+    except ValueError as error:
+        raise ValueError('Agent edit is outside the allowed adaptation paths: ' + str(paths)) from error
 
 
 def _worktree_tree(worktree, base):
@@ -355,6 +339,7 @@ def prepare_rules(repository, report_path, candidate_apk, directory):
 
     analysis = worktree / 'work/analysis'
     analysis.mkdir(parents=True)
+    stage_model_tools(analysis)
     (analysis / 'candidate-report.json').write_text(json.dumps(report, indent=2) + '\n')
     copy_runtime_failure(report, artifact_root, analysis)
     staged_static = analysis / report['staticReport']
@@ -434,23 +419,18 @@ def git(cwd, *arguments, env=None):
     return subprocess.check_output(["git", *arguments], cwd=cwd, env=env).decode().strip()
 
 
-def patch_tree(checkout, base, patch_path):
-    """Reconstruct a checkpoint tree without changing the checkout or its index."""
-    with tempfile.TemporaryDirectory() as temporary:
-        env = dict(os.environ, GIT_INDEX_FILE=str(Path(temporary) / 'index'))
-        subprocess.run(['git', 'read-tree', base], cwd=checkout, env=env, check=True)
-        if Path(patch_path).stat().st_size:
-            subprocess.run(['git', 'apply', '--cached', str(Path(patch_path).resolve())],
-                           cwd=checkout, env=env, check=True, stderr=subprocess.PIPE)
-        return subprocess.check_output(['git', 'write-tree'], cwd=checkout, env=env).decode().strip()
-
-
 def prepare(repository, report_path, candidate_apk, directory):
     return prepare_rules(repository, report_path, candidate_apk, directory)
 
 
 def run_model(directory, prompt_path):
     from scripts.ci.codex_goal import run_model_goal
+    model, effort = model_settings()
+    os.environ.update(MODULE_CI_MODEL=model, MODULE_CI_EFFORT=effort)
+    for original, shared_name in [('IMPAD_ADB_BINARY','MODULE_CI_ADB'),
+                                  ('WECHATPAD_DEBUG_KEYSTORE','MODULE_CI_DEBUG_KEYSTORE')]:
+        if os.getenv(original):
+            os.environ[shared_name] = os.environ[original]
     run_model_goal(directory, prompt_path)
 
 

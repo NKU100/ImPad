@@ -151,7 +151,7 @@ def _candidate_from_static(app_id: str, source_url: str, apk: Path, base_digest:
     return candidate
 
 
-def prepare_candidate(app_id: str, apk_url: str, directory: Path, *, allow_external=True) -> dict:
+def download_inputs(app_id: str, apk_url: str, directory: Path, *, allow_external=True):
     policy = get_policy(app_id)
     if allow_external:
         validate_download_url(apk_url)
@@ -165,6 +165,16 @@ def prepare_candidate(app_id: str, apk_url: str, directory: Path, *, allow_exter
     if file_sha256(archive) != archive_digest:
         raise ValueError('Official APK changed after download verification')
     inputs = unpack_apk_inputs(archive, directory / 'unpacked', policy.package_name)
+    return inputs, archive_digest
+
+
+def prepare_candidate(app_id: str, apk_url: str, directory: Path, *, allow_external=True) -> dict:
+    inputs, archive_digest = download_inputs(app_id, apk_url, directory, allow_external=allow_external)
+    return check_inputs(app_id, apk_url, directory, inputs, archive_digest)
+
+
+def check_inputs(app_id, apk_url, directory, inputs, archive_digest):
+    directory = Path(directory).resolve()
     apk = inputs[0]
     digest = file_sha256(apk)
     report_path = directory / 'static-check.json'
@@ -277,7 +287,7 @@ def prepare_candidate_from_adaptation_report(app_id: str, adaptation_report: Pat
 
 _MODULE_SOURCE_TREES = (
     'app/src/main', 'app/src/release/keepRules', 'compat-core/src/main', 'compat-rules/src/main',
-    'compat-checker/src/main', 'scripts/ci', '.github/actions/prepare-dexkit-system-deps',
+    'compat-checker/src/main', 'scripts/ci', 'ci', '.github/actions/prepare-dexkit-system-deps',
 )
 _MODULE_SOURCE_FILES = (
     '.github/workflows/runtime-validation.yml',

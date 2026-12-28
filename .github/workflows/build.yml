@@ -87,7 +87,7 @@ jobs:
         id: test-tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes age
+          sudo apt-get install --yes age python3-jsonschema
 
       - name: Run Python unit tests
         id: python-tests

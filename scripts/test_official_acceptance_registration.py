@@ -49,20 +49,16 @@ class OfficialAcceptanceRegistrationTest(unittest.TestCase):
                 self.assertEqual(expected, _workflow_if(condition, self.context | changed))
 
     def test_pending_adaptation_disables_caller_permission_and_runtime_reuse_guard(self):
-        workflow = parsed_workflows()['compatibility-app.yml']
-        caller_permission = workflow['jobs']['rules-analysis']['with']['allow_acceptance_reuse']
-        runtime = parsed_workflows()['runtime-validation.yml']
-        reuse_step = next(step for step in runtime['jobs']['prepare']['steps']
-                          if step.get('id') == 'acceptance-reuse')
+        from module_ci.contract import load_profile
+        from module_ci.policy import Run
+        jobs = parsed_workflows()['compatibility-app.yml']['jobs']
+        guard = jobs['rules-analysis']['with']['pending_adaptation']
         for pending, expected in [('false', True), ('true', False)]:
-            with self.subTest(pending=pending):
-                allowed = _workflow_if(
-                    caller_permission,
-                    {'needs.prepare.outputs.pending_adaptation': pending})
-                context = self.context | {'inputs.allow_acceptance_reuse': allowed,
-                    'inputs.candidate_artifact': '', 'inputs.candidate_mode': 'latest'}
-                self.assertEqual(expected, allowed)
-                self.assertEqual(expected, _workflow_if(reuse_step['if'], context))
+            context = self.context | {'needs.prepare.outputs.pending_adaptation': pending}
+            run = Run('adapt', 'schedule', 'refs/heads/main', 'NKU100/ImPad', 'NKU100', 'NKU100',
+                      pending=_workflow_if(guard, context))
+            self.assertEqual(expected, run.reusable(load_profile('wechat')))
+            self.assertEqual(expected, _workflow_if(jobs['register-official-acceptance']['if'], context))
 
     def test_helper_gate_rejects_manual_verify_and_explicit_candidate_inputs(self):
         registration = self._helper()

@@ -16,6 +16,11 @@ import zipfile
 from unittest.mock import patch
 
 from scripts.ci.runtime_task import register_cli, verify_cli
+from scripts.ci import framework
+from ci import impad
+from module_ci import command
+from module_ci.contract import Context, load_profile
+from module_ci.flow import Pipeline
 from scripts.ci.app_policy import get_policy
 from scripts.ci.candidate_selection import (
     dependency_lock_sha256, module_source_hashes, prepare_module,
@@ -136,7 +141,8 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
         install = next(step for step in adapt['steps'] if step.get('name') == 'Install pinned Codex CLI, JADX and DexSQL')
         capture = 'npm() { printf "%s\\n" "$@"; exit 0; }\n'
         result = subprocess.run(['/bin/bash', '-ec', capture + install['run']],
-                                env={'PATH': '', **install.get('env', {})}, text=True, capture_output=True)
+                                env={'PATH': str(Path(sys.executable).parent) + ':/usr/bin:/bin',
+                                     'PYTHONPATH': str(framework.directory()), **install.get('env', {})}, text=True, capture_output=True)
         self.assertEqual(0, result.returncode, result.stderr)
         command, *args = result.stdout.splitlines()
         self.assertEqual('install', command)
@@ -193,7 +199,7 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
             home = root / 'codex-home'
             home.mkdir()
             auth_file = home / 'auth.json'
-            auth_file.write_text('{"fixture":"non-secret-test-payload"}')
+            auth_file.write_text('{"auth_mode":"chatgpt","tokens":{"refresh_token":"synthetic-only"}}')
             bin_dir = root / 'bin'
             bin_dir.mkdir()
             args_file = root / 'gh-args.json'
@@ -209,7 +215,10 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
             result = subprocess.run(
                 ['bash', '-e', '-c', persist['run']],
                 env=dict(os.environ, PATH=f'{bin_dir}:{os.environ["PATH"]}',
-                         CODEX_HOME=str(home), GH_TOKEN='mock-token',
+                         CODEX_HOME=str(home), GH_TOKEN='mock-token', RUNNER_TEMP=str(root),
+                         PYTHONPATH=str(framework.directory()), GITHUB_REF='refs/heads/main',
+                         GITHUB_EVENT_NAME='schedule', GITHUB_ACTOR='NKU100', GITHUB_TRIGGERING_ACTOR='NKU100',
+                         GITHUB_REPOSITORY_OWNER='NKU100',
                          GITHUB_REPOSITORY='NKU100/ImPad'),
                 capture_output=True, text=True)
             self.assertEqual(0, result.returncode, result.stderr)
@@ -274,31 +283,27 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
                     self.assertEqual(f'repos/NKU100/ImPad{expected_endpoint}', calls[-1])
 
     def test_incompatible_analysis_hands_off_only_for_adaptation(self):
-        result_job = parsed_workflows()['runtime-validation.yml']['jobs']['result']
-        validation = next(step for step in result_job['steps']
-                          if step.get('name') == 'Validate pipeline acceptance without publishing support')
-        for operation, status, exit_code in (
-            ('adapt', 'INCOMPATIBLE', 0), ('verify', 'INCOMPATIBLE', 1), ('adapt', 'ERROR', 1),
-        ):
-            with self.subTest(operation=operation, status=status), tempfile.TemporaryDirectory() as temporary:
+        for operation, verdict, expected in [('adapt', 'incompatible', True), ('verify', 'incompatible', False),
+                                             ('adapt', 'unavailable', False), ('adapt', 'rejected', False)]:
+            with self.subTest(operation=operation, verdict=verdict), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
-                (root / 'runtime-result').mkdir()
-                result = subprocess.run(['bash', '-e', '-c', validation['run']], cwd=root,
-                                        env=dict(os.environ,
-                                                 PYTHONPATH=str(Path(__file__).resolve().parents[1]),
-                                                 OPERATION=operation,
-                                                 CANDIDATE_STATUS=status,
-                                                 GITHUB_STEP_SUMMARY=str(root / 'summary.md')),
-                                        capture_output=True, text=True)
-                self.assertEqual(exit_code, result.returncode, result.stderr)
-                report = json.loads((root / 'runtime-result/runtime-candidate-report.json').read_text())
-                self.assertEqual('INCOMPATIBLE', report['outcome'])
-                self.assertNotEqual('VERIFIED', report['outcome'])
-        smoke_download = next(step for step in result_job['steps']
-                              if step.get('uses', '').startswith('actions/download-artifact')
-                              and step.get('with', {}).get('path') == 'runtime-result/evidence')
-        self.assertEqual("needs.prepare.outputs.candidate_status == 'PREPARED'", smoke_download.get('if'))
-        self.assertEqual('${{ inputs.operation }}', result_job['env']['OPERATION'])
+                ctx = Context(root, root, load_profile('qq'))
+                env = dict(OPERATION=operation, APP_ID='qq', FRAMEWORK_SHA=framework.REVISION,
+                           GITHUB_REPOSITORY='NKU100/ImPad', GITHUB_RUN_ID='1', GITHUB_RUN_ATTEMPT='1',
+                           GITHUB_SHA='a' * 40, GITHUB_REF='refs/heads/main', GITHUB_ACTOR='NKU100',
+                           GITHUB_TRIGGERING_ACTOR='NKU100', GITHUB_EVENT_NAME='workflow_dispatch')
+                with patch.dict(os.environ, env, clear=True), patch.object(command, 'ARTIFACT', root/'output'):
+                    flow = Pipeline(ctx, impad, command.admission(ctx.profile))
+                    proof = ctx.write('check.json', {})
+                    ref = command.handoff(ctx, 'state.json', dict(phase='check', reason='STATIC_CHECK',
+                                          origin='none' if verdict == 'unavailable' else 'fresh',
+                                          verdict=verdict, proof=proof, reuseKey='b'*64))
+                    os.environ['STATE_SHA'] = ref['sha256']
+                    self.assertEqual(expected, command.judge(flow, root/'github-output'))
+                result = json.loads((root/'output/result/result.json').read_text())
+                self.assertEqual(verdict, result['verdict'])
+                self.assertEqual('none', result['record'])
+                self.assertIn('eligible=' + str(expected).lower(), (root/'github-output').read_text())
 
     def test_final_adaptation_validation_shell_parses_with_real_controller_for_every_app(self):
         steps = parsed_workflows()['compatibility-app.yml']['jobs']['adapt']['steps']
@@ -343,64 +348,34 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
         self.assertIn(':app:testReleaseUnitTest', preparation['run'])
 
     def test_module_artifact_pairing_is_resolved_by_the_prepare_shell_steps(self):
-        runtime = parsed_workflows()['runtime-validation.yml']
+        runtime = parsed_workflows(include_framework=True)['compatibility.yml']
         steps = runtime['jobs']['prepare']['steps']
-        contract = next(step for step in steps
-                        if step.get('name') == 'Validate operation and candidate artifact contract')
-        selection = next(step for step in steps
-                         if step.get('name') == 'Resolve exact module artifact selection')
-        download = next(step for step in steps if step.get('name') == 'Reuse exact module build')
-        self.assertIn('MODULE_ARTIFACT', contract['env'])
-        self.assertIn('MODULE_ARTIFACT', contract['run'])
-        self.assertEqual("${{ steps.module-artifact.outputs.name }}", download['with']['name'])
+        selection = next(step for step in steps if step.get('id') == 'module')
+        download = next(step for step in steps if step.get('with', {}).get('path') == 'work/runtime-smoke/module')
+        self.assertIn('ci.adapter module-artifact', selection['run'])
+        self.assertEqual('${{ steps.module.outputs.name }}', download['with']['name'])
+        self.assertEqual('${{ inputs.module_run_id }}', download['with']['run-id'])
+        for step in (selection, download):
+            self.assertFalse(_workflow_if(step['if'], {'inputs.module_run_id': ''}))
+            self.assertTrue(_workflow_if(step['if'], {'inputs.module_run_id': '12345'}))
 
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-
-            def run_selection(run_id, artifact, app_id='qq'):
-                output = root / f'output-{run_id}-{artifact}'
-                result = subprocess.run(
-                    ['bash', '-e', '-c', selection['run']],
-                    env=dict(os.environ, APP_ID=app_id, ARTIFACT_PREFIX='impad',
-                             MODULE_RUN_ID=run_id, MODULE_ARTIFACT=artifact,
-                             GITHUB_OUTPUT=str(output)), capture_output=True, text=True)
-                return result, output.read_text() if output.exists() else ''
-
-            def output_value(raw):
-                match = re.fullmatch(r'name<<([^\n]+)\n(.*?)\n\1\n', raw, re.S)
-                if match:
-                    return match.group(2)
-                match = re.fullmatch(r'name=(?:\n)?', raw)
-                if match:
-                    return ''
-                self.fail(f'Unexpected GITHUB_OUTPUT encoding: {raw!r}')
-
-            artifact_only = {'OPERATION': 'verify', 'CANDIDATE_MODE': 'latest', 'APK_URL': '',
-                             'MODULE_RUN_ID': '', 'MODULE_ARTIFACT': 'custom-module',
-                             'CANDIDATE_ARTIFACT': '', 'SOURCE_HEAD': ''}
-            rejected = subprocess.run(['bash', '-e', '-c', contract['run']],
-                                      env=dict(os.environ, **artifact_only),
-                                      capture_output=True, text=True)
-            self.assertNotEqual(0, rejected.returncode)
-
-            run_only, output = run_selection('12345', '')
-            self.assertEqual(0, run_only.returncode, run_only.stderr)
-            self.assertEqual('impad-qq-adapted-module', output_value(output))
-
-            custom, output = run_selection('23456', 'chosen-debug-module')
-            self.assertEqual(0, custom.returncode, custom.stderr)
-            self.assertEqual('chosen-debug-module', output_value(output))
-
-            invalid_run = subprocess.run(
-                ['bash', '-e', '-c', contract['run']],
-                env=dict(os.environ, **(artifact_only | {
-                    'MODULE_RUN_ID': 'run-123', 'MODULE_ARTIFACT': 'chosen-debug-module'})),
-                capture_output=True, text=True)
-            self.assertNotEqual(0, invalid_run.returncode)
-
-            default_path, output = run_selection('', '')
-            self.assertEqual(0, default_path.returncode, default_path.stderr)
-            self.assertEqual('', output_value(output))
+            output = Path(temporary) / 'github-output'
+            for run_id, artifact, expected in [('12345', '', 'impad-qq-adapted-module'),
+                                                ('23456', 'chosen-debug-module', 'chosen-debug-module'),
+                                                ('', 'custom-module', None), ('bad-run', 'custom', None),
+                                                ('12345', '../artifact', None), ('12345', 'x\ny', None)]:
+                output.unlink(missing_ok=True)
+                result = subprocess.run([sys.executable, '-m', 'ci.adapter', 'module-artifact'],
+                                        env=dict(os.environ, APP_ID='qq', MODULE_RUN_ID=run_id,
+                                                 MODULE_ARTIFACT=artifact, GITHUB_OUTPUT=str(output)),
+                                        capture_output=True, text=True)
+                if expected is None:
+                    self.assertNotEqual(0, result.returncode)
+                    self.assertFalse(output.exists())
+                else:
+                    self.assertEqual(0, result.returncode, result.stderr)
+                    self.assertEqual('name=' + expected, output.read_text().strip())
 
     def test_reusable_verify_entry_accepts_and_forwards_optional_module_artifact(self):
         workflows = parsed_workflows()
@@ -429,13 +404,24 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
         self.assertNotIn('default', reusable['app_id'])
         self.assertEqual('', reusable['apk_url']['default'])
         runtime = workflows['runtime-validation.yml']
-        prepare = runtime['jobs']['prepare']['steps']
-        exact = next(step for step in prepare if step.get('name') == 'Prepare requested APK or XAPK URL')
-        discovery = next(step for step in prepare if step.get('name') == 'Discover official candidate URL')
-        self.assertIn("inputs.apk_url != ''", exact['if'])
-        self.assertIn("inputs.apk_url == ''", discovery['if'])
-        self.assertIn('--apk-url "$APK_URL"', exact['run'])
-        self.assertNotIn('discover_latest_wechat', exact['run'])
+        self.assertEqual('${{ inputs.apk_url }}', runtime['jobs']['validation']['with']['apk_url'])
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, QQ_APK_EDGE_FALLBACK=''):
+            root = Path(temp)
+            ctx = Context(root, root, load_profile('qq'))
+            apk = root/'sample.apk'
+            apk.write_bytes(b'fixture')
+            def discover(tool, *args):
+                self.assertEqual('discover_latest_wechat', tool)
+                args[args.index('--github-output')+1].write_text('source_url=https://official.invalid/app.apk\n')
+            with patch.object(impad, 'execute', side_effect=discover) as execute, \
+                 patch.object(impad.selection, 'download_inputs', return_value=([apk], None)) as download:
+                direct = 'https://explicit.invalid/app.apk'
+                impad.resolve(ctx, dict(source='explicit', url=direct))
+                execute.assert_not_called()
+                download.assert_called_once_with('qq', direct, root, allow_external=True)
+                impad.resolve(ctx, dict(source='latest'))
+                execute.assert_called_once()
+                download.assert_called_with('qq', 'https://official.invalid/app.apk', root, allow_external=False)
         verify = shared['jobs']['verify']
         self.assertEqual('./.github/workflows/runtime-validation.yml', verify['uses'])
         self.assertEqual("${{ inputs.apk_url || '' }}", verify['with']['apk_url'])
@@ -446,19 +432,23 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
 
     def test_workflow_uses_v2_acceptance_for_grouped_candidate_verification(self):
         workflows = parsed_workflows()
-        runtime = workflows['runtime-validation.yml']
-        prepare_steps = runtime['jobs']['prepare']['steps']
-        regression_step = next(step for step in prepare_steps
-                               if step.get('name') == 'Run grouped static regression')
-        self.assertNotIn('--initial-migration', regression_step['run'])
-        self.assertNotIn('migration_args', regression_step['run'])
-        result_step = next(step for step in runtime['jobs']['result']['steps']
-                           if step.get('name') == 'Validate pipeline acceptance without publishing support')
-        self.assertNotIn('--initial-migration', result_step['run'])
-        self.assertIn('requires a prepared schema2 candidate', result_step['run'])
-        self.assertIn('requires a schema2 APK file snapshot report', result_step['run'])
-        self.assertIn('selected schema2 complete plan', result_step['run'])
-        self.assertIn("compatibility/{os.environ['APP_ID']}/acceptance-v2.json", result_step['run'])
+        from scripts.ci import redroid_prepare_apps
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            ctx = Context(root, root, load_profile('qq'))
+            static = dict(schemaVersion=2, analysisScope='APK_FILE_SNAPSHOT')
+            ref = ctx.write('static-check.json', static)
+            check = ctx.write('check.json', dict(static=ref, regression=ctx.write(impad.REGRESSION, {})))
+            candidate = dict(schemaVersion=2, status='PREPARED', staticReport=ref['path'])
+            ctx.write(impad.CANDIDATE, candidate)
+            with patch.object(impad, 'match_candidate'), \
+                 patch.object(redroid_prepare_apps, 'validate_prepared_candidate', side_effect=InterruptedError) as validate, \
+                 self.assertRaises(InterruptedError):
+                impad.judge(ctx, dict(candidate={}, checkReport=check))
+            validate.assert_called_once_with(candidate, root, static)
+            ctx.write('static-check.json', {'schemaVersion':1})
+            with patch.object(impad, 'match_candidate'), self.assertRaisesRegex(ValueError, 'changed'):
+                impad.judge(ctx, dict(candidate={}, checkReport=check))
         registration_step = next(step for step in workflows['compatibility-app.yml']['jobs']['runtime-result']['steps']
                                  if step.get('name') == 'Record verified acceptance or rejection')
         self.assertNotIn('--initial-migration', registration_step['run'])
@@ -794,27 +784,15 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
             env=dict(os.environ, OPERATION='publish'), capture_output=True, text=True)
         self.assertNotEqual(0, invalid_operation.returncode)
 
-        runtime = workflows['runtime-validation.yml']
-        contract_step = next(step for step in runtime['jobs']['prepare']['steps']
-                             if step.get('name') == 'Validate operation and candidate artifact contract')
-        base = {'OPERATION': 'verify', 'CANDIDATE_MODE': 'latest', 'APK_URL': '',
-                'MODULE_RUN_ID': '', 'CANDIDATE_ARTIFACT': '', 'SOURCE_HEAD': ''}
-        for operation in ('verify', 'adapt'):
-            result = subprocess.run(['bash', '-e', '-c', contract_step['run']],
-                                    env=dict(os.environ, **(base | {'OPERATION': operation})),
-                                    capture_output=True, text=True)
-            self.assertEqual(0, result.returncode, result.stderr)
-        invalid_operation = subprocess.run(
-            ['bash', '-e', '-c', contract_step['run']],
-            env=dict(os.environ, **(base | {'OPERATION': 'publish'})),
-            capture_output=True, text=True)
-        self.assertNotEqual(0, invalid_operation.returncode)
-        exact = base | {'OPERATION': 'verify', 'CANDIDATE_MODE': 'artifact',
-                        'MODULE_RUN_ID': '12345', 'CANDIDATE_ARTIFACT': 'exact-candidate',
-                        'SOURCE_HEAD': 'a' * 40}
-        result = subprocess.run(['bash', '-e', '-c', contract_step['run'],
-                                 ], env=dict(os.environ, **exact), capture_output=True, text=True)
-        self.assertEqual(0, result.returncode, result.stderr)
+        profile = load_profile('qq')
+        base = dict(OPERATION='verify', CANDIDATE_MODE='latest', GITHUB_REPOSITORY='NKU100/ImPad',
+                    GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_REF='refs/heads/main', GITHUB_ACTOR='NKU100',
+                    GITHUB_TRIGGERING_ACTOR='NKU100')
+        exact = base | {'CANDIDATE_MODE': 'artifact', 'MODULE_RUN_ID': '12345',
+                        'CANDIDATE_ARTIFACT': 'exact-candidate', 'SOURCE_HEAD': 'a' * 40}
+        for valid in (base, dict(base, OPERATION='adapt'), exact):
+            with patch.dict(os.environ, valid, clear=True):
+                self.assertEqual(command.admission(profile).operation, valid['OPERATION'])
         for invalid in (
             base | {'CANDIDATE_MODE': 'artifact', 'MODULE_RUN_ID': '12345'},
             exact | {'CANDIDATE_ARTIFACT': 'exact-candidate', 'APK_URL': 'https://official.invalid/apk'},
@@ -823,58 +801,60 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
             base | {'CANDIDATE_MODE': 'latest', 'CANDIDATE_ARTIFACT': 'unexpected'},
             base | {'CANDIDATE_MODE': 'arbitrary'},
         ):
-            with self.subTest(inputs=invalid):
-                result = subprocess.run(['bash', '-e', '-c', contract_step['run']],
-                                        env=dict(os.environ, **invalid), capture_output=True, text=True)
-                self.assertNotEqual(0, result.returncode)
+            with self.subTest(inputs=invalid), patch.dict(os.environ, invalid, clear=True), self.assertRaises(ValueError):
+                command.admission(profile)
+        for invalid in (dict(base, OPERATION='publish'), dict(base, MODULE_ARTIFACT='only-name'),
+                        dict(base, MODULE_RUN_ID='bad-id'), dict(exact, CHECKPOINT_KEY='unexpected'),
+                        dict(base, OPERATION='adapt', GITHUB_REF='refs/heads/topic')):
+            with patch.dict(os.environ, invalid, clear=True), self.assertRaises(ValueError):
+                command.admission(profile)
 
     def test_rules_workflow_passes_official_candidate_and_stage_artifacts_to_verifier(self):
-        workflow = Path('.github/workflows/runtime-validation.yml').read_text()
-        self.assertNotIn('resolution_mode', workflow)
-        self.assertNotIn('LEGACY', workflow)
-        self.assertNotIn('targets.json', workflow)
-        self.assertIn('discover_latest_wechat --app-id "$APP_ID"', workflow)
-        self.assertIn('--apk-url "$APK_URL"', workflow)
-        self.assertIn('python3 -m scripts.ci.static_regression', workflow)
-        self.assertIn('--app-id "$APP_ID"', workflow)
-        self.assertIn('--reports work/runtime-smoke/regression', workflow)
-        self.assertNotIn('migration_args=(--initial-migration)', workflow)
-        self.assertIn('runtime_task\', \'verify', workflow)
-        for argument in ('--candidate', '--module-apk', '--regression', '--smoke',
-                         '--evidence-root', '--acceptance', '--output'):
-            self.assertIn(argument, workflow)
-        self.assertIn('module/app-debug.apk', workflow)
-        self.assertIn('module-identity.json', workflow)
-        self.assertIn('Validation did not write the formal acceptance table', workflow)
+        from scripts.ci import runtime_task, redroid_prepare_apps
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            ctx = Context(root, root, load_profile('qq'))
+            static = ctx.write('static-check.json', {})
+            check = ctx.write('check.json', dict(static=static, regression=ctx.write(impad.REGRESSION, {})))
+            ctx.write(impad.CANDIDATE, dict(staticReport=static['path']))
+            ctx.write('report.json', dict(status='APPLICATION_ACCEPTANCE_VERIFIED'))
+            smoke = dict(appId='qq', disabled=dict(moduleEnabled=False, scopeVerified=True),
+                         enabled=dict(moduleEnabled=True, scopeVerified=True))
+            ctx.write(impad.SMOKE, smoke)
+            ctx.device = impad.Captures(smoke)
+            inputs = dict(candidate={}, checkReport=check, baseline=impad.probe(ctx, dict(phase='off'))['observations'],
+                          enabled=impad.probe(ctx, dict(phase='on'))['observations'])
+            with patch.object(impad, 'match_candidate'), patch.object(redroid_prepare_apps, 'validate_prepared_candidate'), \
+                 patch.object(runtime_task, 'verify_validation_files', return_value={'outcome':'VERIFIED'}) as verify:
+                verdict = impad.judge(ctx, inputs)
+            self.assertEqual('verified', verdict['verdict'])
+            self.assertEqual({'outcome':'VERIFIED'}, ctx.read(verdict['proof']))
+            verify.assert_called_once_with(root/'candidate-report.json', root/'module/app-debug.apk',
+                                           root/'regression/results.json', root/'evidence/smoke-report.json',
+                                           root, 'success', Path.cwd(), Path('compatibility/qq/acceptance-v2.json'))
+            self.assertIn('module-identity.json', impad.runtime_files(ctx, {}))
+            self.assertEqual({'changes':[]}, impad.record(ctx, dict(action='register', proof=verdict['proof'])))
 
     def test_runtime_artifact_manifest_retains_managed_launch_step_log(self):
-        workflows = parsed_workflows()
-        smoke_steps = workflows['runtime-validation.yml']['jobs']['smoke']['steps']
-        package_step = next(step for step in smoke_steps
-                            if step.get('name') == 'Package stable runtime evidence layout')
+        smoke_steps = parsed_workflows(include_framework=True)['compatibility.yml']['jobs']['smoke']['steps']
         upload_step = next(step for step in smoke_steps
                            if 'runtime-smoke' in step.get('with', {}).get('name', ''))
-        script = re.search(r"python3 - <<'PYCODE'\n(.*?)\nPYCODE", package_step['run'], re.S)
-        self.assertIsNotNone(script)
-
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             tooling = root / 'work/runtime-smoke/tooling'
             tooling.mkdir(parents=True)
-            (root / 'work/runtime-artifact/runtime-smoke').mkdir(parents=True)
+            ctx = Context(tooling.parent, tooling.parent, load_profile('qq'))
             report = b'{"status":"FAILED","failedStep":"launch-activity"}\n'
             steps = b'{"label":"launch-activity","status":"TIMED_OUT","durationMs":60000}\n'
             (tooling / 'tooling-report.json').write_bytes(report)
             (tooling / 'app-launch-steps.jsonl').write_bytes(steps)
-            subprocess.run([sys.executable, '-c', script.group(1)], cwd=root,
-                           capture_output=True, text=True, check=True)
-
-            artifact_tooling = root / 'work/runtime-artifact/runtime-smoke/tooling'
+            destination = root / upload_step['with']['path'] / 'runtime-smoke'
+            command.transfer(ctx, destination, impad.evidence_files(ctx))
+            artifact_tooling = destination/'tooling'
             self.assertEqual(report, (artifact_tooling / 'tooling-report.json').read_bytes())
             self.assertEqual(steps, (artifact_tooling / 'app-launch-steps.jsonl').read_bytes())
-            upload_paths = upload_step['with']['path'].splitlines()
-            self.assertIn('work/runtime-artifact/', [path.strip() for path in upload_paths])
-
+            self.assertEqual('work/module-ci/evidence/', upload_step['with']['path'])
+            self.assertEqual('always()', upload_step['if'])
 
     def test_production_verifier_cli_has_file_inputs_and_json_output_contract(self):
         result = subprocess.run([sys.executable, '-m', 'scripts.ci.runtime_task', 'verify', '--help'],
@@ -1002,33 +982,21 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
         self.assertTrue(call_inputs['candidate_mode']['required'])
         self.assertIn('exact candidate artifact', call_inputs['candidate_mode']['description'])
 
-        prepare_steps = runtime['jobs']['prepare']['steps']
-        discover = next(step for step in prepare_steps if step.get('name') == 'Discover official candidate URL')
-        prepare_candidate = next(step for step in prepare_steps if step.get('name') == 'Prepare official candidate with the shared checker')
-        reuse = next(step for step in prepare_steps if step.get('name') == 'Reuse statically verified candidate')
-        conversion = next(step for step in prepare_steps
-                          if step.get('name') == 'Recheck exact candidate artifact')
+        provider = parsed_workflows(include_framework=True)['compatibility.yml']
+        for name in ('candidate_artifact', 'module_run_id', 'source_head', 'candidate_mode'):
+            self.assertEqual('${{ inputs.' + name + ' }}', runtime['jobs']['validation']['with'][name])
+        prepare_steps = provider['jobs']['prepare']['steps']
+        reuse = next(step for step in prepare_steps if step.get('with', {}).get('path') == 'work/runtime-smoke')
         self.assertEqual('${{ inputs.candidate_artifact }}', reuse['with']['name'])
-        caller_context = {'inputs.apk_url': '',
-                          'inputs.candidate_artifact': 'impad-qq-runtime-candidate',
-                          'inputs.candidate_mode': 'artifact',
-                          'inputs.module_run_id': '12345'}
-        self.assertFalse(_workflow_if(discover['if'], caller_context))
-        self.assertFalse(_workflow_if(prepare_candidate['if'], caller_context))
-        self.assertTrue(_workflow_if(reuse['if'], caller_context))
-        self.assertTrue(_workflow_if(conversion['if'], caller_context))
-        dispatch_context = dict(caller_context, **{'inputs.candidate_artifact': '',
-                                                   'inputs.candidate_mode': 'latest',
-                                                   'inputs.module_run_id': ''})
-        self.assertTrue(_workflow_if(discover['if'], dispatch_context))
-        self.assertTrue(_workflow_if(prepare_candidate['if'], dispatch_context))
-        self.assertFalse(_workflow_if(conversion['if'], dispatch_context))
-
-        result = runtime['jobs']['result']
-        self.assertTrue(_workflow_if(result['if'], caller_context | {'needs.prepare.result': 'success', 'needs.prepare.outputs.acceptance_reused': 'false'}))
-        self.assertIn('scripts.ci.runtime_task', next(
-            step['run'] for step in result['steps']
-            if step.get('name') == 'Validate pipeline acceptance without publishing support'))
+        self.assertEqual('${{ inputs.module_run_id }}', reuse['with']['run-id'])
+        for mode in ('latest', 'checkpoint', 'artifact'):
+            self.assertEqual(mode == 'artifact', _workflow_if(reuse['if'], {'inputs.candidate_mode':mode}))
+        result = provider['jobs']['result']
+        self.assertTrue(_workflow_if(result['if'], {'!cancelled()': True, 'needs.prepare.result': 'success'}))
+        self.assertIn('module_ci.command judge', next(step['run'] for step in result['steps']
+                                                     if step.get('id') == 'judge'))
+        self.assertTrue(all('independent-' in step['with']['name'] for step in result['steps']
+                            if step.get('uses', '').startswith('actions/download-artifact')))
 
     def test_reusable_consumer_materializes_the_real_adaptation_artifact_before_prepare(self):
         workflows = parsed_workflows()
@@ -1037,21 +1005,19 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
         self.assertEqual(['runtime-inputs/${{ needs.prepare.outputs.app_id }}-*.apk',
                           'runtime-inputs/candidate-report.json', 'runtime-inputs/apk-inputs/'],
                          [line.strip() for line in upload['with']['path'].splitlines() if line.strip()])
-        consumer = workflows['runtime-validation.yml']['jobs']['prepare']['steps']
+        consumer = parsed_workflows(include_framework=True)['compatibility.yml']['jobs']['prepare']['steps']
         downloaded = next(index for index, step in enumerate(consumer)
-                          if step.get('name') == 'Reuse statically verified candidate')
-        conversions = [index for index, step in enumerate(consumer)
-                       if step.get('name') == 'Recheck exact candidate artifact']
-        self.assertEqual(1, len(conversions), 'Consumer must materialize the uploaded adaptation candidate')
-        conversion = consumer[conversions[0]]
-        self.assertGreater(conversions[0], downloaded)
-        self.assertIn('candidate_selection', conversion['run'])
-        self.assertIn('--adaptation-report', conversion['run'])
-        self.assertNotIn('--apk-url', conversion['run'])
-        self.assertNotIn('discover_latest_wechat', conversion['run'])
-        redroid_prepare = next(index for index, step in enumerate(consumer)
-                               if step.get('name') == 'Verify signer and static rules and compile native collector')
-        self.assertLess(conversions[0], redroid_prepare)
+                          if step.get('with', {}).get('path') == 'work/runtime-smoke')
+        prepared = next(index for index, step in enumerate(consumer) if step.get('id') == 'prepare')
+        self.assertLess(downloaded, prepared)
+        self.assertIn('module_ci.command prepare', consumer[prepared]['run'])
+        root = Path('work/runtime-smoke')
+        ctx = Context(root, root, load_profile('qq'))
+        with patch.object(impad, 'execute', side_effect=InterruptedError) as execute, self.assertRaises(InterruptedError), \
+             patch.dict(os.environ, QQ_APK_EDGE_FALLBACK=''):
+            impad.replay(ctx, 'artifact')
+        execute.assert_called_once_with('candidate_selection', '--app-id', 'qq', '--directory', root,
+                                        '--adaptation-report', root/'candidate-report.json')
 
 
 class AdaptationArtifactHandoffTest(unittest.TestCase):
@@ -1061,14 +1027,9 @@ class AdaptationArtifactHandoffTest(unittest.TestCase):
         export = next(step for step in producer_steps if step.get('name') == 'Export validated runtime inputs')
         upload = next(step for step in producer_steps if step.get('name') == 'Upload verified runtime candidate')
         module_upload = next(step for step in producer_steps if step.get('name') == 'Upload validated module APK')
-        consumer_steps = workflows['runtime-validation.yml']['jobs']['prepare']['steps']
-        conversion = next(step for step in consumer_steps
-                          if step.get('name') == 'Recheck exact candidate artifact')
-        self.assertIn('--adaptation-report work/runtime-smoke/candidate-report.json', conversion['run'])
-        self.assertNotIn('--apk-url', conversion['run'])
-        self.assertIn('${{ inputs.candidate_artifact }}', next(
-            step for step in consumer_steps if step.get('name') == 'Reuse statically verified candidate'
-        )['with']['name'])
+        consumer_steps = parsed_workflows(include_framework=True)['compatibility.yml']['jobs']['prepare']['steps']
+        artifact = next(step for step in consumer_steps if step.get('with', {}).get('path') == 'work/runtime-smoke')
+        self.assertEqual('${{ inputs.candidate_artifact }}', artifact['with']['name'])
 
         export_match = re.search(r"python3 - <<'PYEXPORT'\n(.*?)\nPYEXPORT", export['run'], re.S)
         self.assertIsNotNone(export_match)
@@ -1187,11 +1148,15 @@ class AdaptationArtifactHandoffTest(unittest.TestCase):
                 Path(report_path).write_text(json.dumps(report, indent=2) + '\n')
                 return report
 
-            cli = conversion['run']
-            self.assertIn('--app-id "$APP_ID"', cli)
-            argv = ['candidate_selection', '--app-id', 'qq', '--adaptation-report',
-                    str(consumer_root / 'candidate-report.json'), '--directory', str(consumer_root)]
-            with patch('sys.argv', argv), \
+            def recheck(tool, *args):
+                from scripts.ci.candidate_selection import main as candidate_selection_main
+                self.assertEqual(tool, 'candidate_selection')
+                with patch('sys.argv', [tool, *map(str, args)]):
+                    candidate_selection_main()
+
+            ctx = Context(consumer_root, consumer_root, load_profile('qq'))
+            with patch.object(impad, 'execute', side_effect=recheck), \
+                 patch.dict(os.environ, QQ_APK_EDGE_FALLBACK=''), \
                  patch('scripts.ci.candidate_selection._run_rules_checker', side_effect=checker), \
                  patch('scripts.ci.apps.qq.runtime_probe.manifest_expectation',
                        return_value={'contract': 'QQ_SSO_REQUEST_IDENTITY_V1',
@@ -1200,8 +1165,11 @@ class AdaptationArtifactHandoffTest(unittest.TestCase):
                        side_effect=AssertionError('artifact conversion must not rediscover or download')), \
                  patch('scripts.ci.candidate_selection.download_candidate',
                        side_effect=AssertionError('artifact conversion must not rediscover or download')):
-                from scripts.ci.candidate_selection import main as candidate_selection_main
-                candidate_selection_main()
+                bundle = ctx.read(impad.replay(ctx, 'artifact'))
+                self.assertTrue(ctx.rechecked)
+                self.assertEqual(2, len(bundle['apks']))
+                for ref in bundle['apks']:
+                    ctx.verify(ref)
 
             candidate_path = consumer_root / 'candidate-report.json'
             candidate = json.loads(candidate_path.read_text())

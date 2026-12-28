@@ -1,0 +1,42 @@
+{
+  "protocol": 1,
+  "appId": "qq",
+  "packageName": "com.tencent.mobileqq",
+  "signers": [
+    "ea6e97ad6c34f7039a9c6daba732c97d0e098e83ede2b4d52c76eb0184ac7a38"
+  ],
+  "module": {
+    "packageName": "io.github.nku100.impad",
+    "label": "I'm Pad"
+  },
+  "checks": {
+    "allowMissingHistorical": true
+  },
+  "evidence": "replay",
+  "reuse": "scheduled",
+  "records": {
+    "files": [
+      "compatibility/qq/acceptance-v2.json"
+    ],
+    "directories": [
+      "compatibility/qq/acceptance-evidence"
+    ],
+    "invalidateOnRecheck": false
+  },
+  "repair": {
+    "prompt": ".github/codex/adapt-qq.md",
+    "files": [
+      "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+      "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+      "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+      "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt"
+    ],
+    "directories": [
+      "app/src/main/kotlin/io/github/nku100/impad/apps/qq",
+      "app/src/test/kotlin/io/github/nku100/impad/apps/qq",
+      "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/qq",
+      "compat-rules/src/test/kotlin/io/github/nku100/impad/rules/qq"
+    ],
+    "allowExplicitUrl": true
+  }
+}

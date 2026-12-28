@@ -147,11 +147,8 @@ def write_candidate(report, root, *, static_report=None, module_identity=None):
 def prepare_tools(root):
     prepare(root, 'arm64')
     sdk = Path(os.environ.get('ANDROID_HOME') or os.environ['ANDROID_SDK_ROOT'])
-    classes = root / 'ui-classes'
-    classes.mkdir(exist_ok=True)
-    android = sdk / 'platforms/android-37.2/android.jar'
-    subprocess.run(['javac', '--release', '17', '-cp', str(android), '-d', str(classes), 'scripts/ci/UiHierarchy.java'], check=True, timeout=120)
-    subprocess.run([str(sdk / 'build-tools/37.0.0/d8'), '--min-api', '28', '--lib', str(android), '--output', str(root / 'ui-hierarchy.jar'), str(classes / 'UiHierarchy.class')], check=True, timeout=120)
+    from scripts.ci.framework import directory, shared
+    shared('device').compile_probe(directory() / 'module_ci/assets/UiHierarchy.java', root / 'ui-hierarchy.jar', sdk)
 
 
 def main():

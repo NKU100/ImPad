@@ -8,6 +8,9 @@ runs:
       run: |
         set -euo pipefail
         cd "$GITHUB_ACTION_PATH/../../.."
-        sudo python3 -B -m scripts.ci.prepare_dexkit_system_deps \
-          --lock gradle/dexkit-lock.json \
+        lock="$PWD/gradle/dexkit-lock.json"
+        controller="$(python3 -B -m scripts.ci.framework)"
+        cd "$controller"
+        sudo /usr/bin/python3 -B -m module_ci.prepare_dexkit_system_deps \
+          --lock "$lock" \
           --install

@@ -138,6 +138,7 @@ class LifecycleTest(unittest.TestCase):
         from scripts.ci.redroid_environment_probe import Probe
         with tempfile.TemporaryDirectory() as directory:
             probe = Probe(Path(directory))
+            probe.container_id = 'owned-test-container'
             commands = []
             def run(args, name, **kwargs):
                 commands.append(name)
