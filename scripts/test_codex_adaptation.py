@@ -1,6 +1,7 @@
 import copy
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -36,6 +37,49 @@ class CodexAdaptationTest(unittest.TestCase):
             'recognition': recognition, 'recognitionSha256': recognition_sha,
             'diagnostic': {'selection': 'NO_MATCH'},
         }
+
+    def test_shared_repair_gate_checks_the_verified_pool_and_binds_the_patch(self):
+        from ci import impad
+        from module_ci.contract import Context, load_profile
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, GITHUB_SHA='b'*40):
+            root = Path(temp)
+            ctx = Context(root, root, load_profile('wechat'))
+            static = ctx.write('static-check.json', {})
+            regression = ctx.write(impad.REGRESSION, {})
+            for known in (True, False):
+                identity = dict(self.report['identity'])
+                if known:
+                    identity['apkSha256'] = self.record['identity']['apkSha256']
+                files = [dict(role='base', sha256=identity['apkSha256'])]
+                report = dict(self.report, identity=identity, staticReport=static['path'], apkFiles=files)
+                ctx.write(impad.CANDIDATE, report)
+                candidate = dict(identity=dict(packageName=identity['packageName'], versionCode=identity['versionCode'],
+                                 apkFiles=files), signerSha256=identity['signerSha256'], versionName=identity['versionName'])
+                check = ctx.write('check.json', dict(identity=identity, static=static, regression=regression))
+                with patch('scripts.ci.codex_adaptation._validate_candidate_static') as validate:
+                    plan = impad.planRepair(ctx, dict(candidate=candidate, checkReport=check, proof=check, phase='check'))
+                validate.assert_called_once()
+                self.assertEqual(not known, plan['eligible'])
+            diff = ctx.write('diff.patch', ['change'])
+            selected = self.record['savedStaticReport']['selection']
+            report['apkFiles'] = [dict(files[0], path='apk-inputs/fixture.apk')]
+            report['snapshot'] = copy.deepcopy(report['snapshot'])
+            report['snapshot']['archives'][0]['containerSha256'] = identity['apkSha256']
+            report.update(status='STATIC_VERIFIED_PENDING_RUNTIME', blockers=[], expectedPlan=selected['plan'],
+                          expectedExecutionSha256=selected['executionSha256'],
+                          validatedPatchSha256=diff['sha256'], validatedBaseCommit='b'*40,
+                          acceptanceSnapshotSha256=self.pool.v2_sha256, v2SnapshotSha256=self.pool.v2_sha256)
+            def review(**changes):
+                return impad.reviewPatch(ctx, dict(context=plan['context'], candidate=candidate, diff=diff,
+                                         checkReport=ctx.write('after.json', dict(report, **changes))))['passed']
+            self.assertTrue(review())
+            self.assertFalse(review(validatedPatchSha256='c'*64))
+            self.assertFalse(review(validatedBaseCommit='c'*40))
+            self.assertFalse(review(v2SnapshotSha256='f'*64))
+            self.assertFalse(review(blockers=['unverified']))
+            self.assertFalse(review(expectedExecutionSha256='0'*64))
+            with self.assertRaises(ValueError):
+                review(expectedPlan=dict(report['expectedPlan'], hooks=[]))
 
     def test_candidate_eligibility_checks_the_complete_v2_corpus(self):
         self.assertTrue(eligible_candidate(self.report, [self.record], 'wechat'))

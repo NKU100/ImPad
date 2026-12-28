@@ -1,0 +1,6 @@
+# actionlint 1.7.12 does not resolve concurrency queues or secrets scoped to job environments.
+paths:
+  .github/workflows/compatibility-app.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'
+      - 'property "codex_auth_json" is not defined in object type'

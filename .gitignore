@@ -26,3 +26,4 @@ keystore.properties
 /work/
 /gradle/gradle-daemon-jvm.properties
 /scripts/qq-smoke/
+/.module-ci/

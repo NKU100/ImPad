@@ -60,6 +60,7 @@ class CodexPublicationTest(unittest.TestCase):
                       'body': 'tracks #14', 'isDraft': initially_draft}
                 ready_calls = []
 
+                reviewed = codex_task.patch_tree(checkout, base, task/'adaptation.patch')
                 real_run = subprocess.run
                 def run(command, *args, **kwargs):
                     if command[:2] == ['git', 'push']:
@@ -90,7 +91,8 @@ class CodexPublicationTest(unittest.TestCase):
 
                 with patch('scripts.ci.codex_task.gh', side_effect=github), \
                         patch('scripts.ci.codex_task.subprocess.run', side_effect=run), \
-                        patch.dict(os.environ, {'GITHUB_WORKSPACE': str(checkout), 'GITHUB_OUTPUT': str(task / 'output')}):
+                        patch.dict(os.environ, {'GITHUB_WORKSPACE': str(checkout), 'GITHUB_OUTPUT': str(task / 'output'),
+                                                'REVIEWED_TREE': reviewed}):
                     if draft_failure:
                         with self.assertRaisesRegex(RuntimeError, 'Draft conversion failed'):
                             codex_task.publish('NKU100/ImPad', task, 14,
@@ -197,8 +199,10 @@ class OrphanPublicationTest(unittest.TestCase):
         self.fail(f'Unexpected GitHub operation: {args}')
 
     def publish(self, issue, run_id, date):
+        reviewed = codex_task.patch_tree(self.checkout, self.base, self.task/'adaptation.patch')
         with patch('scripts.ci.codex_task.gh', side_effect=self.github), \
-                patch.dict(os.environ, dict(self.environment, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)):
+                patch.dict(os.environ, dict(self.environment, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date,
+                                            REVIEWED_TREE=reviewed)):
             codex_task.publish('NKU100/ImPad', self.task, issue,
                                'https://github.com/NKU100/ImPad/actions/runs/' + run_id, 'qq')
 

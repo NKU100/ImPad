@@ -299,25 +299,34 @@ class CompatibilityBadgeWorkflowTest(unittest.TestCase):
             'badge_version_code', 'badge_candidate_sha256', 'badge_regression_outcome',
             'badge_check_outcome', 'badge_build_outcome', 'badge_runtime_environment',
         }
-        self.assertEqual(expected, set(outputs) - {'candidate_status', 'candidate_artifact',
-                                                   'validation_outcome', 'acceptance_reused'})
-        result = workflow['jobs']['result']
-        self.assertEqual(expected, set(result['outputs']) - {'validation_outcome',
-                                                             'adaptation_artifact'})
-        verdict = next(step for step in result['steps'] if step.get('id') == 'verdict')
-        self.assertIn('write_runtime_summary', verdict['run'])
+        self.assertEqual(expected, set(outputs) - {'candidate_status', 'candidate_artifact', 'eligible', 'repair_sha',
+                                                   'result_artifact', 'validation_outcome', 'acceptance_reused'})
+        provider = parsed_workflows(include_framework=True)['compatibility.yml']['true']['workflow_call']
+        for name in expected:
+            self.assertIn(name, provider['outputs'])
+            self.assertEqual('${{ jobs.validation.outputs.' + name + ' }}', outputs[name]['value'])
+            self.assertNotIn('inputs.', provider['outputs'][name]['value'])
 
     def test_prepare_failure_evidence_uses_structured_gradle_report(self):
-        workflow = parsed_workflows()['runtime-validation.yml']
-        prepare = workflow['jobs']['prepare']
+        from ci import impad
+        from contextlib import chdir
+        from unittest.mock import patch
+        prepare = parsed_workflows(include_framework=True)['compatibility.yml']['jobs']['prepare']
         self.assertIn('badge_build_outcome', prepare['outputs'])
         self.assertIn('badge_check_outcome', prepare['outputs'])
-        build = next(step for step in prepare['steps'] if step.get('id') == 'module-build')
-        self.assertIn('gradle_failure_evidence.init.gradle', build['run'])
-        exporter = next(step for step in prepare['steps']
-                        if step.get('name') == 'Export preparation badge evidence')
-        self.assertEqual('always()', exporter['if'])
-        self.assertIn('gradle-failure', exporter['run'])
+        with tempfile.TemporaryDirectory() as temp, chdir(temp), patch.dict(os.environ, MODULE_RUN_ID=''):
+            root = Path('work/runtime-smoke')
+            ctx = impad.contract.Context(root, root, {'appId':'wechat'})
+            with patch.object(impad, 'verify_check'), \
+                 patch.object(impad.subprocess, 'run', side_effect=InterruptedError) as gradle, \
+                 self.assertRaises(InterruptedError):
+                impad.build(ctx, {})
+            self.assertIn('scripts/ci/gradle_failure_evidence.init.gradle', gradle.call_args.args[0])
+            failure = Path('work/build-badge/gradle-failures.json')
+            for task, cause, field in [(':app:compileDebugKotlin', 'CompilationErrorException', 'badge_build_outcome'),
+                                       (':app:verifyModuleMetadata', 'AssertionError', 'badge_check_outcome')]:
+                failure.write_text(json.dumps(dict(schemaVersion=1, failedTasks=[task], causes=[cause])))
+                self.assertEqual('FAILED', impad.prepare_error(ctx)[field])
 
     def test_adaptation_policy_tests_export_machine_readable_failure_evidence(self):
         workflow = parsed_workflows()['compatibility-app.yml']

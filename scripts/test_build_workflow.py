@@ -4,11 +4,13 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import textwrap
 import unittest
 
+from scripts.ci import framework
 from scripts.test_dexkit_gradle_integration import parsed_workflows
 
 
@@ -154,7 +156,7 @@ class BuildWorkflowTest(unittest.TestCase):
         tools.mkdir()
         sdk = root / 'sdk'
         tool_commands = {
-            'git': '#!/bin/bash\ncase "$1" in rev-parse) printf "%040d\\n" 1;; status) :;; archive) printf source-archive;; ls-files) :;; esac\n',
+            'git': '#!/bin/bash\nif [[ "$PWD" == "$MODULE_CI_ROOT" ]]; then exec "$REAL_GIT" "$@"; fi\ncase "$1" in rev-parse) printf "%040d\\n" 1;; status) :;; archive) printf source-archive;; ls-files) :;; esac\n',
             'keytool': '#!/bin/bash\nwhile [[ $# -gt 0 ]]; do if [[ "$1" == -keystore ]]; then shift; printf key > "$1"; fi; shift; done\n',
             'openssl': '#!/bin/sh\nprintf temporary-test-password\n',
         }
@@ -207,6 +209,7 @@ class BuildWorkflowTest(unittest.TestCase):
         '''))
         gradle.chmod(0o755)
         env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ['PATH'],
+                   REAL_GIT=shutil.which('git'), MODULE_CI_ROOT=str(framework.directory()),
                    ANDROID_HOME=str(sdk), RUNNER_TEMP=str(root / 'runner-temp'),
                    GITHUB_SHA='0' * 39 + '1', GITHUB_RUN_ID='123', GITHUB_REF='refs/heads/codex/r8',
                    GITHUB_REPOSITORY='NKU100/ImPad', PYTHONPATH=str(ROOT), FAILURE=failure,

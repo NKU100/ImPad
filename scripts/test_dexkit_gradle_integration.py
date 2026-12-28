@@ -23,9 +23,12 @@ LOCK_PATH = ROOT / "gradle/dexkit-lock.json"
 SYSTEM_DEPS_ACTION = "./.trusted-dexkit/.github/actions/prepare-dexkit-system-deps"
 
 
-def parsed_workflows() -> dict[str, dict]:
+def parsed_workflows(*, include_framework=False) -> dict[str, dict]:
     paths = sorted((ROOT / ".github/workflows").glob("*.yml"))
     paths += sorted((ROOT / ".github/workflows").glob("*.yaml"))
+    if include_framework:
+        from scripts.ci.framework import directory
+        paths.append(directory() / '.github/workflows/compatibility.yml')
     ruby = r'''require "yaml"; require "json"; ARGV.each { |path| puts JSON.generate({"path" => path, "workflow" => YAML.safe_load(File.read(path), aliases: true)}) }'''
     parsed = subprocess.run(["ruby", "-e", ruby, *map(str, paths)], cwd=ROOT,
                             text=True, capture_output=True, check=False)
@@ -39,6 +42,8 @@ def _step_runs_checker(step: dict) -> bool:
     if not isinstance(run, str):
         return False
     if re.search(r"(?:\./gradlew|gradlew\s).*?(?::compat-checker:|:compat-rules:)", run, re.S):
+        return True
+    if 'python3 -m module_ci.command prepare' in run:
         return True
     module_stages = {
         "candidate_selection": None,
@@ -282,7 +287,7 @@ class DexKitGradleIntegrationTest(unittest.TestCase):
             )
 
     def test_every_workflow_checker_consumer_prepares_locked_system_dependencies_first(self):
-        workflows = parsed_workflows()
+        workflows = parsed_workflows(include_framework=True)
         self.assertTrue(workflows, "Expected at least one GitHub workflow YAML file")
         shared = workflows["compatibility-app.yml"]
         for wrapper_job in ("verify", "rules-analysis"):
@@ -301,21 +306,21 @@ class DexKitGradleIntegrationTest(unittest.TestCase):
         self.assertEqual(action.returncode, 0, action.stderr)
         action_steps = json.loads(action.stdout)["runs"]["steps"]
         action_runs = "\n".join(step.get("run", "") for step in action_steps)
-        self.assertIn("scripts.ci.prepare_dexkit_system_deps", action_runs)
+        self.assertIn("module_ci.prepare_dexkit_system_deps", action_runs)
         self.assertIn("gradle/dexkit-lock.json", action_runs)
         self.assertIn("--install", action_runs)
-        self.assertRegex(action_runs, r"sudo\s+python3\s+-B\s+-m\s+scripts\.ci\.prepare_dexkit_system_deps")
+        self.assertRegex(action_runs, r"sudo\s+/usr/bin/python3\s+-B\s+-m\s+module_ci\.prepare_dexkit_system_deps")
         consumers = workflow_checker_consumers(workflows)
         locations = {(workflow, job) for workflow, job, _, _ in consumers}
         self.assertEqual(locations, {
             ("build.yml", "build"),
             ("compatibility-app.yml", "adapt"),
-            ("runtime-validation.yml", "prepare"),
+            ("compatibility.yml", "prepare"),
         }, f"Expected build, trusted adaptation and shared validation consumers; found {sorted(locations)}")
         expected_runners = {
             ("build.yml", "build"): "ubuntu-24.04",
             ("compatibility-app.yml", "adapt"): "ubuntu-24.04-arm",
-            ("runtime-validation.yml", "prepare"): "ubuntu-24.04",
+            ("compatibility.yml", "prepare"): "ubuntu-24.04",
         }
 
         trusted_consumers = {
@@ -325,13 +330,22 @@ class DexKitGradleIntegrationTest(unittest.TestCase):
         }
         self.assertEqual(trusted_consumers, {
             ("compatibility-app.yml", "adapt"),
-            ("runtime-validation.yml", "prepare"),
+            ("compatibility.yml", "prepare"),
         })
 
         for workflow_name, job_name, consumer_index, job in consumers:
             self.assertEqual(job.get("runs-on"), expected_runners[(workflow_name, job_name)],
                              f"{workflow_name}:{job_name} must use its locked Ubuntu 24.04 architecture")
             steps = job["steps"]
+            if workflow_name == "compatibility.yml":
+                install, = [i for i, step in enumerate(steps) if 'module_ci.prepare_dexkit_system_deps' in step.get("run","")]
+                self.assertLess(install,consumer_index)
+                self.assertEqual(".module-ci",steps[install]["working-directory"])
+                self.assertIn("gradle/dexkit-lock.json --install",steps[install]["run"])
+                self.assertIn("job.workflow_sha",steps[install-1]["with"]["ref"])
+                self.assertIn("job.workflow_repository",steps[install-1]["with"]["repository"])
+                self.assertFalse(steps[install-1]["with"]["persist-credentials"])
+                continue
             build_job = (workflow_name, job_name) == ("build.yml", "build")
             expected_action = ("./.dexkit-preparation/.github/actions/prepare-dexkit-system-deps"
                                if build_job else SYSTEM_DEPS_ACTION)

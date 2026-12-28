@@ -62,6 +62,17 @@ Gradle 构建失败分类要求失败 task 与已知编译、签名或 APK 创�
 
 ## 指定 APK 的候选检查
 
+兼容性入口调用固定提交的 [LSPosedModuleCI](https://github.com/NKU100/LSPosedModuleCI)。[工作流封装](../.github/workflows/runtime-validation.yml)和[本地加载器](../scripts/ci/framework.py)必须使用同一提交。升级时同步修改两处完整 SHA，再运行下面的契约测试。框架版本、验证脚本或应用策略变化后，旧的运行验收保留在历史记录中，首次检查需重新验证。
+
+[应用配置](../ci/apps/)声明包名、签名、验收路径和允许修改的范围。[ImPad 适配器](../ci/impad.py)负责官方源发现、JVM 语义规则、历史回归、原始证据复核和结果映射。共享流程负责核对 APK 身份、安排各阶段、校验跨任务产物和管理 ReDroid。定时任务只有在官方候选通过静态检查和历史回归、没有待恢复任务且命中相同输入的验收时，才跳过模块构建和设备。正式验收仍由 ImPad 在确认 main 未改变后写入。
+
+首次运行需要 Git 访问框架的公开仓库。离线环境可指定已检出同一提交的 `MODULE_CI_ROOT`。默认缓存为 `$XDG_CACHE_HOME/lsposed-module-ci/<SHA>`，未设置时使用 `~/.cache`。运行 Python 契约测试需要 Python 3.11 或更新版本、支持 Draft 2020-12 的 `jsonschema` 和 Ruby。
+
+```sh
+python3 -m scripts.ci.framework
+python3 -m unittest scripts.test_module_ci scripts.test_acceptance_reuse_workflow scripts.test_runtime_validation_workflow
+```
+
 在 GitHub Actions 中选择 **Check WeChat compatibility**、**Check QQ compatibility** 或 **Check WeCom compatibility**，再选择 `operation`。
 
 - `verify` 执行共享静态检查、分组回归和独立运行验收。它不启动模型、创建 PR 或写正式验收表。可用 `module_run_id` 和 `module_artifact` 指定模块，留空时使用默认构建。

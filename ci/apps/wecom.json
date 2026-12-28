@@ -1,0 +1,42 @@
+{
+  "protocol": 1,
+  "appId": "wecom",
+  "packageName": "com.tencent.wework",
+  "signers": [
+    "66896ae0aae48b9e963a3e034fa2ca813ca2f661f53619a92263a8a5c2e3f388"
+  ],
+  "module": {
+    "packageName": "io.github.nku100.impad",
+    "label": "I'm Pad"
+  },
+  "checks": {
+    "allowMissingHistorical": true
+  },
+  "evidence": "replay",
+  "reuse": "scheduled",
+  "records": {
+    "files": [
+      "compatibility/wecom/acceptance-v2.json"
+    ],
+    "directories": [
+      "compatibility/wecom/acceptance-evidence"
+    ],
+    "invalidateOnRecheck": false
+  },
+  "repair": {
+    "prompt": ".github/codex/adapt-wecom.md",
+    "files": [
+      "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
+      "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
+      "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
+      "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt"
+    ],
+    "directories": [
+      "app/src/main/kotlin/io/github/nku100/impad/apps/wecom",
+      "app/src/test/kotlin/io/github/nku100/impad/apps/wecom",
+      "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/wecom",
+      "compat-rules/src/test/kotlin/io/github/nku100/impad/rules/wecom"
+    ],
+    "allowExplicitUrl": true
+  }
+}

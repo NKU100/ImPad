@@ -65,6 +65,7 @@ val moduleSourceInputs = rootProject.fileTree(rootProject.projectDir) {
         "compat-rules/src/main/**",
         "compat-checker/src/main/**",
         "scripts/ci/**",
+        "ci/**",
         ".github/workflows/runtime-validation.yml",
         ".github/actions/prepare-dexkit-system-deps/**",
         "gradle.properties",

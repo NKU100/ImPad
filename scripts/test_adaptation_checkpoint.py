@@ -25,16 +25,27 @@ class AdaptationCheckpointTest(unittest.TestCase):
     def test_pinned_recheck_skips_discovery_and_cannot_adapt_failed_or_passing_runs(self):
         from scripts.test_dexkit_gradle_integration import parsed_workflows
         from scripts.test_runtime_validation_workflow import _workflow_if
-        workflows = parsed_workflows()
+        workflows = parsed_workflows(include_framework=True)
         shared = workflows['compatibility-app.yml']['jobs']
-        steps = workflows['runtime-validation.yml']['jobs']['prepare']['steps']
+        steps = workflows['compatibility.yml']['jobs']['prepare']['steps']
         context = {'inputs.candidate_mode': 'checkpoint', 'inputs.apk_url': '',
                    'inputs.candidate_artifact': 'impad-wecom-codex-adaptation', 'inputs.module_run_id': ''}
-        active = [step.get('name') for step in steps if 'inputs.candidate_mode' in step.get('if', '')
-                  and 'inputs.allow_acceptance_reuse' not in step['if'] and _workflow_if(step['if'], context)]
-        self.assertIn('Recheck pinned candidate with the shared checker', active)
-        self.assertNotIn('Discover official candidate URL', active)
-        self.assertNotIn('Recheck exact candidate artifact', active)
+        pinned = [s for s in steps if 'inputs.candidate_mode' in s.get('if', '') and _workflow_if(s['if'], context)]
+        self.assertEqual([s.get('name') for s in pinned], ['Download the pinned adaptation input',
+                         'Select pinned input cache', 'Restore pinned APK cache'])
+        self.assertEqual(pinned[0]['with']['run-id'], '${{ inputs.checkpoint_run_id }}')
+        self.assertIn('ci.adapter select-checkpoint', pinned[1]['run'])
+        self.assertEqual(pinned[-1]['with']['key'], '${{ steps.pinned.outputs.cache_key }}')
+        from ci import impad
+        from unittest.mock import patch
+        import os
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, RUNNER_TEMP=temp, CHECKPOINT_KEY='id'):
+            root = Path(temp)
+            ctx = impad.contract.Context(root, root, {'appId':'wecom'})
+            with patch.object(impad, 'execute', side_effect=InterruptedError) as execute, self.assertRaises(InterruptedError):
+                impad.replay(ctx, 'checkpoint')
+            execute.assert_called_once_with('candidate_selection', '--app-id', 'wecom', '--directory', root,
+                                            '--checkpoint-report', root/'pinned-report.json', '--checkpoint-key', 'id')
         guard = shared['adapt']['if'].replace('!cancelled()', 'True')
         for result, outcome, expected in [('success', 'VERIFIED', False), ('failure', 'ERROR', False),
                                           ('success', 'RUNTIME_INCOMPATIBLE', True)]:
@@ -42,6 +53,7 @@ class AdaptationCheckpointTest(unittest.TestCase):
                 'github.ref': 'refs/heads/main', 'inputs.operation': 'adapt',
                 'needs.prepare.result': 'success', 'needs.prepare.outputs.pending_adaptation': 'true',
                 'needs.rules-analysis.result': result, 'needs.rules-analysis.outputs.candidate_status': 'PREPARED',
+                'needs.rules-analysis.outputs.eligible': 'true',
                 'needs.rules-analysis.outputs.validation_outcome': outcome}))
 
     def test_shared_and_per_app_workflows_wire_unbounded_checkpoint_resume(self):
@@ -122,14 +134,17 @@ class AdaptationCheckpointTest(unittest.TestCase):
         self.assertFalse((root / '.github/workflows/runtime-smoke.yml').exists())
         self.assertNotIn('  workflow_dispatch:', validation)
         self.assertIn('  workflow_call:', validation)
-        build = validation.split('      - name: Build module for the exact checked candidate', 1)[1].split('      - name:', 1)[0]
-        self.assertIn("if: inputs.module_run_id == ''", build)
-        result = validation.split('  result:', 1)[1]
-        self.assertIn("if: always() && needs.prepare.result == 'success'", result)
-        self.assertNotIn("inputs.module_run_id == ''", result)
+        from scripts.test_dexkit_gradle_integration import parsed_workflows
+        from scripts.ci.framework import REVISION
+        workflows = parsed_workflows(include_framework=True)
+        caller = workflows['runtime-validation.yml']['jobs']['validation']
+        self.assertEqual('NKU100/LSPosedModuleCI/.github/workflows/compatibility.yml@'+REVISION, caller['uses'])
+        jobs = workflows['compatibility.yml']['jobs']
+        module = next(step for step in jobs['prepare']['steps'] if step.get('id') == 'module')
+        self.assertEqual("inputs.module_run_id != ''", module['if'])
+        self.assertEqual("!cancelled() && needs.prepare.result == 'success'", jobs['result']['if'])
         self.assertIn('candidate_mode: artifact', shared)
-        self.assertIn("directory / 'evidence/runtime-smoke'", result)
-        self.assertIn("evidence_root / 'evidence/smoke-report.json'", result)
+        self.assertIn('module_ci.command judge', next(s['run'] for s in jobs['result']['steps'] if s.get('id') == 'judge'))
 
     def test_reusable_runtime_validation_requires_an_explicit_application(self):
         root = Path(__file__).resolve().parents[1]
@@ -144,7 +159,7 @@ class AdaptationCheckpointTest(unittest.TestCase):
         self.assertNotIn('default', shared_inputs['app_id'])
         self.assertTrue(reusable_inputs['app_id']['required'])
         self.assertNotIn('default', reusable_inputs['app_id'])
-        self.assertIn('APP_ID: ${{ inputs.app_id }}', validation)
+        self.assertIn('app_id: ${{ inputs.app_id }}', validation)
         self.assertNotIn("inputs.app_id || 'wechat'", validation)
 
     def test_abrupt_exit_reuses_code_and_session_from_same_published_snapshot(self):

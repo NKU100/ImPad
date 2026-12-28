@@ -15,7 +15,7 @@ def runtime_validation_sha256(repository: Path) -> str:
     # Match the runtime files covered by the module source fingerprint. An
     # acceptance-only commit changes neither this digest nor module execution.
     paths = [repository / '.github/workflows/runtime-validation.yml']
-    for directory in ('scripts/ci', '.github/actions/prepare-dexkit-system-deps'):
+    for directory in ('scripts/ci', 'ci', '.github/actions/prepare-dexkit-system-deps'):
         paths.extend((repository / directory).rglob('*'))
     for path in sorted(paths):
         if '__pycache__' in path.parts or path.suffix == '.pyc' or not path.is_file():

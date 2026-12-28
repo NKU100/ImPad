@@ -47,6 +47,33 @@ class ReDroidApplicationSmokeTest(unittest.TestCase):
         instance.memory_errors = []
         return instance, identity
 
+    def test_activation_needs_one_visible_label_in_the_foreground_manager(self):
+        foreground = 'topResumedActivity=ActivityRecord{1820c2d u0 org.lsposed.manager/.ui.activity.MainActivity t7}'
+        active = '<node package="org.lsposed.manager" text="Activated" visible="true"/>'
+        self.assertTrue(app.manager_activated(foreground, active))
+        for xml in (active.replace('true', 'false'), active.replace('Activated', 'Not Activated'),
+                    active.replace('org.lsposed.manager', 'other.app'), '<hierarchy/>', 'incomplete',
+                    '<hierarchy>' + active + active + '</hierarchy>'):
+            with self.subTest(xml=xml):
+                self.assertFalse(app.manager_activated(foreground, xml))
+        for state in ('', foreground.replace('org.lsposed.manager', 'other.app'),
+                      foreground.replace('topResumedActivity', 'LastActivity')):
+            with self.subTest(state=state):
+                self.assertFalse(app.manager_activated(state, active))
+
+    def test_manager_activation_waits_for_the_manager_window_and_fails_closed(self):
+        activity = 'topResumedActivity=ActivityRecord{abc u0 org.lsposed.manager/.ui.activity.MainActivity t7}'
+        visible = '<node package="org.lsposed.manager" text="Activated" visible="true"/>'
+        with patch.object(app.time, 'sleep'), patch.object(app.smoke, 'snapshot', side_effect=[
+            ('', '<hierarchy/>'), (activity, visible),
+        ]) as capture, patch.object(app.smoke, 'manager_ocr', side_effect=AssertionError):
+            app.wait_for_manager_activation()
+            self.assertEqual(2, capture.call_count)
+        with patch.object(app.time, 'sleep'), patch.object(app.smoke, 'snapshot', return_value=(
+            activity, visible.replace('Activated', 'Not Activated'),
+        )), self.assertRaisesRegex(RuntimeError, 'Activated'):
+            app.wait_for_manager_activation()
+
     def test_execute_passes_exact_schema2_qq_candidate_to_real_qq_signature(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

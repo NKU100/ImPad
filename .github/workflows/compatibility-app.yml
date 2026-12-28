@@ -2,6 +2,11 @@ name: Run app compatibility pipeline
 
 on:
   workflow_call:
+    secrets:
+      CODEX_AUTH_WRITE_TOKEN:
+        required: false
+      CODEX_CHECKPOINT_IDENTITY:
+        required: false
     inputs:
       app_id:
         description: Registered application policy
@@ -90,6 +95,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -m scripts.ci.codex_task pending --app-id "$APP_ID" --directory "$RUNNER_TEMP"
+      - name: Install contract validator
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends python3-jsonschema
       - name: Test app discovery, shared candidate preparation, and policy isolation
         id: contract-tests
         run: |
@@ -102,7 +109,7 @@ jobs:
           esac
           python3 -m scripts.ci.run_unit_tests \
             --output work/build-badge/compatibility-tests.json \
-            --tests "$discovery_test" scripts.test_candidate_selection scripts.test_app_policy \
+            --tests "$discovery_test" scripts.test_module_ci scripts.test_candidate_selection scripts.test_app_policy \
             scripts.test_download_diagnostics scripts.test_fetch_latest_wechat_apk scripts.test_download_url \
             scripts.test_qq_download_routes \
             scripts.test_codex_adaptation scripts.test_adaptation_checkpoint scripts.test_codex_task \
@@ -140,10 +147,10 @@ jobs:
       operation: adapt
       apk_url: ${{ inputs.apk_url || '' }}
       candidate_mode: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_checkpoint_run_id != '' && 'checkpoint' || 'latest' }}
-      checkpoint_key: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_candidate_key || '' }}
+      checkpoint_key: ${{ needs.prepare.outputs.pending_checkpoint_run_id != '' && needs.prepare.outputs.pending_candidate_key || '' }}
       checkpoint_run_id: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_checkpoint_run_id || '' }}
       candidate_artifact: ${{ needs.prepare.outputs.pending_adaptation == 'true' && needs.prepare.outputs.pending_checkpoint_artifact || '' }}
-      allow_acceptance_reuse: ${{ needs.prepare.outputs.pending_adaptation != 'true' }}
+      pending_adaptation: ${{ needs.prepare.outputs.pending_adaptation == 'true' }}
 
   register-official-acceptance:
     name: Record verified official candidate acceptance
@@ -204,7 +211,7 @@ jobs:
     if: >-
       always() && !cancelled() && github.ref == 'refs/heads/main' &&
       inputs.operation == 'adapt' && needs.prepare.result == 'success' &&
-      needs.rules-analysis.result == 'success' &&
+      needs.rules-analysis.result == 'success' && needs.rules-analysis.outputs.eligible == 'true' &&
       (needs.rules-analysis.outputs.candidate_status == 'INCOMPATIBLE' ||
        needs.rules-analysis.outputs.validation_outcome == 'RUNTIME_INCOMPATIBLE')
     runs-on: ubuntu-24.04-arm
@@ -262,6 +269,19 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Load the exact shared controller
+        run: |
+          controller="$(python3 -m scripts.ci.framework)"
+          echo "PYTHONPATH=$controller" >> "$GITHUB_ENV"
+          echo "FRAMEWORK_SHA=$(git -C "$controller" rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Download the read-only repair decision for this attempt
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.rules-analysis.outputs.result_artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/repair-input
+
       - name: Verify trusted trigger and authentication configuration
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
@@ -301,9 +321,10 @@ jobs:
           {
             echo "CONTROLLER_ROOT=$CONTROLLER_ROOT"
             echo "CODEX_TASK_DIR=$CODEX_TASK_DIR"
-            echo "PYTHONPATH=$CONTROLLER_ROOT"
+            echo "PYTHONPATH=$CONTROLLER_ROOT:$PYTHONPATH"
           } >> "$GITHUB_ENV"
           cp -R scripts "$CONTROLLER_ROOT/scripts"
+          cp -R ci "$CONTROLLER_ROOT/ci"
           cp "$ADAPTATION_PROMPT" "$CONTROLLER_ROOT/adapt-prompt.md"
           echo "ADAPTATION_PROMPT=$CONTROLLER_ROOT/adapt-prompt.md" >> "$GITHUB_ENV"
           cd "$CONTROLLER_ROOT"
@@ -408,7 +429,7 @@ jobs:
         if: steps.claim.outputs.claimed == 'true'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y bubblewrap
+          sudo apt-get install -y bubblewrap python3-jsonschema
           # The restrictive example AppArmor profile strips capabilities needed by nested sandboxes.
           if [[ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]]; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -422,7 +443,8 @@ jobs:
         if: steps.claim.outputs.claimed == 'true'
         run: |
           set -euo pipefail
-          npm install --global --ignore-scripts @openai/codex@0.180.0-alpha.5.1
+          version="$(python3 -m module_ci.managed version)"
+          npm install --global --ignore-scripts "@openai/codex@$version"
           codex --version
           npm install --prefix "$CONTROLLER_ROOT" --ignore-scripts @actions/artifact@6.3.1
           sudo apt-get update
@@ -512,19 +534,7 @@ jobs:
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           CODEX_HOME: ${{ runner.temp }}/impad-codex-auth
-        run: |
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          auth = json.loads(os.environ['CODEX_AUTH_JSON'])
-          if auth.get('auth_mode') != 'chatgpt' or not auth.get('tokens', {}).get('refresh_token'):
-              raise SystemExit('CODEX_AUTH_JSON must contain dedicated managed ChatGPT authentication.')
-          home = Path(os.environ['CODEX_HOME'])
-          home.mkdir(mode=0o700, exist_ok=True)
-          path = home / 'auth.json'
-          path.touch(mode=0o600)
-          path.write_text(json.dumps(auth))
-          PY
+        run: python3 -m module_ci.managed restore
 
       - name: Prepare native ReDroid inputs for adaptation
         if: steps.claim.outputs.claimed == 'true' && steps.restore-checkpoint.outputs.needs_model == 'true'
@@ -571,15 +581,13 @@ jobs:
         env:
           CODEX_HOME: ${{ runner.temp }}/impad-codex-auth
           GH_TOKEN: ${{ secrets.CODEX_AUTH_WRITE_TOKEN }}
-        run: |
-          set -euo pipefail
-          gh secret set CODEX_AUTH_JSON --repo "$GITHUB_REPOSITORY" --env codex-managed-auth < "$CODEX_HOME/auth.json"
+        run: python3 -m module_ci.managed persist
 
       - name: Remove runner authentication before validation
         if: always() && steps.restore-auth.outcome == 'success'
         env:
           CODEX_HOME: ${{ runner.temp }}/impad-codex-auth
-        run: rm -f "$CODEX_HOME/auth.json"
+        run: python3 -m module_ci.managed remove
 
       - name: Validate adaptation through shared checker and build
         id: static-validation
@@ -590,9 +598,21 @@ jobs:
           cd "$CONTROLLER_ROOT"
           python3 -m scripts.ci.codex_adaptation --app-id "$APP_ID" validate --directory "$CODEX_TASK_DIR"
 
+      - name: Review the exact patch and its rebuilt candidate against the initial decision
+        id: review
+        if: success() && steps.static-validation.outcome == 'success'
+        env:
+          OPERATION: adapt
+          REPAIR_SHA: ${{ needs.rules-analysis.outputs.repair_sha }}
+        run: |
+          cd "$CONTROLLER_ROOT"
+          /usr/bin/python3 -m module_ci.review \
+            --checkout "$GITHUB_WORKSPACE" --plan "$RUNNER_TEMP/repair-input/repair" \
+            --patch "$CODEX_TASK_DIR/adaptation.patch" --report "$CODEX_TASK_DIR/candidate-report.json"
+
       - name: Export validated runtime inputs
         if: >-
-          success() && steps.claim.outputs.claimed == 'true' &&
+          success() && steps.review.outcome == 'success' && steps.claim.outputs.claimed == 'true' &&
           (steps.restore-checkpoint.outputs.needs_model == 'false' || steps.adaptation.outputs.adaptation_ready == 'true')
         run: |
           python3 - <<'PYEXPORT'
@@ -616,7 +636,7 @@ jobs:
 
       - name: Upload validated module APK
         if: >-
-          success() && steps.claim.outputs.claimed == 'true' &&
+          success() && steps.review.outcome == 'success' && steps.claim.outputs.claimed == 'true' &&
           (steps.restore-checkpoint.outputs.needs_model == 'false' || steps.adaptation.outputs.adaptation_ready == 'true')
         uses: actions/upload-artifact@v7
         with:
@@ -627,7 +647,7 @@ jobs:
 
       - name: Upload verified runtime candidate
         if: >-
-          success() && steps.claim.outputs.claimed == 'true' &&
+          success() && steps.review.outcome == 'success' && steps.claim.outputs.claimed == 'true' &&
           (steps.restore-checkpoint.outputs.needs_model == 'false' || steps.adaptation.outputs.adaptation_ready == 'true')
         uses: actions/upload-artifact@v7
         with:
@@ -642,16 +662,17 @@ jobs:
       - name: Mark exact module and candidate artifacts ready for runtime
         id: candidate-ready
         if: >-
-          success() && steps.claim.outputs.claimed == 'true' &&
+          success() && steps.review.outcome == 'success' && steps.claim.outputs.claimed == 'true' &&
           (steps.restore-checkpoint.outputs.needs_model == 'false' || steps.adaptation.outputs.adaptation_ready == 'true')
         run: echo 'ready=true' >> "$GITHUB_OUTPUT"
 
       - name: Publish statically verified draft PR
         if: >-
-          success() && steps.claim.outputs.claimed == 'true' &&
+          success() && steps.review.outcome == 'success' && steps.claim.outputs.claimed == 'true' &&
           (steps.restore-checkpoint.outputs.needs_model == 'false' || steps.adaptation.outputs.adaptation_ready == 'true')
         id: publish
         env:
+          REVIEWED_TREE: ${{ steps.review.outputs.reviewed_tree }}
           GH_TOKEN: ${{ github.token }}
         run: |
           gh auth setup-git
@@ -826,18 +847,20 @@ jobs:
       - name: Download the exact candidate, module, and regression inputs
         uses: actions/download-artifact@v8
         with:
-          name: runtime-candidate-report-input-${{ needs.prepare.outputs.app_id }}
+          name: independent-runtime-candidate-report-input-${{ needs.prepare.outputs.app_id }}
           path: runtime-result/inputs
       - name: Download runtime evidence
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: ${{ needs.prepare.outputs.artifact_prefix }}-${{ needs.prepare.outputs.app_id }}-runtime-smoke
+          name: independent-${{ needs.prepare.outputs.artifact_prefix }}-${{ needs.prepare.outputs.app_id }}-runtime-smoke
           path: runtime-result/evidence
       - name: Download the pure runtime verification result
+        if: needs.runtime.outputs.result_artifact != ''
         uses: actions/download-artifact@v8
         with:
-          name: ${{ needs.prepare.outputs.artifact_prefix }}-${{ needs.prepare.outputs.app_id }}-runtime-result
+          artifact-ids: ${{ needs.runtime.outputs.result_artifact }}
+          merge-multiple: true
           path: runtime-result/verification
       - name: Record verified acceptance or rejection
         id: record
