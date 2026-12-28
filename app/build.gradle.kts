@@ -70,8 +70,8 @@ android {
         applicationId = "io.github.nku100.impad"
         minSdk = 28
         targetSdk = 37
-        versionCode = 8
-        versionName = "1.1.4"
+        versionCode = 9
+        versionName = "1.1.5"
         ndk {
             abiFilters += "arm64-v8a"
         }
