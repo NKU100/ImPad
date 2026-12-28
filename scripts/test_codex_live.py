@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.testdata.age_identity import generate_x25519_identity
+
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = os.environ.get("CODEX_TEST_NODE") or shutil.which("node")
@@ -125,11 +127,7 @@ await run({
                 "}\n"
             )
             identity = Path(temporary) / "age-identity.txt"
-            subprocess.run(["age-keygen", "-o", str(identity)], check=True,
-                           capture_output=True, text=True)
-            recipient = subprocess.check_output(
-                ["age-keygen", "-y", str(identity)], text=True
-            ).strip()
+            recipient = generate_x25519_identity(identity)
             controller_module = Path(temporary) / "codex_live_auth_failure_probe.py"
             controller_module.write_text(
                 "import os\n"

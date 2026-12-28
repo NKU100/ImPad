@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.testdata.age_identity import generate_x25519_identity
 from scripts.ci.codex_observation import capture_observation
 
 
@@ -24,8 +25,7 @@ class CodexObservationTest(unittest.TestCase):
             (task / 'native-thread.json').write_text('{"threadId":"current"}')
             (task / 'app-server.stderr.log').write_text('server diagnostic')
             key = root / 'identity'
-            subprocess.run(['age-keygen', '-o', str(key)], check=True, capture_output=True)
-            recipient = subprocess.check_output(['age-keygen', '-y', str(key)], text=True).strip()
+            recipient = generate_x25519_identity(key)
             with sqlite3.connect(home / 'goals_1.sqlite') as db:
                 db.execute('PRAGMA journal_mode=WAL')
                 db.execute('CREATE TABLE goals(status TEXT)')
