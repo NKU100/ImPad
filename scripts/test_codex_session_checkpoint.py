@@ -1,13 +1,15 @@
 import io
 import json
 import os
-import subprocess
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
+
+from scripts.testdata.age_identity import generate_x25519_identity
+
 
 class SessionCheckpointTest(unittest.TestCase):
     def test_save_cli_reads_checkpoint_identity_from_environment(self):
@@ -35,8 +37,8 @@ class SessionCheckpointTest(unittest.TestCase):
             (home/'auth.json').write_text('secret authentication')
             directory=root/'checkpoint';directory.mkdir()
             (directory/'native-thread.json').write_text(json.dumps({'threadId':'thread-1'}))
-            identity=root/'identity';subprocess.run(['age-keygen','-o',str(identity)],capture_output=True,check=True)
-            public=subprocess.check_output(['age-keygen','-y',str(identity)]).decode().strip()
+            identity = root / 'identity'
+            public = generate_x25519_identity(identity)
             save_session(directory,home,public,identity.read_text())
             restored=root/'restored'
             restore_session(directory,restored,identity.read_text(),public)
@@ -58,8 +60,8 @@ class SessionCheckpointTest(unittest.TestCase):
                 db.execute('INSERT INTO goals VALUES (?)',('paused',))
             checkpoint=root/'checkpoint';checkpoint.mkdir()
             (checkpoint/'native-thread.json').write_text(json.dumps({'threadId':'thread-1'}))
-            identity=root/'identity';subprocess.run(['age-keygen','-o',str(identity)],capture_output=True,check=True)
-            public=subprocess.check_output(['age-keygen','-y',str(identity)]).decode().strip()
+            identity = root / 'identity'
+            public = generate_x25519_identity(identity)
             save_session(checkpoint,home,public,identity.read_text())
             restored=root/'restored';restore_session(checkpoint,restored,identity.read_text(),public)
             with sqlite3.connect(restored/'state_5.sqlite') as db:
@@ -82,8 +84,8 @@ class SessionCheckpointTest(unittest.TestCase):
             (home/'sessions/thread.jsonl').write_text('{"event":"turn_started"}\n')
             checkpoint=root/'checkpoint';checkpoint.mkdir()
             (checkpoint/'native-thread.json').write_text(json.dumps({'threadId':'thread-9'}))
-            identity=root/'identity';subprocess.run(['age-keygen','-o',str(identity)],capture_output=True,check=True)
-            public=subprocess.check_output(['age-keygen','-y',str(identity)]).decode().strip()
+            identity = root / 'identity'
+            public = generate_x25519_identity(identity)
             save_session(checkpoint,home,public,identity.read_text())
             restored=root/'restored';restore_session(checkpoint,restored,identity.read_text(),public)
             with sqlite3.connect(restored/'state_9.sqlite') as db:

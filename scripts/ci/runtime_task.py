@@ -468,6 +468,40 @@ def verify_runtime_rejection(smoke, evidence_root, candidate, module):
     return files
 
 
+def _same_module_identity(saved_module, module):
+    stable_module_fields = ('schemaVersion', 'sha256', 'sourceCommit', 'sourceTreeSha256',
+                            'routeConfigurationSha256', 'dependencyLockSha256',
+                            'ruleCatalogSha256', 'recognition', 'recognitionSha256',
+                            'fingerprintFileSha256', 'fingerprint', 'dexkit')
+    return isinstance(saved_module, dict) and all(
+        saved_module.get(key) == module.get(key) for key in stable_module_fields)
+
+
+def _same_runtime_identity(smoke, candidate, module):
+    identity = candidate['identity']
+    return (smoke.get('appId') == candidate['appId'] and smoke.get('packageName') == identity['packageName']
+             and smoke.get('abi') == identity.get('abi') and smoke.get('apkSha256') == identity['apkSha256'].lower()
+             and smoke.get('moduleApkSha256') == module.get('sha256')
+             and smoke.get('moduleSourceTreeSha256') == module.get('sourceTreeSha256')
+             and smoke.get('ruleCatalogSha256') == module.get('ruleCatalogSha256')
+             and smoke.get('recognitionSha256') == module.get('recognitionSha256')
+             and smoke.get('dependencyLockSha256') == module.get('dependencyLockSha256'))
+
+
+def _runtime_failure(report, report_path, root, evidence_root):
+    evidence_root = Path(evidence_root).resolve()
+    references = [{'path': report_path.relative_to(root).as_posix(),
+                   'sha256': _sha256(report_path)}]
+    for item in report['runtime']['evidence']:
+        path = _resolve_child(evidence_root, item['path'], 'Runtime rejection evidence')
+        if _sha256(path) != item['sha256']:
+            raise ValueError('Runtime failure evidence changed before export')
+        references.append({'path': path.relative_to(root).as_posix(),
+                           'sha256': item['sha256']})
+    return {'outcome': 'RUNTIME_INCOMPATIBLE', 'diagnostics': report['diagnostics'],
+            'evidenceRoot': evidence_root.relative_to(root).as_posix(), 'evidence': references}
+
+
 def export_runtime_adaptation(report_path, candidate_path, evidence_root, operation):
     """Export a verified failure for the existing incompatible-candidate controller."""
     report_path, candidate_path = Path(report_path).resolve(), Path(candidate_path).resolve()
@@ -477,20 +511,39 @@ def export_runtime_adaptation(report_path, candidate_path, evidence_root, operat
     candidate = _read_json(candidate_path, 'Candidate')
     if candidate != report.get('candidate') or candidate.get('status') != 'PREPARED':
         raise ValueError('Runtime failure does not match the prepared candidate')
-    evidence_root = Path(evidence_root).resolve()
-    references = [{'path': report_path.relative_to(candidate_path.parent).as_posix(),
-                   'sha256': _sha256(report_path)}]
-    for item in report['runtime']['evidence']:
-        path = _resolve_child(evidence_root, item['path'], 'Runtime rejection evidence')
-        if _sha256(path) != item['sha256']:
-            raise ValueError('Runtime failure evidence changed before export')
-        references.append({'path': path.relative_to(candidate_path.parent).as_posix(),
-                           'sha256': item['sha256']})
-    candidate.update(status='INCOMPATIBLE', runtimeFailure={
-        'outcome': 'RUNTIME_INCOMPATIBLE', 'diagnostics': report['diagnostics'],
-        'evidence': references})
+    candidate.update(status='INCOMPATIBLE', runtimeFailure=_runtime_failure(
+        report, report_path, candidate_path.parent, evidence_root))
     candidate_path.write_text(json.dumps(candidate, indent=2) + '\n')
     return True
+
+
+def read_runtime_handoff(candidate, static, root):
+    """Check the portable verdict and return the inputs for the app-specific replay."""
+    root = Path(root).resolve()
+    prepared = dict(candidate, status='PREPARED')
+    failure = prepared.pop('runtimeFailure', None)
+    if (not isinstance(failure, dict) or candidate.get('status') != 'INCOMPATIBLE' or 'diagnostic' in candidate
+            or not isinstance(failure.get('evidenceRoot'), str)
+            or Path(failure['evidenceRoot']).is_absolute() or '..' in Path(failure['evidenceRoot']).parts
+            or not isinstance(failure.get('evidence'), list) or not failure['evidence']):
+        raise ValueError('Selected plan requires a confirmed runtime failure')
+    evidence_root = (root / failure['evidenceRoot']).resolve()
+    evidence_root.relative_to(root)
+    path = _resolve_child(root, 'runtime-candidate-report.json', 'Runtime validation')
+    report = _read_json(path, 'Runtime validation')
+    module = report.get('module')
+    smoke = report.get('runtime')
+    if (report.get('schemaVersion') != 2 or report.get('outcome') != 'RUNTIME_INCOMPATIBLE'
+            or report.get('failedStage') != 'runtime' or report.get('candidate') != prepared
+            or report.get('static') != static or not isinstance(module, dict)
+            or not _same_module_identity(prepared.get('module'), module)
+            or module.get('dexkit') != static['executionIdentity']
+            or not isinstance(smoke, dict) or smoke.get('status') != 'RUNTIME_REJECTED'
+            or not _same_runtime_identity(smoke, prepared, module)
+            or failure != _runtime_failure(report, path, root, evidence_root)):
+        raise ValueError('Runtime rejection differs from the selected candidate or its evidence')
+    # The producer's absolute paths are not portable. QQ reopens the relocated base APK.
+    return smoke, evidence_root, dict(prepared, _root=str(root)), module
 
 
 def verify_validation_files(candidate_path, module_apk, regression_path, smoke_path,
@@ -558,12 +611,7 @@ def verify_validation_files(candidate_path, module_apk, regression_path, smoke_p
     module = prepare_module(Path(module_apk), static, repository)
     module_apk = Path(module_apk).resolve()
     saved_module = candidate.get('module')
-    stable_module_fields = ('schemaVersion', 'sha256', 'sourceCommit', 'sourceTreeSha256',
-                            'routeConfigurationSha256', 'dependencyLockSha256',
-                            'ruleCatalogSha256', 'recognition', 'recognitionSha256',
-                            'fingerprintFileSha256', 'fingerprint', 'dexkit')
-    if (not isinstance(saved_module, dict)
-            or any(saved_module.get(key) != module.get(key) for key in stable_module_fields)):
+    if not _same_module_identity(saved_module, module):
         raise ValueError('Candidate module identity differs from the APK build fingerprint')
 
     regression_path = Path(regression_path).resolve()
@@ -731,14 +779,7 @@ def evaluate_validation(candidate, module, static, regression, smoke, conclusion
         result.update(outcome='ERROR', failedStage='runtime',
                       diagnostics=['Runtime behavior evidence is absent or rejected'])
         return result
-    exact = (smoke.get('appId') == policy.app_id and smoke.get('packageName') == policy.package_name
-             and smoke.get('abi') == identity.get('abi') and smoke.get('apkSha256') == apk_sha
-             and smoke.get('moduleApkSha256') == module.get('sha256')
-             and smoke.get('moduleSourceTreeSha256') == module.get('sourceTreeSha256')
-             and smoke.get('ruleCatalogSha256') == module.get('ruleCatalogSha256')
-             and smoke.get('recognitionSha256') == module.get('recognitionSha256')
-             and smoke.get('dependencyLockSha256') == module.get('dependencyLockSha256'))
-    if not exact:
+    if not _same_runtime_identity(smoke, candidate, module):
         result.update(outcome='ERROR', failedStage='runtime',
                       diagnostics=['Runtime evidence does not match the tested APK/module/source'])
         return result

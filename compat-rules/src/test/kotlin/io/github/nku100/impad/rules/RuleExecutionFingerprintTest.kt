@@ -122,7 +122,8 @@ class RuleExecutionFingerprintTest {
         assertTrue(manifestPaths.containsAll(expectedPaths))
         assertTrue(manifestPaths.containsAll(setOf(
             "app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt",
-            "app/src/main/kotlin/io/github/nku100/impad/runtime/HookInstaller.kt",
+            "app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt",
+            "app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt",
         )))
 
         val probePath = System.getenv("IMPAD_STRATEGY_FINGERPRINT_PROBE")

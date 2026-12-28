@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 from scripts.ci import candidate_selection, redroid_app_smoke, redroid_ui_smoke, runtime_task
 from scripts.ci.apps.wecom import runtime_policy
-from scripts.testdata.runtime_replay import prepare_candidate_bundle
+from scripts.testdata.runtime_replay import prepare_candidate_bundle, replay_rejection_handoff
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -262,6 +262,8 @@ class WeComPortableRuntimeReplayTest(unittest.TestCase):
             candidate_path, module_apk, regression_path, smoke_path, output, acceptance_path, pipeline = \
                 self._produce_from_fixture_ui_and_log_capture(root, missing_entry=True)
             self.assertEqual('RUNTIME_REJECTED', pipeline['status'])
+            static = replay_rejection_handoff(candidate_path, output, pipeline)
+            self.assertEqual('SELECTED', static['selection']['status'])
             with self.assertRaisesRegex(ValueError, 'WeCom runtime UI summary differs'):
                 runtime_task._validate_wecom_raw_evidence(pipeline, output, self.candidate, self.module)
             with self.assertRaisesRegex(ValueError, 'grouped v2 regression evidence only'):

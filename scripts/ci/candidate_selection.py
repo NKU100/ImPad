@@ -188,6 +188,21 @@ def prepare_discovered_candidate(app_id: str, directory: Path) -> dict:
     return prepare_candidate(app_id, source_url, directory, allow_external=False)
 
 
+def cache_candidate_inputs(report, artifact_root, cache):
+    """Save the exact files already verified in this run before starting the model."""
+    inputs = resolve_apk_inputs(report, artifact_root)
+    cache = Path(cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    for source, item in zip(inputs, report['apkFiles']):
+        digest = item['sha256'].lower()
+        destination = cache / f'{digest}.apk'
+        if destination.is_symlink():
+            raise ValueError('Candidate cache destination is a symbolic link')
+        shutil.copyfile(source, destination)
+        if file_sha256(destination) != digest:
+            raise ValueError('Candidate APK changed while caching the verified inputs')
+
+
 def revalidate_candidate_download(report, cache):
     from scripts.ci.static_regression import ensure_apk, record_apk_inputs
     record = {'identity': report['identity'],
@@ -196,6 +211,27 @@ def revalidate_candidate_download(report, cache):
                          'archiveSha256': report.get('sourceArchiveSha256', report['identity']['apkSha256'])}}
     base = ensure_apk(record, Path(cache), report['appId'])
     return record_apk_inputs(record, Path(cache), base)
+
+
+def prepare_checkpoint_candidate(app_id, pinned, expected_key, cache, directory):
+    """A checkpoint pins APK bytes, never the result of an older checker."""
+    from scripts.ci.codex_adaptation import candidate_key
+
+    if (pinned.get('appId') != app_id or not pinned.get('apkFiles')
+            or candidate_key(pinned) != expected_key):
+        raise ValueError('Checkpoint does not match the requested app and APK inputs')
+    inputs = revalidate_candidate_download(pinned, cache)
+    directory = Path(directory).resolve()
+    directory.mkdir(parents=True, exist_ok=True)
+    report_path = directory / 'static-check.json'
+    static = _run_rules_checker(app_id, inputs[0], report_path, abi_splits=inputs[1:])
+    candidate = _candidate_from_static(
+        app_id, pinned['sourceUrl'], inputs[0], pinned['identity']['apkSha256'], directory,
+        report_path, static, expected_identity=pinned['identity'])
+    if candidate_key(candidate) != expected_key:
+        raise ValueError('Rechecked base/split APK inputs differ from the checkpoint')
+    candidate['sourceArchiveSha256'] = pinned.get('sourceArchiveSha256', pinned['identity']['apkSha256'])
+    return candidate
 
 
 def prepare_candidate_from_adaptation_report(app_id: str, adaptation_report: Path,
@@ -561,12 +597,15 @@ def main():
     parser.add_argument('--directory', type=Path, required=True)
     parser.add_argument('--mode', choices=('latest', 'registered'), default='latest')
     parser.add_argument('--apk-sha256', help='Select a registered APK variant by SHA-256')
-    parser.add_argument('--apk-url', help='Check an exact HTTPS APK or XAPK with strict app signature validation')
-    parser.add_argument('--adaptation-report', type=Path,
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--apk-url', help='Check an exact HTTPS APK or XAPK with strict app signature validation')
+    source.add_argument('--adaptation-report', type=Path,
                         help='Recheck the exact APK named by an uploaded adaptation report')
+    source.add_argument('--checkpoint-report', type=Path)
+    parser.add_argument('--checkpoint-key')
     args = parser.parse_args()
-    if args.apk_url and args.adaptation_report:
-        parser.error('--apk-url and --adaptation-report are mutually exclusive')
+    if bool(args.checkpoint_report) != bool(args.checkpoint_key):
+        parser.error('--checkpoint-report and --checkpoint-key must be supplied together')
     if args.apk_sha256 and not re.fullmatch(r'[a-fA-F0-9]{64}', args.apk_sha256):
         raise ValueError('--apk-sha256 must contain 64 hexadecimal characters')
     policy = get_policy(args.app_id)
@@ -576,22 +615,18 @@ def main():
         (args.directory / 'candidate-report.json').write_text(json.dumps(candidate, indent=2) + '\n')
         write_local_runtime_assets(candidate, policy.app_id, args.directory)
         return
-    if args.apk_url:
+    if args.checkpoint_report:
+        from scripts.ci.codex_task import candidate_cache_settings
+        pinned = json.loads(args.checkpoint_report.read_text())
+        cache = Path(candidate_cache_settings(pinned)['cache_dir'])
+        candidate = prepare_checkpoint_candidate(args.app_id, pinned, args.checkpoint_key, cache, args.directory)
+    elif args.apk_url:
         candidate = prepare_candidate(args.app_id, args.apk_url, args.directory)
-        base_apk = args.directory / candidate['apkFiles'][0]['path']
-        shutil.copy2(base_apk, args.directory / f"{args.app_id}-{candidate['identity']['apkSha256']}.apk")
-        (args.directory / 'candidate-report.json').write_text(json.dumps(candidate, indent=2) + '\n')
-        write_local_runtime_assets(candidate, policy.app_id, args.directory)
-        return
-    if args.mode == 'latest':
+    elif args.mode == 'latest':
         candidate = prepare_discovered_candidate(args.app_id, args.directory)
-        base_apk = args.directory / candidate['apkFiles'][0]['path']
-        shutil.copy2(base_apk, args.directory / f"{args.app_id}-{candidate['identity']['apkSha256']}.apk")
-        (args.directory / 'candidate-report.json').write_text(json.dumps(candidate, indent=2) + '\n')
-        write_local_runtime_assets(candidate, policy.app_id, args.directory)
-        return
-    candidate = prepare_registered_candidate(
-        args.app_id, args.directory, args.apk_sha256, repository=Path.cwd())
+    else:
+        candidate = prepare_registered_candidate(
+            args.app_id, args.directory, args.apk_sha256, repository=Path.cwd())
     digest = candidate['identity']['apkSha256']
     base_apk = args.directory / candidate['apkFiles'][0]['path']
     shutil.copy2(base_apk, args.directory / f'{policy.app_id}-{digest}.apk')

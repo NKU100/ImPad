@@ -120,12 +120,27 @@ class RuntimeValidationWorkflowTest(unittest.TestCase):
                 self.assertEqual(app, call['with']['app_id'])
                 self.assertEqual({'verify', 'adapt'}, set(inputs['operation']['options']))
                 self.assertEqual('verify', inputs['operation']['default'])
+                self.assertEqual('', inputs['model']['default'])
+                self.assertEqual('xhigh', inputs['effort']['default'])
+                for name in ('model', 'effort'):
+                    self.assertEqual(f"${{{{ inputs.{name} || '' }}}}", call['with'][name])
                 self.assertEqual("${{ github.event_name == 'schedule' && 'adapt' || inputs.operation || 'verify' }}",
                                  call['with']['operation'])
                 for name in ('module_run_id', 'module_artifact'):
                     self.assertEqual({'type': 'string', 'default': ''},
                                      {key: inputs[name][key] for key in ('type', 'default')})
                     self.assertEqual(f"${{{{ inputs.{name} || '' }}}}", call['with'][name])
+
+    def test_adaptation_installs_the_verified_codex_cli(self):
+        adapt = parsed_workflows()['compatibility-app.yml']['jobs']['adapt']
+        install = next(step for step in adapt['steps'] if step.get('name') == 'Install pinned Codex CLI, JADX and DexSQL')
+        capture = 'npm() { printf "%s\\n" "$@"; exit 0; }\n'
+        result = subprocess.run(['/bin/bash', '-ec', capture + install['run']],
+                                env={'PATH': '', **install.get('env', {})}, text=True, capture_output=True)
+        self.assertEqual(0, result.returncode, result.stderr)
+        command, *args = result.stdout.splitlines()
+        self.assertEqual('install', command)
+        self.assertCountEqual(['--global', '--ignore-scripts', '@openai/codex@0.180.0-alpha.5.1'], args)
 
     def test_compatibility_concurrency_serializes_only_same_app_adaptations(self):
         workflows = parsed_workflows()

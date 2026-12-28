@@ -10,7 +10,7 @@ from pathlib import Path
 
 from scripts.ci.adaptation_summary import read_summary, render_result
 from scripts.ci.app_policy import get_policy, policy_for_report
-from scripts.ci.codex_adaptation import candidate_key, eligible_candidate, model_settings, patch_tree
+from scripts.ci.codex_adaptation import candidate_input_digest, candidate_key, eligible_candidate, model_settings, patch_tree
 from scripts.ci.discover_latest_wechat import append_github_output
 
 
@@ -170,8 +170,12 @@ def candidate_cache_settings(report):
     from scripts.ci.download_url import validate_download_url
     validate_download_url(report['sourceUrl'])
     digest = hashlib.sha256(report['sourceUrl'].encode('utf-8')).hexdigest()
-    return {'cache_dir':f'.cache/{policy.artifact_prefix}-{policy.app_id}-latest/{digest}',
-            'cache_key':f'{policy.artifact_prefix}-{policy.app_id}-latest-url-{digest}'}
+    prefix = f'{policy.artifact_prefix}-{policy.app_id}'
+    legacy = f'{prefix}-latest-url-{digest}'
+    return {'cache_dir': f'.cache/{prefix}-latest/{digest}',
+            'cache_key': (f'{prefix}-apk-set-{digest}-{candidate_input_digest(report)}'
+                          if 'apkFiles' in report else legacy),
+            'legacy_cache_key': legacy}
 
 
 def candidate_records(app_id, repository=None):
@@ -183,10 +187,9 @@ def candidate_records(app_id, repository=None):
 
 
 def select_candidate_report(current_report_path, checkpoint_directory, expected_key, destination):
-    current_report_path = Path(current_report_path)
-    checkpoint_report_path = Path(checkpoint_directory) / "candidate-report.json"
-    # The current report binds the static evidence downloaded for this run.
-    candidates = [current_report_path, checkpoint_report_path] if expected_key else [current_report_path]
+    candidates = [Path(current_report_path)]
+    if expected_key and checkpoint_directory is not None:
+        candidates.append(Path(checkpoint_directory) / "candidate-report.json")
     for path in candidates:
         if not path.is_file():
             continue
@@ -335,7 +338,7 @@ def create_outcome_issue(repo, report, status, run_url, directory, summary=None,
 def orphan_checkpoint(repo, report):
     policy = policy_for_report(report)
     prefix = f'{policy.artifact_prefix}-{policy.app_id}-codex-adaptation-live-'
-    digest = report['identity']['apkSha256'].lower()
+    digest = candidate_input_digest(report)
     pages = json.loads(gh('api', '--paginate', '--slurp', f'repos/{repo}/actions/artifacts?per_page=100') or '[]')
     candidates = [a for page in pages if isinstance(page, dict) for a in page.get('artifacts', [])
                   if not a.get('expired') and a.get('workflow_run', {}).get('head_branch') == 'main'
@@ -700,11 +703,16 @@ def main():
     if args.stage == "pending":
         pending(repo, policy.app_id)
     elif args.stage == "select-report":
-        report = select_candidate_report(args.report, args.checkpoint_directory or args.directory,
+        report = select_candidate_report(args.report, args.checkpoint_directory,
                                          args.candidate_key or "", args.output_report)
         append_github_output(Path(os.environ['GITHUB_OUTPUT']), candidate_cache_settings(report))
     elif args.stage == "claim":
-        claim(repo, json.loads(args.report.read_text()), candidate_records(policy.app_id, args.repository),
+        from scripts.ci.apk_inputs import resolve_apk_inputs
+        from scripts.ci.codex_adaptation import validate_candidate_binding
+        report = json.loads(args.report.read_text())
+        validate_candidate_binding(report, args.report.parent)
+        resolve_apk_inputs(report, args.report.parent)
+        claim(repo, report, candidate_records(policy.app_id, args.repository),
               args.directory, run_url, app_id=policy.app_id)
     elif args.stage == "publish":
         state = json.loads((args.directory / "state.json").read_text())

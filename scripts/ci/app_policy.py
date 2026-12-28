@@ -31,8 +31,6 @@ POLICY_SHARED_PATHS = (
     "app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt",
     "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapter.kt",
     "app/src/main/kotlin/io/github/nku100/impad/runtime/AppAdapterRegistry.kt",
-    "app/src/main/kotlin/io/github/nku100/impad/runtime/HookInstaller.kt",
-    "app/src/main/kotlin/io/github/nku100/impad/runtime/RuleRuntimeResolver.kt",
     "compat-rules/src/main/kotlin/io/github/nku100/impad/rules/RuleCatalog.kt",
 )
 

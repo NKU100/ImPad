@@ -11,16 +11,20 @@ prove that the login path reaches a selected method.
 Inspect the candidate's real tablet decision and alternate-device login path,
 including callers, early returns, caches, method shapes, and callback behavior.
 If `candidate-report.json` contains `runtimeFailure`, inspect its referenced raw
-evidence under `work/analysis/`: static matching succeeded but independent
-runtime replay proved a behavior mismatch. Add an immutable WeChat rule and
-strategy when resolution is missing or the resolved behavior is proven wrong.
-Keep the required `tablet` and `login` targets complete,
-use forward-only version routing, and add focused DEX fixtures for missing,
-ambiguous, and semantically similar false matches. Never copy obfuscated names
-or descriptors from historical data into rule features.
+evidence under `work/analysis/` and explain why the selected plan failed in
+the running app. Trace `WeChatSemanticRules.catalog` through the shared resolver.
+The current plan requires `inner`, `tablet`, and `login` in order. Check the
+inner After callback's Boolean cache and monitor against the declaring class
+and DEX. Preserve original exceptions and the early Tinker-ready installation
+before `createInlineFence` runs, including later generation monitoring.
+
+When the evidence warrants a new recognizer or strategy, give it a distinct
+identity and preserve accepted behavior. Add focused DEX fixtures for missing,
+ambiguous, and semantically similar false matches. Never select by version or
+APK hash, or copy obfuscated names or descriptors into rule features.
 
 Keep the WeChat adapter behavior bound to the rule's explicit strategy and use
-the existing Tinker-ready bridge, identity checks, resolver, cache, and atomic
+the existing identity checks, resolver, cache, and atomic
 installation coordinator. Do not modify QQ or WeCom rules, strategy behavior, or
 acceptance records. Do not recreate deprecated profile or `targets.json` files;
 they are absent from the current tree. Do not edit acceptance tables or

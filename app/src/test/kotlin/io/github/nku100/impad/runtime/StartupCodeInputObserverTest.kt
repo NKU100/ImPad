@@ -1,5 +1,6 @@
 package io.github.nku100.impad.runtime
 
+import io.github.nku100.impad.compat.BuildIdentity
 import io.github.nku100.impad.compat.code.CodeContainerKind
 import java.io.File
 import java.io.FilterInputStream
@@ -14,6 +15,41 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class StartupCodeInputObserverTest {
+    @Test
+    fun installedSplitsAreCheckedOnceButOnlyLoaderFilesContributeToTheCodeFingerprint() = withInputs { root, a, b ->
+        val base = a.canonicalFile
+        val split = b.canonicalFile
+        val build = installed(root, listOf(base, split))
+        val reads = mutableListOf<File>()
+        val instance = StartupCodeInputObserver(reader(listOf(base))) { file -> reads += file; file.inputStream() }
+        val input = instance.observe(Loader(), build)
+        assertEquals(observer(listOf(base)).observe(Loader()).fingerprint, input.fingerprint)
+        assertEquals(listOf(base, split), reads)
+        assertTrue(input.inputsStillCurrent())
+        assertEquals(listOf(base, split, base, split), reads)
+        val modified = Files.getLastModifiedTime(split.toPath())
+        assertEquals(base.length(), split.length())
+        split.writeBytes(base.readBytes())
+        Files.setLastModifiedTime(split.toPath(), modified)
+        assertFalse(input.inputsStillCurrent())
+        assertFailsWith<StartupCodeChangedException> { instance.observe(Loader(), build) }
+    }
+
+    @Test
+    fun verifiedApkHashesMustMatchEachInstalledFileInOrder() = withInputs { root, a, b ->
+        val build = installed(root, listOf(a, b))
+        val observer = observer(listOf(a, b))
+        for (hashes in listOf(build.apkFileSha256.reversed(), build.apkFileSha256.take(1))) {
+            assertFailsWith<StartupCodeChangedException> { observer.observe(Loader(), build.copy(apkFileSha256 = hashes)) }
+        }
+    }
+
+    private fun installed(root: File, files: List<File>): InstalledBuild {
+        val hashes = files.map(InstalledBuildIdentityReader()::sha256)
+        return InstalledBuild(BuildIdentity("test", "1", 1, "arm64-v8a", hashes.first(), "a".repeat(64)),
+            files, root, hashes)
+    }
+
     @Test
     fun identityUsesContentAndOrderNotFileLocationOrLoaderObjectAddress() = withInputs { root, a, b ->
         val copied = File(root, "copied.apk").also { a.copyTo(it) }

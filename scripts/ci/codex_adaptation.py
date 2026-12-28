@@ -25,7 +25,7 @@ from scripts.ci.semantic_regression_baseline import load_verified_regression_poo
 from scripts.ci.apk_inputs import resolve_apk_inputs
 
 
-MODEL = "gpt-6-luna"
+MODEL = "gpt-6.3-astra"
 REASONING = "xhigh"
 
 
@@ -39,6 +39,28 @@ def model_settings():
     return model, effort
 
 
+def candidate_input_digest(report):
+    base = report['identity']['apkSha256'].lower()
+    if 'apkFiles' not in report:
+        return base
+    files = report['apkFiles']
+    if not isinstance(files, list) or not files:
+        raise ValueError('Candidate APK input list is empty')
+    hashes = []
+    for index, row in enumerate(files):
+        if (not isinstance(row, dict) or row.get('role') != ('base' if index == 0 else 'split')
+                or not isinstance(row.get('sha256'), str)
+                or not re.fullmatch('[a-fA-F0-9]{64}', row['sha256'])):
+            raise ValueError('Invalid candidate APK input')
+        hashes.append(row['sha256'].lower())
+    if hashes[0] != base:
+        raise ValueError('Candidate base APK differs from its identity')
+    # Keep existing single-APK issue markers and branch names stable.
+    if len(hashes) == 1:
+        return base
+    return hashlib.sha256(b'impad-apk-set-v1\0' + b''.join(map(bytes.fromhex, hashes))).hexdigest()
+
+
 def candidate_key(report):
     policy = policy_for_report(report)
     identity = report["identity"]
@@ -47,7 +69,7 @@ def candidate_key(report):
         raise ValueError("Candidate version code or SHA-256 is invalid")
     if identity.get("abi") not in policy.supported_abis:
         raise ValueError("Candidate ABI is not registered for this app")
-    return f"{policy.app_id}-{identity['packageName']}-{identity['abi']}-{code}-{digest.lower()}"
+    return f"{policy.app_id}-{identity['packageName']}-{identity['abi']}-{code}-{candidate_input_digest(report)}"
 
 
 def eligible_candidate(report, records, app_id=None):
@@ -66,9 +88,17 @@ def eligible_candidate(report, records, app_id=None):
         'ruleCatalogSha256': catalog['ruleCatalogSha256']}
     recognition_sha = hashlib.sha256(json.dumps(
         expected_recognition, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    failure = report.get('runtimeFailure')
+    diagnostic = report.get('diagnostic')
+    static_failure = (isinstance(diagnostic, dict) and 'runtimeFailure' not in report
+                      and diagnostic.get('selection') in ('NO_MATCH', 'CONFLICT', 'INCOMPLETE',
+                                                          'UNSUPPORTED_INPUT', 'EVALUATION_ERROR'))
+    runtime_failure = (isinstance(failure, dict) and 'diagnostic' not in report
+                       and failure.get('outcome') == 'RUNTIME_INCOMPATIBLE'
+                       and isinstance(failure.get('evidence'), list) and failure['evidence'])
     if (recognition != expected_recognition or recognition_sha != report.get('recognitionSha256')
             or report.get('ruleCatalogSha256') != catalog['ruleCatalogSha256']
-            or not isinstance(report.get('diagnostic'), dict)):
+            or not (static_failure or runtime_failure)):
         raise ValueError('Candidate semantic recognition identity is invalid')
     candidate_key(report)
     identity = report['identity']
@@ -77,7 +107,7 @@ def eligible_candidate(report, records, app_id=None):
             or identity.get('abi') not in policy.supported_abis
             or identity.get('signerSha256', '').lower() != policy.signer_sha256):
         raise ValueError('Candidate identity does not match the trusted app policy')
-    if not isinstance(records, list):
+    if not isinstance(records, (list, tuple)):
         raise ValueError('Adaptation requires the validated acceptance record snapshot')
     candidate_inputs = report.get('apkFiles')
     candidate_hashes = ([row.get('sha256', '').lower() for row in candidate_inputs]
@@ -148,7 +178,8 @@ def _rules_acceptance(repository, app_id):
     return catalog, pool
 
 
-def _validate_candidate_static(report, artifact_root, expected_catalog=None):
+def validate_candidate_binding(report, artifact_root, expected_catalog=None):
+    """Verify the stage handoff before claiming an issue, without requiring the Android SDK."""
     from scripts.ci.candidate_selection import recognition_identity
     from scripts.ci.semantic_protocol import validate_check_report
     artifact_root = Path(artifact_root).resolve()
@@ -163,9 +194,18 @@ def _validate_candidate_static(report, artifact_root, expected_catalog=None):
     static = json.loads(static_path.read_text())
     validate_check_report(static, expected_app_id=report['appId'], expected_identity=report['identity'])
     recognition, digest = recognition_identity(static)
-    if (static['selection']['status'] == 'SELECTED'
-            or report.get('diagnostic', {}).get('selection') != static['selection']['status']
-            or report.get('ruleCatalog') != static['ruleCatalog']
+    selection = static['selection']
+    replay = None
+    if selection['status'] == 'SELECTED':
+        from scripts.ci.runtime_task import read_runtime_handoff
+        if (report.get('expectedPlan') != selection['plan']
+                or report.get('expectedExecutionSha256') != selection['executionSha256']):
+            raise ValueError('Runtime rejection does not match the selected static plan')
+        replay = read_runtime_handoff(report, static, artifact_root)
+    elif ('runtimeFailure' in report or not isinstance(report.get('diagnostic'), dict)
+          or report['diagnostic'].get('selection') != selection['status']):
+        raise ValueError('Candidate failure differs from the static selection')
+    if (report.get('ruleCatalog') != static['ruleCatalog']
             or report.get('snapshot') != static['snapshot']
             or report.get('ruleCatalogSha256') != static['ruleCatalog']['ruleCatalogSha256']
             or report.get('recognition') != recognition
@@ -177,6 +217,14 @@ def _validate_candidate_static(report, artifact_root, expected_catalog=None):
             or [(row.get('path'), row.get('sha256', '').lower()) for row in candidate_inputs]
             != [(row['path'], row['sha256'].lower()) for row in static['inputHashes']]):
         raise ValueError('Candidate APK inputs differ from the static report inputs')
+    return static_path, static, replay
+
+
+def _validate_candidate_static(report, artifact_root, expected_catalog=None):
+    static_path, static, replay = validate_candidate_binding(report, artifact_root, expected_catalog)
+    if replay is not None:
+        from scripts.ci.runtime_task import verify_runtime_rejection
+        verify_runtime_rejection(*replay)
     return static_path, static
 
 
@@ -278,8 +326,9 @@ def prepare_rules(repository, report_path, candidate_apk, directory):
         raise ValueError('Candidate is not an incompatible semantic adaptation input')
     if report.get('acceptanceSnapshotSha256') not in (None, pool.v2_sha256):
         raise ValueError('Candidate report was analyzed against a different acceptance snapshot')
-    static_path, static_document = _validate_candidate_static(
-        report, Path(report_path).resolve().parent, expected_catalog=catalog)
+    artifact_root = Path(report_path).resolve().parent
+    static_path, static_document = _validate_candidate_static(report, artifact_root, expected_catalog=catalog)
+    inputs = resolve_apk_inputs(report, artifact_root)
 
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
@@ -306,48 +355,19 @@ def prepare_rules(repository, report_path, candidate_apk, directory):
 
     analysis = worktree / 'work/analysis'
     analysis.mkdir(parents=True)
-    shutil.copyfile(report_path, analysis / 'candidate-report.json')
-    copy_runtime_failure(report, Path(report_path).parent, analysis)
-    static_ref = report.get('staticReport')
-    static_path = Path(report_path).parent / static_ref if isinstance(static_ref, str) else None
-    if static_path is None or not static_path.is_file():
-        raise ValueError('Incompatible report has no saved raw static-checker result')
-    if hashlib.sha256(static_path.read_bytes()).hexdigest() != report.get('staticReportSha256'):
-        raise ValueError('Incompatible static report changed after candidate analysis')
-    shutil.copyfile(static_path, analysis / 'static-check.json')
-    artifact_root = Path(report_path).resolve().parent
-    apk_files = report.get('apkFiles')
-    if not isinstance(apk_files, list) or not apk_files:
-        raise ValueError('Incompatible report has no exact base/split APK identities')
-    for index, item in enumerate(apk_files):
-        relative = Path(item.get('path', '')) if isinstance(item, dict) else Path('/')
-        if (relative.is_absolute() or not relative.parts or '..' in relative.parts
-                or item.get('role') != ('base' if index == 0 else 'split')
-                or not re.fullmatch(r'[a-fA-F0-9]{64}', str(item.get('sha256', '')))):
-            raise ValueError('Incompatible APK file identity is malformed')
-        source = (artifact_root / relative).resolve()
-        try:
-            source.relative_to(artifact_root)
-        except ValueError as error:
-            raise ValueError('Incompatible APK input escapes its exact artifact') from error
-        if not source.is_file() or sha256(source) != item['sha256'].lower():
-            raise ValueError('Incompatible APK input changed after static analysis')
-        destination = analysis / relative
+    (analysis / 'candidate-report.json').write_text(json.dumps(report, indent=2) + '\n')
+    copy_runtime_failure(report, artifact_root, analysis)
+    staged_static = analysis / report['staticReport']
+    staged_static.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(static_path, staged_static)
+    if sha256(staged_static) != report['staticReportSha256']:
+        raise ValueError('Incompatible static report changed during staging')
+    for item, source in zip(report['apkFiles'], inputs):
+        destination = analysis / item['path']
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
-        if index == 0 and item['sha256'].lower() != digest:
-            raise ValueError('Incompatible report base APK differs from the selected candidate')
-    static_document = json.loads(static_path.read_text())
-    for row in static_document.get('inputHashes', []):
-        if not isinstance(row, dict) or not isinstance(row.get('path'), str):
-            raise ValueError('Incompatible static report has a malformed input reference')
-        input_path = (artifact_root / row['path']).resolve()
-        try:
-            input_path.relative_to(artifact_root)
-        except ValueError as error:
-            raise ValueError('Incompatible static report input escapes its exact artifact') from error
-        if not input_path.is_file() or sha256(input_path) != row.get('sha256', '').lower():
-            raise ValueError('Incompatible static report input changed after analysis')
+        if sha256(destination) != item['sha256'].lower():
+            raise ValueError('Candidate APK changed during staging')
     pool.assert_unchanged()
     state = {
         'appId': policy.app_id,

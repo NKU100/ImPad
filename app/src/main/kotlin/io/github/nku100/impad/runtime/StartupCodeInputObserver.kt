@@ -31,9 +31,18 @@ class StartupCodeInputObserver(
     private val reader: StartupLoaderLayoutReader = StartupLoaderLayoutReader(),
     private val openSource: (File) -> InputStream = File::inputStream,
 ) {
-    fun observe(readyLoader: ClassLoader): ObservedCodeInputs {
+    fun observe(readyLoader: ClassLoader, installed: InstalledBuild? = null): ObservedCodeInputs {
         val layout = reader.read(readyLoader)
-        val sources = layout.loaders.flatMap { it.archives }.distinct().associateWith(::readStable)
+        // A resource-only split must be verified without becoming a loader code container.
+        val apks = installed?.apkFiles.orEmpty().map(File::getAbsoluteFile)
+        val hashes = installed?.apkFileSha256.orEmpty()
+        val sources = (layout.loaders.flatMap { it.archives } + apks).distinct().associateWith(::readStable)
+        if (apks.size != hashes.size) throw StartupCodeChangedException("Missing installed APK hashes")
+        apks.forEachIndexed { index, file ->
+            if (!sources.getValue(file).sha256.equals(hashes[index], ignoreCase = true)) {
+                throw StartupCodeChangedException("Installed APK changed after package verification: $file")
+            }
+        }
         if (!layout.sameAs(reader.read(readyLoader))) throw StartupCodeChangedException("Startup loader layout changed while hashing input")
         val rows = layout.loaders.associate { loader -> loader.id to loader.archives.map { file ->
             val source = sources.getValue(file)
@@ -42,8 +51,8 @@ class StartupCodeInputObserver(
         return ObservedCodeInputs(layout, rows) {
             layout.sameAs(reader.read(readyLoader)) && sources.all { (file, expected) ->
                 val current = readStable(file)
-                current.stamp == expected.stamp && current.sha256 == expected.sha256 && current.kind == expected.kind
-            }
+                current == expected
+            } && layout.sameAs(reader.read(readyLoader))
         }
     }
 

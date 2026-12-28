@@ -12,6 +12,20 @@ import kotlin.test.*
 
 class SemanticRuntimeCoordinatorTest {
     @Test
+    fun warmCacheRechecksContentBeforeBindingAndAroundRegistration() = environment { env ->
+        env.seed(env.record())
+        val events = mutableListOf<String>()
+        val coordinator = env.coordinator(
+            observe = { events += "observe"; env.observation { events += "check"; true } },
+            fresh = { error("cache hit must not analyze DEX") },
+            prepare = { methods -> events += "prepare"; env.hooks(methods) },
+            registrar = HookRegistrar { _, _, _ -> events += "register"; HookRegistration { } },
+        )
+        assertTrue(assertIs<SemanticRuntimeOutcome.Installed>(coordinator.install(env.build, env.loader, env.root)).cacheHit)
+        assertEquals(listOf("observe", "check", "prepare", "check", "register", "check"), events)
+    }
+
+    @Test
     fun warmCacheBindsWithoutOpeningFreshAnalysis() = environment { env ->
         var analyses = 0
         val first = env.coordinator(fresh = { analyses++; SemanticFreshResolution.Selected(env.record()) })
@@ -19,6 +33,26 @@ class SemanticRuntimeCoordinatorTest {
         val second = env.coordinator(fresh = { error("cache hit must not analyze DEX") })
         assertTrue(assertIs<SemanticRuntimeOutcome.Installed>(second.install(env.build, env.loader, env.root)).cacheHit)
         assertEquals(1, analyses)
+    }
+
+    @Test
+    fun invalidSignerStopsBeforeObservationOrAnalysis() = environment { env ->
+        val coordinator = env.coordinator(observe = { fail("must check signer first") },
+            fresh = { fail("must not analyze an untrusted package") })
+        val invalid = env.build.copy(identity = env.build.identity.copy(signerSha256 = "0".repeat(64)))
+        assertIs<SemanticRuntimeOutcome.Failed>(coordinator.install(invalid, env.loader, env.root))
+    }
+
+    @Test
+    fun unavailableCacheDoesNotChangeSelectionOrLeaveAnUnusableBatch() = environment { env ->
+        File(env.root, "cache").writeText("occupied")
+        val failures = mutableListOf<Exception>()
+        val coordinator = env.coordinator(fresh = { SemanticFreshResolution.Selected(env.record()) },
+            onCacheFailure = { failures += it })
+        val installed = assertIs<SemanticRuntimeOutcome.Installed>(coordinator.install(env.build, env.loader, env.root))
+        assertFalse(installed.cacheHit)
+        assertEquals(1, failures.size)
+        assertTrue(installed.batch.disableAndUnhook().isEmpty())
     }
 
     @Test
@@ -135,7 +169,7 @@ class SemanticRuntimeCoordinatorTest {
         val catalog = SemanticAppCatalogs.forApp("qq")
         val loader = Fixture::class.java.classLoader!!
         val hash = "a".repeat(64)
-        val build = InstalledBuild(BuildIdentity(catalog.policy.packageName, "test", 14378, "arm64-v8a", hash, AppCompatibilityPolicies.require("qq").signerSha256), listOf(File("base.apk")), "ignored", root, listOf(hash))
+        val build = InstalledBuild(BuildIdentity(catalog.policy.packageName, "test", 14378, "arm64-v8a", hash, AppCompatibilityPolicies.require("qq").signerSha256), listOf(File("base.apk")), root, listOf(hash))
         val cache = FilePlanCache(File(root, "cache"))
         val snapshot = CodeSnapshot("root", listOf(CodeLoader("root", null, CodeDelegation.PARENT_FIRST, listOf(hash))))
         fun observation(current: () -> Boolean = { true }) = ObservedCodeInputs(
@@ -157,9 +191,10 @@ class SemanticRuntimeCoordinatorTest {
             fresh: (ObservedCodeInputs) -> SemanticFreshResolution,
             prepare: (Map<String, java.lang.reflect.Method>) -> List<HookSpec> = ::hooks,
             registrar: HookRegistrar = HookRegistrar { _, _, _ -> HookRegistration { } },
+            onCacheFailure: (Exception) -> Unit = {},
         ) = SemanticRuntimeCoordinator(catalog, cache, hash, registrar,
-            prepareHooks = { _, methods -> prepare(methods) }, observe = observe,
-            resolveFresh = { _, observed, _ -> fresh(observed) }, installedInputsStillCurrent = { true })
+            prepareHooks = { _, methods -> prepare(methods) }, observe = { loader, _ -> observe(loader) },
+            resolveFresh = { _, observed, _ -> fresh(observed) }, onCacheFailure = onCacheFailure)
     }
     class Fixture { fun value() = false }
 }

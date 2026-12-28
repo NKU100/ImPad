@@ -52,7 +52,8 @@ val androidResolverSourceFiles = rootProject.fileTree("app/src/main/kotlin/io/gi
     exclude("**/._*")
 }.files + rootProject.file("app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt")
 val strategyRuntimeSourceFiles = listOf(
-    rootProject.file("app/src/main/kotlin/io/github/nku100/impad/runtime/HookInstaller.kt"),
+    rootProject.file("app/src/main/kotlin/io/github/nku100/impad/runtime/AtomicHookBatch.kt"),
+    rootProject.file("app/src/main/kotlin/io/github/nku100/impad/runtime/SemanticHookStrategies.kt"),
     rootProject.file("app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt"),
 )
 val dexkitLockFile = rootProject.file("gradle/dexkit-lock.json")

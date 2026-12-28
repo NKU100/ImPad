@@ -8,6 +8,7 @@ import threading
 from unittest.mock import patch
 from pathlib import Path
 
+from scripts.testdata.age_identity import generate_x25519_identity
 from scripts.ci.codex_trace import EncryptedTrace
 from scripts.ci.codex_goal import AppServer
 
@@ -17,8 +18,7 @@ class EncryptedTraceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
             key = directory / 'identity'
-            subprocess.run(['age-keygen', '-o', str(key)], check=True, capture_output=True)
-            recipient = subprocess.check_output(['age-keygen', '-y', str(key)], text=True).strip()
+            recipient = generate_x25519_identity(key)
             trace = EncryptedTrace(directory, recipient, flush_interval=0.02)
             entered, release = threading.Event(), threading.Event()
             original_run = subprocess.run
@@ -52,8 +52,7 @@ class EncryptedTraceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
             key = directory / 'identity'
-            subprocess.run(['age-keygen', '-o', str(key)], check=True, capture_output=True)
-            recipient = subprocess.check_output(['age-keygen', '-y', str(key)], text=True).strip()
+            recipient = generate_x25519_identity(key)
             trace = EncryptedTrace(directory, recipient, flush_interval=0.02)
             try:
                 trace.record('response', {'method': 'item/started', 'private': 'tool details'})
@@ -77,8 +76,7 @@ class EncryptedTraceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
             key = directory / 'identity'
-            subprocess.run(['age-keygen', '-o', str(key)], check=True, capture_output=True)
-            recipient = subprocess.check_output(['age-keygen', '-y', str(key)], text=True).strip()
+            recipient = generate_x25519_identity(key)
             client = AppServer.__new__(AppServer)
             client.trace = EncryptedTrace(directory, recipient)
             event = {'method': 'item/completed', 'params': {'item': {'type': 'commandExecution', 'id': 'tool', 'exitCode': 0, 'aggregatedOutput': 'successful sensitive output'}}}
@@ -100,8 +98,7 @@ class EncryptedTraceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
             key = directory / 'identity'
-            subprocess.run(['age-keygen', '-o', str(key)], check=True, capture_output=True)
-            recipient = subprocess.check_output(['age-keygen', '-y', str(key)], text=True).strip()
+            recipient = generate_x25519_identity(key)
             trace = EncryptedTrace(directory, recipient)
             trace.record('request', {'method': 'turn/start', 'params': {'text': 'sensitive prompt'}})
             trace.record('response', {'method': 'item/commandExecution/outputDelta', 'params': {'delta': 'successful output' * 1000}})
@@ -115,7 +112,7 @@ class EncryptedTraceTest(unittest.TestCase):
             self.assertEqual('successful output' * 1000, records[1]['message']['params']['delta'])
             self.assertTrue(all(record['timestamp'] for record in records))
             wrong_key = directory / 'wrong-identity'
-            subprocess.run(['age-keygen', '-o', str(wrong_key)], check=True, capture_output=True)
+            generate_x25519_identity(wrong_key)
             result = subprocess.run(['age', '-d', '-i', str(wrong_key), str(encrypted)], capture_output=True)
             self.assertNotEqual(0, result.returncode)
             self.assertEqual(b'', result.stdout)
@@ -124,8 +121,7 @@ class EncryptedTraceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
             key = directory / 'identity'
-            subprocess.run(['age-keygen', '-o', str(key)], check=True, capture_output=True)
-            recipient = subprocess.check_output(['age-keygen', '-y', str(key)], text=True).strip()
+            recipient = generate_x25519_identity(key)
             trace = EncryptedTrace(directory, recipient)
             for number in range(32):
                 trace.record('response', {'number': number, 'text': 'private output'})
@@ -154,8 +150,7 @@ class EncryptedTraceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)
             key = directory / 'identity'
-            subprocess.run(['age-keygen', '-o', str(key)], check=True, capture_output=True)
-            recipient = subprocess.check_output(['age-keygen', '-y', str(key)], text=True).strip()
+            recipient = generate_x25519_identity(key)
             trace = EncryptedTrace(directory, recipient)
             trace.record('request', {'text': 'never publish plaintext'})
             trace.process.kill()

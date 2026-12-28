@@ -12,6 +12,8 @@ import java.lang.reflect.Modifier
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertSame
 
 class SemanticHookStrategiesTest {
@@ -102,6 +104,31 @@ class SemanticHookStrategiesTest {
         val wecomMethods = wecom.hooks.associate { hook -> hook.role to methodFor("wecom", hook.role) }
         assertFailsWith<IllegalArgumentException> {
             strategies.prepare(rebuild(wecom, hooks = wecom.hooks.reversed()), wecomMethods)
+        }
+    }
+
+    @Test
+    fun everyRegistrationFailureRollsBackTheActualAppStrategyInReverseOrder() {
+        val cases = mapOf(
+            "qq" to listOf("device_type"),
+            "wechat" to listOf("inner", "tablet", "login"),
+            "wecom" to listOf("device_type", "app_pad", "service_pad"),
+        )
+        for ((app, roles) in cases) {
+            val methods = roles.associateWith { methodFor(app, it) }
+            val specs = SemanticHookStrategies().prepare(plan(app, roles), methods)
+            for (failureIndex in specs.indices) {
+                val installed = mutableListOf<String>()
+                val removed = mutableListOf<String>()
+                val outcome = AtomicHookBatch.install(specs, HookRegistrar { _, id, _ ->
+                    if (installed.size == failureIndex) error("registration failed")
+                    installed += id
+                    HookRegistration { removed += id }
+                }) { error("a partial batch must never be enabled") }
+                assertFalse(assertIs<AtomicBatchOutcome.Failed>(outcome).restartRequired)
+                assertEquals(specs.take(failureIndex).map { it.id }, installed)
+                assertEquals(installed.reversed(), removed)
+            }
         }
     }
 

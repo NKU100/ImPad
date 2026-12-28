@@ -1,6 +1,9 @@
 package io.github.nku100.impad.runtime
 
+import java.lang.reflect.Method
 import java.util.concurrent.atomic.AtomicBoolean
+
+data class HookSpec(val method: Method, val id: String, val callback: HookCallback)
 
 sealed interface AtomicBatchOutcome {
     data class Installed(val batch: AtomicHookBatch) : AtomicBatchOutcome

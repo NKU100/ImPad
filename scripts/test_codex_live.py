@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.testdata.age_identity import generate_x25519_identity
+
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = os.environ.get("CODEX_TEST_NODE") or shutil.which("node")
@@ -98,6 +100,51 @@ await run({
             self.assertNotIn("usage: codex_adaptation.py", result.stderr)
 
     @unittest.skipUnless(NODE and shutil.which("age-keygen"), "Node.js and age are required")
+    def test_live_checkpoint_names_and_restores_the_complete_split_candidate(self):
+        from scripts.ci.codex_adaptation import candidate_input_digest
+        from scripts.ci.codex_session_checkpoint import restore_session
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            env = self._node_environment(root, "wechat")
+            task = root / "task"
+            worktree = task / "checkout"
+            subprocess.run(["git", "init", "-q", str(worktree)], check=True)
+            subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                            "commit", "--allow-empty", "-qm", "base"], cwd=worktree, check=True)
+            base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=worktree, text=True).strip()
+            report = {"appId": "wechat", "status": "INCOMPATIBLE",
+                      "identity": {"packageName": "com.tencent.mm", "versionCode": 3200,
+                                   "abi": "arm64-v8a", "apkSha256": "a" * 64},
+                      "apkFiles": [{"role": "base", "sha256": "a" * 64},
+                                   {"role": "split", "sha256": "b" * 64}]}
+            (task / "state.json").write_text(json.dumps({
+                "report": report, "worktree": str(worktree), "base": base, "appId": "wechat"}))
+            (task / "goal-diagnostics.json").write_text('{"status":"running"}')
+            (task / "native-thread.json").write_text('{"threadId":"fixture-thread"}')
+            session = Path(env["CODEX_HOME"]) / "sessions/thread.jsonl"
+            session.parent.mkdir(parents=True)
+            session.write_text("synthetic session")
+            key = root / "identity"
+            recipient = generate_x25519_identity(key)
+            env.update(ADAPTATION_ISSUE="0", GITHUB_RUN_ATTEMPT="2", ARTIFACT_PREFIX="impad",
+                       CODEX_CHECKPOINT_RECIPIENT=recipient, CODEX_CHECKPOINT_IDENTITY=key.read_text())
+            (root / "codex_adaptation_parse_probe.py").write_text(
+                "import os\nfrom pathlib import Path\nfrom types import SimpleNamespace\n"
+                "from scripts.ci.codex_goal import persist_turn\n"
+                "persist_turn(Path(os.environ['CODEX_TASK_DIR']), SimpleNamespace(thread_id='fixture-thread'), 1)\n")
+            result = subprocess.run([NODE, "--input-type=module", "-e", self._node_script()],
+                                    cwd=ROOT, env=env, text=True, capture_output=True, timeout=30)
+            self.assertEqual(0, result.returncode, result.stderr)
+            pointer = json.loads((task / "last-published-checkpoint.json").read_text())
+            digest = candidate_input_digest(report)
+            self.assertEqual(f"impad-wechat-codex-adaptation-live-2-1-{digest}-running", pointer["artifact"])
+            snapshot = Path(pointer["directory"])
+            self.assertEqual(report, json.loads((snapshot / "candidate-report.json").read_text()))
+            restore_session(snapshot, root / "restored", key.read_text(), recipient)
+            self.assertEqual(session.read_bytes(), (root / "restored/sessions/thread.jsonl").read_bytes())
+
+    @unittest.skipUnless(NODE and shutil.which("age-keygen"), "Node.js and age are required")
     def test_early_auth_failure_uploads_only_safe_goal_diagnostics_in_live_snapshot(self):
         with tempfile.TemporaryDirectory() as temporary:
             task = Path(temporary) / "task"
@@ -125,11 +172,7 @@ await run({
                 "}\n"
             )
             identity = Path(temporary) / "age-identity.txt"
-            subprocess.run(["age-keygen", "-o", str(identity)], check=True,
-                           capture_output=True, text=True)
-            recipient = subprocess.check_output(
-                ["age-keygen", "-y", str(identity)], text=True
-            ).strip()
+            recipient = generate_x25519_identity(identity)
             controller_module = Path(temporary) / "codex_live_auth_failure_probe.py"
             controller_module.write_text(
                 "import os\n"

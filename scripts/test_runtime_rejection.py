@@ -1,5 +1,8 @@
 import json
+import os
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from scripts.ci import runtime_task
 from scripts import test_wechat_raw_runtime
@@ -35,6 +38,101 @@ class RuntimeRejectionTest(unittest.TestCase):
         self.smoke.pop('enabled', None)
         files = self.reject()
         self.assertIn('apps/wechat/module-on-login.xml', files)
+
+    def export_selected_candidate(self):
+        # Reuse a real SELECTED report, with a synthetic missing-entry capture.
+        root = self.capture.root
+        table = Path(__file__).resolve().parents[1] / 'compatibility/wechat/acceptance-v2.json'
+        record = json.loads(table.read_text())['records'][-1]
+        static = record['staticReport']
+        path = root / 'static-check.json'
+        path.write_text(json.dumps(static))
+        candidate = dict(
+            schemaVersion=2, appId='wechat', status='PREPARED', identity=record['identity'],
+            apkFiles=record['apkFiles'], sourceUrl=record['source']['url'], module=record['module'],
+            ruleCatalog=static['ruleCatalog'], ruleCatalogSha256=static['ruleCatalog']['ruleCatalogSha256'],
+            snapshot=static['snapshot'], recognition=record['recognition'],
+            recognitionSha256=record['recognitionSha256'], expectedPlan=record['completePlan'],
+            expectedExecutionSha256=record['executionSha256'], staticReport=path.name,
+            staticReportSha256=codex_adaptation.sha256(path))
+        self.capture.candidate = candidate
+        self.capture.module = candidate['module']
+        self.smoke = self.capture.smoke = self.capture._write_valid_capture()
+        self.remove_tablet_entry()
+        installed = self.capture.app_root / 'installed-identities.json'
+        identities = json.loads(installed.read_text())
+        identities['app']['baseApkSha256'] = candidate['identity']['apkSha256']
+        identities['module']['baseApkSha256'] = candidate['module']['sha256']
+        installed.write_text(json.dumps(identities))
+        self.capture._refresh(installed)
+        module = candidate['module']
+        self.smoke.update(status='RUNTIME_REJECTED', installedIdentities=identities,
+                          appId='wechat', packageName=candidate['identity']['packageName'],
+                          abi=candidate['identity']['abi'], apkSha256=candidate['identity']['apkSha256'],
+                          moduleApkSha256=module['sha256'], moduleSourceTreeSha256=module['sourceTreeSha256'],
+                          ruleCatalogSha256=module['ruleCatalogSha256'], recognitionSha256=module['recognitionSha256'],
+                          dependencyLockSha256=module['dependencyLockSha256'])
+        self.reject()
+        report = dict(schemaVersion=2, outcome='RUNTIME_INCOMPATIBLE', failedStage='runtime',
+                      diagnostics=['Missing entry'], candidate=candidate, static=static,
+                      module=candidate['module'], runtime=self.smoke)
+        candidate_path = root / 'candidate-report.json'
+        candidate_path.write_text(json.dumps(candidate))
+        verdict = root / 'runtime-candidate-report.json'
+        runtime_task.write_validation_report(report, verdict)
+        self.assertTrue(runtime_task.export_runtime_adaptation(verdict, candidate_path, root, 'adapt'))
+        return json.loads(candidate_path.read_text())
+
+    def test_confirmed_runtime_rejection_reaches_adaptation_with_selected_static_plan(self):
+        candidate = self.export_selected_candidate()
+        self.assertTrue(codex_adaptation.eligible_candidate(candidate, [], 'wechat'))
+        self.assertFalse(codex_adaptation.eligible_candidate(candidate, [candidate], 'wechat'))
+        _, static = codex_adaptation._validate_candidate_static(candidate, self.capture.root)
+        self.assertEqual('SELECTED', static['selection']['status'])
+        self.assertEqual(candidate['expectedPlan'], static['selection']['plan'])
+
+    def test_tampered_handoff_is_rejected_before_claiming_an_issue(self):
+        from scripts.ci import codex_task
+        candidate = self.export_selected_candidate()
+        root = self.capture.root
+        (root / candidate['runtimeFailure']['evidence'][-1]['path']).write_bytes(b'changed')
+        args = ['codex_task', 'claim', '--app-id', 'wechat', '--report', str(root / 'candidate-report.json'),
+                '--directory', str(root / 'task')]
+        with patch.dict(os.environ, GITHUB_REPOSITORY='owner/repo', GITHUB_RUN_ID='1'), \
+             patch('sys.argv', args), patch.object(codex_task, 'candidate_records', return_value=[]), \
+             patch.object(codex_task, 'claim') as claim:
+            with self.assertRaisesRegex(ValueError, 'evidence changed'):
+                codex_task.main()
+            claim.assert_not_called()
+
+    def test_selected_plan_requires_matching_runtime_verdict_and_unchanged_raw_evidence(self):
+        candidate = self.export_selected_candidate()
+        root = self.capture.root
+        without_failure = dict(candidate, diagnostic={'selection': 'SELECTED'})
+        del without_failure['runtimeFailure']
+        for invalid in (without_failure, dict(candidate, diagnostic={'selection': 'NO_MATCH'})):
+            with self.assertRaises(ValueError):
+                codex_adaptation.eligible_candidate(invalid, [], 'wechat')
+        for invalid in (without_failure, dict(candidate, expectedPlan={}),
+                        dict(candidate, expectedExecutionSha256='0' * 64),
+                        dict(candidate, runtimeFailure={'outcome': 'RUNTIME_INCOMPATIBLE', 'evidence': []})):
+            with self.assertRaises(ValueError):
+                codex_adaptation._validate_candidate_static(invalid, root)
+        verdict = root / 'runtime-candidate-report.json'
+        original = json.loads(verdict.read_text())
+        for changed in (dict(original, outcome='UNAVAILABLE'), dict(original, candidate={}),
+                        dict(original, runtime=dict(self.smoke, apkSha256='0' * 64)),
+                        dict(original, module=dict(original['module'], sourceTreeSha256='0' * 64)),
+                        dict(original, runtime=dict(self.smoke, status='RUNTIME_SMOKE_VERIFIED'))):
+            verdict.write_text(json.dumps(changed))
+            candidate['runtimeFailure']['evidence'][0]['sha256'] = codex_adaptation.sha256(verdict)
+            with self.assertRaises(ValueError):
+                codex_adaptation._validate_candidate_static(candidate, root)
+        verdict.write_text(json.dumps(original))
+        candidate['runtimeFailure']['evidence'][0]['sha256'] = codex_adaptation.sha256(verdict)
+        (self.capture.app_root / 'module-on-login.xml').write_text('changed')
+        with self.assertRaises(ValueError):
+            codex_adaptation._validate_candidate_static(candidate, root)
 
     def test_rejection_claim_with_passing_raw_behavior_cannot_trigger_adaptation(self):
         with self.assertRaises(ValueError):

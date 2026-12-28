@@ -141,10 +141,12 @@ export async function run(core) {
         !files.includes(path.join(output, 'checkpoint.json'))) {
       throw new Error('Live native-session checkpoint is incomplete');
     }
-    const report = JSON.parse(await readFile(path.join(task, 'candidate-report.json'), 'utf8'));
+    const manifest = JSON.parse(await readFile(path.join(output, 'checkpoint.json'), 'utf8'));
+    const digest = manifest.candidateKey.split('-').at(-1);
+    if (!/^[a-f0-9]{64}$/.test(digest)) throw new Error('Invalid checkpoint APK digest');
     const diagnostics = JSON.parse(await readFile(path.join(task, 'goal-diagnostics.json'), 'utf8'));
     const checkpointStatus = ['running', 'verified', 'blocked', 'interrupted'].includes(diagnostics.status) ? diagnostics.status : 'interrupted';
-    const artifactName = `${process.env.ARTIFACT_PREFIX || 'impad'}-${appId}-codex-adaptation-live-${process.env.GITHUB_RUN_ATTEMPT || '1'}-${checkpointSequence}-${report.identity.apkSha256.toLowerCase()}-${checkpointStatus}`;
+    const artifactName = `${process.env.ARTIFACT_PREFIX || 'impad'}-${appId}-codex-adaptation-live-${process.env.GITHUB_RUN_ATTEMPT || '1'}-${checkpointSequence}-${digest}-${checkpointStatus}`;
     await artifacts.uploadArtifact(artifactName, files, output, {retentionDays: 90});
     if (process.env.ADAPTATION_ISSUE !== '0') execFileSync('python3', ['-m', 'scripts.ci.codex_task', 'checkpoint', '--app-id', process.env.APP_ID,
       '--report', path.join(task, 'candidate-report.json'), '--directory', task,

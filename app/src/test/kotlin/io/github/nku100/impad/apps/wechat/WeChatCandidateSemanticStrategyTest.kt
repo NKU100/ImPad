@@ -4,9 +4,6 @@ import android.view.View
 import io.github.nku100.impad.compat.rules.CompletePlan
 import io.github.nku100.impad.compat.rules.MethodShape
 import io.github.nku100.impad.compat.rules.PlanHook
-import io.github.nku100.impad.compat.rules.ResolvedPlan
-import io.github.nku100.impad.compat.rules.ResolvedTarget
-import io.github.nku100.impad.compat.rules.RuleRef
 import io.github.nku100.impad.compat.rules.TargetCodeSource
 import io.github.nku100.impad.runtime.SemanticHookStrategies
 import io.github.nku100.impad.rules.SemanticAppCatalogs
@@ -15,7 +12,6 @@ import java.lang.reflect.Modifier
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
-import kotlin.test.assertTrue
 
 class WeChatCandidateSemanticStrategyTest {
     class RuleTargets {
@@ -58,20 +54,6 @@ class WeChatCandidateSemanticStrategyTest {
         assertEquals(listOf("wechat_inner_after", "wechatpad_tablet", "wechatpad_login"), prepared.map { it.id })
         assertSame(methods.getValue("tablet"), prepared[1].method)
         assertSame(methods.getValue("login"), prepared[2].method)
-    }
-
-    @Test
-    fun immutableCandidateRuleUsesItsExplicitInstallerStrategy() {
-        val methods = mapOf(
-            "tablet" to RuleTargets::class.java.getDeclaredMethod("tablet"),
-            "login" to RuleTargets::class.java.getDeclaredMethod("login", View::class.java),
-        )
-        val plan = ResolvedPlan(
-            RuleRef("wechat_tablet_login_004", "wechat_tablet_login_behavior_004"),
-            methods.mapValues { (_, method) -> ResolvedTarget(method.descriptor(), method.shape()) },
-        )
-
-        assertTrue(WeChatHookInstaller.supports(plan))
     }
 
     private fun Method.shape() = MethodShape(

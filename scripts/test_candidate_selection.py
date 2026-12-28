@@ -17,6 +17,111 @@ from scripts.ci.candidate_selection import (
 
 
 class CandidateSelectionTest(unittest.TestCase):
+    def test_checkpoint_cache_miss_revalidates_the_archive_and_each_split_before_the_checker(self):
+        from scripts.ci import candidate_selection, static_regression
+        from scripts.ci.codex_adaptation import candidate_key
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / 'original.xapk'
+            with zipfile.ZipFile(archive, 'w') as output:
+                output.writestr('manifest.json', json.dumps({'package_name': 'com.tencent.wework'}))
+                output.writestr('base.apk', b'base')
+                output.writestr('split.apk', b'split')
+            archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+            base_sha = hashlib.sha256(b'base').hexdigest()
+            split_sha = hashlib.sha256(b'split').hexdigest()
+            pinned = dict(appId='wecom', sourceUrl='https://example.com/old.xapk',
+                          sourceArchiveSha256=archive_sha, identity={
+                              'packageName': 'com.tencent.wework', 'versionCode': 1,
+                              'abi': 'arm64-v8a', 'apkSha256': base_sha},
+                          apkFiles=[{'role': 'base', 'sha256': base_sha}, {'role': 'split', 'sha256': split_sha}])
+            with patch.object(static_regression, 'remote_metadata', return_value={}), \
+                    patch.object(static_regression, 'download_candidate',
+                                 return_value=(archive, archive_sha, None, None)) as download, \
+                    patch.object(candidate_selection, '_run_rules_checker') as checker:
+                paths = candidate_selection.revalidate_candidate_download(pinned, root / 'cache')
+                self.assertEqual([b'base', b'split'], [p.read_bytes() for p in paths])
+                self.assertEqual(archive_sha, download.call_args.args[2])
+                for altered in (dict(pinned, sourceArchiveSha256='d' * 64),
+                                dict(pinned, apkFiles=[pinned['apkFiles'][0], {'role': 'split', 'sha256': 'c' * 64}])):
+                    with self.assertRaises(static_regression.HistoricalApkUnavailable):
+                        candidate_selection.prepare_checkpoint_candidate(
+                            'wecom', altered, candidate_key(altered), root / 'empty', root / 'task')
+                checker.assert_not_called()
+
+    def test_adaptation_reuses_verified_artifact_inputs_when_the_download_url_changes(self):
+        from scripts.ci import candidate_selection
+        from scripts.ci.codex_adaptation import candidate_key
+        from scripts.ci.codex_task import candidate_cache_settings
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = root / 'base.apk'
+            split = root / 'split.apk'
+            base.write_bytes(b'original base')
+            split.write_bytes(b'original split')
+            static = self._semantic_report('wecom', base, 'NO_MATCH')
+            static['inputHashes'].append({'path': str(split), 'sha256': hashlib.sha256(split.read_bytes()).hexdigest()})
+            static['snapshot']['archives'].append({
+                'loaderId': static['snapshot']['readyLoaderId'], 'containerIndex': 1, 'kind': 'ZIP',
+                'containerSha256': static['inputHashes'][1]['sha256'], 'dexSha256': [],
+            })
+            candidate = _candidate_from_static(
+                'wecom', 'https://dldir1.qq.com/wework/work_weixin/current.xapk', base,
+                static['identity']['apkSha256'], root, root / 'static-check.json', static)
+            digest = candidate_cache_settings(candidate)
+            different_split = dict(candidate, apkFiles=[
+                candidate['apkFiles'][0], dict(candidate['apkFiles'][1], sha256='e' * 64)])
+            self.assertNotEqual(digest['cache_key'], candidate_cache_settings(different_split)['cache_key'])
+            self.assertEqual(digest['legacy_cache_key'], candidate_cache_settings(different_split)['legacy_cache_key'])
+            cache = root / 'cache'
+            candidate_selection.cache_candidate_inputs(candidate, root, cache)
+            with patch('scripts.ci.static_regression.remote_metadata', side_effect=AssertionError('unexpected download')):
+                files = candidate_selection.revalidate_candidate_download(candidate, cache)
+                self.assertEqual([b'original base', b'original split'], [p.read_bytes() for p in files])
+                for row, path in zip(static['inputHashes'], files):
+                    row['path'] = str(path)
+                with patch.object(candidate_selection, '_run_rules_checker', return_value=static) as checker:
+                    fresh = candidate_selection.prepare_checkpoint_candidate(
+                        'wecom', candidate, candidate_key(candidate), cache, root / 'pinned')
+                self.assertEqual(files[1:], checker.call_args.kwargs['abi_splits'])
+                self.assertEqual(candidate_key(candidate), candidate_key(fresh))
+            (root / candidate['apkFiles'][1]['path']).write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                candidate_selection.cache_candidate_inputs(candidate, root, root / 'other-cache')
+
+    def test_recheck_checkpoint_uses_pinned_apk_and_replaces_stale_static_evidence(self):
+        from scripts.ci import candidate_selection
+        from scripts.ci.codex_adaptation import candidate_key, _validate_candidate_static
+        from scripts.ci.apk_inputs import resolve_apk_inputs
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / 'cache'
+            cache.mkdir()
+            digest = hashlib.sha256(b'pinned apk').hexdigest()
+            apk = cache / f'{digest}.apk'
+            apk.write_bytes(b'pinned apk')
+            report = self._semantic_report('wecom', apk, 'NO_MATCH')
+            pinned = dict(appId='wecom', identity=report['identity'],
+                          sourceUrl='https://dldir1.qq.com/wework/work_weixin/pinned.apk',
+                          status='STATIC_VERIFIED_PENDING_RUNTIME',
+                          apkFiles=[{'role': 'base', 'sha256': digest, 'path': 'old.apk'}])
+            key = candidate_key(pinned)
+            bundle = root / 'bundle'
+            bundle.mkdir()
+            (bundle / 'static-check.json').write_text('stale evidence from latest APK')
+            with patch.object(candidate_selection, '_run_rules_checker', return_value=report):
+                fresh = candidate_selection.prepare_checkpoint_candidate('wecom', pinned, key, cache, bundle)
+            self.assertEqual('INCOMPATIBLE', fresh['status'])
+            self.assertEqual(key, candidate_key(fresh))
+            self.assertEqual([b'pinned apk'], [path.read_bytes() for path in resolve_apk_inputs(fresh, bundle)])
+            _, static = _validate_candidate_static(fresh, bundle)
+            self.assertEqual('NO_MATCH', static['selection']['status'])
+            for app, wrong in [('wechat', key), ('wecom', key + '0')]:
+                with self.assertRaises(ValueError):
+                    candidate_selection.prepare_checkpoint_candidate(app, pinned, wrong, cache, bundle)
+
     @staticmethod
     def _semantic_report(app_id, apk, status='SELECTED'):
         from scripts.testdata.acceptance_examples import accepted_example

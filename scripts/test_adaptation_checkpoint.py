@@ -9,6 +9,41 @@ from scripts.ci.adaptation_checkpoint import capture_checkpoint, restore_checkpo
 
 
 class AdaptationCheckpointTest(unittest.TestCase):
+    def test_session_restores_only_the_checkpoint_returned_by_the_claim(self):
+        from scripts.test_dexkit_gradle_integration import parsed_workflows
+        steps = parsed_workflows()['compatibility-app.yml']['jobs']['adapt']['steps']
+        claim = next(step for step in steps if step.get('id') == 'claim')
+        download = next(step for step in steps if step.get('name') == 'Download the active candidate checkpoint')
+        restore = next(step for step in steps if step.get('id') == 'restore-checkpoint')
+        self.assertLess(steps.index(claim), steps.index(download))
+        self.assertLess(steps.index(download), steps.index(restore))
+        self.assertIn("steps.claim.outputs.claimed == 'true'", download['if'])
+        self.assertIn("steps.claim.outputs.checkpoint_run_id != ''", download['if'])
+        self.assertEqual('${{ steps.claim.outputs.checkpoint_run_id }}', download['with']['run-id'])
+        self.assertEqual('${{ steps.claim.outputs.checkpoint_artifact }}', download['with']['name'])
+
+    def test_pinned_recheck_skips_discovery_and_cannot_adapt_failed_or_passing_runs(self):
+        from scripts.test_dexkit_gradle_integration import parsed_workflows
+        from scripts.test_runtime_validation_workflow import _workflow_if
+        workflows = parsed_workflows()
+        shared = workflows['compatibility-app.yml']['jobs']
+        steps = workflows['runtime-validation.yml']['jobs']['prepare']['steps']
+        context = {'inputs.candidate_mode': 'checkpoint', 'inputs.apk_url': '',
+                   'inputs.candidate_artifact': 'impad-wecom-codex-adaptation', 'inputs.module_run_id': ''}
+        active = [step.get('name') for step in steps if 'inputs.candidate_mode' in step.get('if', '')
+                  and 'inputs.allow_acceptance_reuse' not in step['if'] and _workflow_if(step['if'], context)]
+        self.assertIn('Recheck pinned candidate with the shared checker', active)
+        self.assertNotIn('Discover official candidate URL', active)
+        self.assertNotIn('Recheck exact candidate artifact', active)
+        guard = shared['adapt']['if'].replace('!cancelled()', 'True')
+        for result, outcome, expected in [('success', 'VERIFIED', False), ('failure', 'ERROR', False),
+                                          ('success', 'RUNTIME_INCOMPATIBLE', True)]:
+            self.assertEqual(expected, _workflow_if(guard, {
+                'github.ref': 'refs/heads/main', 'inputs.operation': 'adapt',
+                'needs.prepare.result': 'success', 'needs.prepare.outputs.pending_adaptation': 'true',
+                'needs.rules-analysis.result': result, 'needs.rules-analysis.outputs.candidate_status': 'PREPARED',
+                'needs.rules-analysis.outputs.validation_outcome': outcome}))
+
     def test_shared_and_per_app_workflows_wire_unbounded_checkpoint_resume(self):
         root = Path(__file__).resolve().parents[1]
         shared = (root / '.github/workflows/compatibility-app.yml').read_text()
@@ -224,6 +259,18 @@ class AdaptationCheckpointTest(unittest.TestCase):
         self.assertTrue((self.task / 'candidate-report.json').is_file())
         self.assertEqual(self.state['report'], json.loads((self.task / 'candidate-report.json').read_text()))
         self.assertEqual('adaptation-in-progress', manifest['stage'])
+
+    def test_static_validation_and_restore_reject_a_different_split(self):
+        report = self.state['report']
+        report['apkFiles'] = [{'role': 'base', 'sha256': self.identity['apkSha256']},
+                              {'role': 'split', 'sha256': 'b' * 64}]
+        (self.task / 'state.json').write_text(json.dumps(self.state))
+        report['apkFiles'][1]['sha256'] = 'c' * 64
+        self.record_validation()
+        self.assertEqual('adaptation-in-progress', capture_checkpoint(self.task)['stage'])
+        restored, _ = self.fresh_task()
+        with self.assertRaisesRegex(ValueError, 'candidate APK'):
+            restore_checkpoint(restored, self.task)
 
     def test_new_app_and_core_tests_survive_checkpoint_restore(self):
         paths = ['app/src/test/kotlin/io/github/nku100/impad/apps/wecom/NewTest.kt',

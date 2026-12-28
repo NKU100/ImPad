@@ -86,6 +86,7 @@ def capture_checkpoint(directory, issue_context=None):
     stage = ('static-verified-pending-runtime'
              if validated_report.get('status') == 'STATIC_VERIFIED_PENDING_RUNTIME'
              and validated_report.get('identity') == report['identity']
+             and candidate_key(validated_report) == candidate_key(report)
              and validated_report.get('validatedBaseCommit') == base
              and validated_report.get('validatedPatchSha256') == patch_digest
              and validation_patch.is_file() and sha256(validation_patch) == patch_digest

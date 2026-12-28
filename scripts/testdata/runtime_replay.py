@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import struct
 import zipfile
@@ -31,26 +32,19 @@ def current_module_fingerprint(root):
     module_sources = candidate_selection.module_source_hashes(root)
 
     def kotlin_sources(directory):
-        return list((root / directory).rglob('*.kt'))
+        return [p for p in (root / directory).rglob('*.kt') if not p.name.startswith('._')]
 
-    resolver_sources = _source_rows(
-        root, kotlin_sources('compat-core/src/main/kotlin/io/github/nku100/impad/compat/rules'))
-    android_resolver_paths = [root / path for path in (
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/TargetMethodResolver.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/RuleRuntimeResolver.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/RuleResolutionCache.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/InstalledBuildIdentityReader.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/AndroidDexKitRuntime.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/runtime/RuleInstallCoordinator.kt',
-        'app/src/main/kotlin/io/github/nku100/impad/ImPadModule.kt',
-    )]
-    resolver_sources.extend(_source_rows(root, android_resolver_paths))
-    strategy_paths = (kotlin_sources('app/src/main/kotlin/io/github/nku100/impad/apps/qq')
-                      + kotlin_sources('app/src/main/kotlin/io/github/nku100/impad/apps/wecom')
-                      + [root / path for path in (
-                          'app/src/main/kotlin/io/github/nku100/impad/runtime/HookInstaller.kt',
-                          'app/src/main/kotlin/io/github/nku100/impad/runtime/HookCall.kt',
-                      )])
+    core = 'compat-core/src/main/kotlin/io/github/nku100/impad/compat'
+    app = 'app/src/main/kotlin/io/github/nku100/impad'
+    resolver_sources = _source_rows(root, kotlin_sources(f'{core}/rules'))
+    resolver_sources.extend(_source_rows(root, kotlin_sources(f'{core}/code')))
+    resolver_sources.extend(_source_rows(
+        root, kotlin_sources(f'{app}/runtime') + [root / app / 'ImPadModule.kt']))
+    strategy_paths = [
+        path for app_id in ('qq', 'wechat', 'wecom')
+        for path in kotlin_sources(f'{app}/apps/{app_id}')
+    ] + [root / app / 'runtime' / name for name in (
+        'AtomicHookBatch.kt', 'SemanticHookStrategies.kt', 'HookCall.kt')]
     lock_bytes = (root / 'gradle/dexkit-lock.json').read_bytes()
     lock = json.loads(lock_bytes)
     artifacts = lock['artifacts']
@@ -271,6 +265,58 @@ def prepare_candidate_bundle(app_id, directory, repository=ROOT):
     candidate_path = candidate_root / 'candidate-report.json'
     candidate_path.write_text(json.dumps(candidate, indent=2) + '\n')
     return candidate_root, candidate_path, candidate, static, module_apk
+
+
+def replay_rejection_handoff(candidate_path, evidence, smoke):
+    """Replay the rejection after both the runner transfer and model checkout."""
+    from unittest.mock import patch
+    from scripts.ci import codex_adaptation, grouped_static_regression, runtime_task
+    from scripts.ci.apk_inputs import resolve_apk_inputs
+    from scripts.ci.static_regression import HistoricalApkUnavailable
+
+    root = candidate_path.parent
+    candidate = json.loads(candidate_path.read_text())
+    candidate['sourceUrl'] = 'https://example.com/synthetic.apk'
+    candidate_path.write_text(json.dumps(candidate))
+    static = json.loads((root / candidate['staticReport']).read_text())
+    pool = codex_adaptation.load_verified_regression_pool(ROOT, candidate['appId'])
+    with patch.object(grouped_static_regression, 'ensure_apk', side_effect=HistoricalApkUnavailable('Offline test')):
+        grouped_static_regression.run_grouped_regression(pool, root / 'regression', root / 'history', ROOT)
+    raw = root / 'evidence/runtime-smoke'
+    shutil.copytree(evidence, raw)
+    smoke_path = raw / 'smoke-report.json'
+    smoke_path.write_text(json.dumps(smoke))
+    result = runtime_task.verify_validation_files(
+        candidate_path, root / 'module/app-debug.apk', root / 'regression/results.json', smoke_path,
+        raw, 'failure', ROOT, ROOT / 'compatibility' / candidate['appId'] / 'acceptance-v2.json',
+        regression_baseline=pool)
+    if result['outcome'] != 'RUNTIME_INCOMPATIBLE':
+        raise AssertionError((result['outcome'], result['diagnostics']))
+    verdict = root / 'runtime-candidate-report.json'
+    runtime_task.write_validation_report(result, verdict)
+    if not runtime_task.export_runtime_adaptation(verdict, candidate_path, raw, 'adapt'):
+        raise AssertionError('Runtime rejection was not exported')
+    bundle = root.parent / 'downloaded'
+    shutil.copytree(root, bundle)
+    exported = json.loads((bundle / candidate_path.name).read_text())
+    repository = root.parent / 'repository'
+    subprocess.run(['git', 'init', '-q', str(repository)], check=True)
+    subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                    'commit', '--allow-empty', '-qm', 'base'], cwd=repository, check=True)
+    cache = root.parent / 'apk-cache'
+    candidate_selection.cache_candidate_inputs(exported, bundle, cache)
+    base = cache / (exported['identity']['apkSha256'] + '.apk')
+    task = root.parent / 'task'
+    with patch.object(codex_adaptation, '_rules_acceptance', return_value=(static['ruleCatalog'], pool)), \
+            patch.object(codex_adaptation, 'ensure_apk', side_effect=HistoricalApkUnavailable('Offline test')):
+        codex_adaptation.prepare_rules(repository, bundle / candidate_path.name, base, task)
+
+    analysis = task / 'checkout/work/analysis'
+    staged = json.loads((analysis / 'candidate-report.json').read_text())
+    if staged != exported:
+        raise AssertionError('Controller changed the candidate during staging')
+    resolve_apk_inputs(staged, analysis)
+    return codex_adaptation._validate_candidate_static(staged, analysis)[1]
 
 
 def qq_packet(app_id, sequence, command):
