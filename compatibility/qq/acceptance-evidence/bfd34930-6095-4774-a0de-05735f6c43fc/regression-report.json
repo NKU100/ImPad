@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "groupingVersion": 1,
+  "appId": "qq",
+  "acceptanceSha256": "734dc6c1d227461a04ca15dfebca112b58a08a48ac7912ff1e3e7f747f75608e",
+  "excludedGroupIds": [],
+  "groups": [
+    {
+      "groupId": "rg1-74aebb299523a6d6",
+      "candidateRecordIds": [
+        "5aa25f71-fa48-4698-aef9-6d9bb70f5ba8",
+        "d8d48aa9-a3e4-4601-940c-25ef4208c455",
+        "3ba850e0-fec1-495e-ba13-f276ba7f9326",
+        "79517814-c46b-40ad-b862-9271a61d9a54",
+        "ad67d3de-5630-4e18-8812-124c24474d2d",
+        "8abe6dbc-ac0d-437c-95fb-eaa236eed4fe"
+      ],
+      "cacheMissRecordIds": [
+        "5aa25f71-fa48-4698-aef9-6d9bb70f5ba8",
+        "d8d48aa9-a3e4-4601-940c-25ef4208c455",
+        "3ba850e0-fec1-495e-ba13-f276ba7f9326",
+        "79517814-c46b-40ad-b862-9271a61d9a54",
+        "ad67d3de-5630-4e18-8812-124c24474d2d",
+        "8abe6dbc-ac0d-437c-95fb-eaa236eed4fe"
+      ],
+      "unavailable": [],
+      "status": "PASSED",
+      "recordId": "5aa25f71-fa48-4698-aef9-6d9bb70f5ba8",
+      "apkSource": "download",
+      "staticEvidence": {
+        "path": "ce71a54d51a5a820dee056bbd019e0a3df52c481e4248407d2405fd3a39ac2e9.json",
+        "sha256": "1f979da57ab8d0ffd44ef3674b9a31a68daf98924d901bf3ea67c82d5b7d9ba1"
+      }
+    }
+  ]
+}
